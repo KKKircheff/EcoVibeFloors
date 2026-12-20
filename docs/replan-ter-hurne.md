@@ -174,6 +174,14 @@ Rules that already match this plan: no prices in texts, prices only for logged-i
 6. Remove Floer code + 301 redirects. **Floer data is NOT deleted:** move Firestore docs to a `products-archive` collection (site never reads it). Floer images stay in Storage.
 After each step: `npx tsc --noEmit` + `npm run build`, then `graphify update .`.
 
+## Product texts (decided 2026-12-20)
+
+- Writer: **Gemini in Antigravity ("Gemini Helium", effort high)** — won the blind A/B test vs Claude Opus 4:1.
+- Bulgarian and English are written **separately from the facts** (never translated from each other) — blind test 6:2 for separate.
+- Pipeline: `tmp/texts/` (make_batches.py → 27 batches, run.sh bg|en, check.py, check_ai.py; briefs brief-bg.md / brief-en.md).
+  Hywood keeps the founder's texts. Banned words: `docs/brand/banned-words.txt`.
+- **Later test:** other Gemini models and low thinking effort (cheaper/faster) on one batch, compared blind.
+
 ## Open points
 
 1. Check website image quality on a few products; use B2B only if too small.
