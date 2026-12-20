@@ -10,6 +10,7 @@ import Breadcrumb from '@/components/molecules/breadcrumb/Breadcrumb';
 import { isParquetPattern, PARQUET_PATTERNS } from '@/lib/products/catalogue';
 import { routing } from '@/i18n/routing';
 import { Messages } from '@/global';
+import { toCardProduct } from '@/lib/products/filters';
 import { ProductGrid } from '@/components/organisms/grids/ProductGrid';
 import { buildAlternates } from '@/lib/seo';
 import { getProductsByCollectionAndPattern } from '@/lib/firebase/admin-products';
@@ -116,7 +117,7 @@ export default async function OakPatternPage({ params }: PatternPageProps) {
 
             <PageLayoutContainer bgcolor="primary.contrastText" py={{ xs: 6, md: 10 }}>
                 <ProductGrid
-                    products={products}
+                    products={products.map(toCardProduct)}
                     emptyMessage={tProducts('noProductsFound')}
                 />
             </PageLayoutContainer>

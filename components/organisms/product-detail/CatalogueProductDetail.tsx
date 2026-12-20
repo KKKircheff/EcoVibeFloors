@@ -14,7 +14,9 @@ import OriginBadge from '@/components/atoms/badges/OriginBadge';
 import DesignFamilyLinks from '@/components/molecules/links/DesignFamilyLinks';
 import { getProductsByDesignFamily } from '@/lib/firebase/admin-products';
 import { resolveOrigin } from '@/lib/products/origin';
-import { nameWithVariant, seriesLabel, subtitleLine } from '@/lib/products/displayName';
+import { nameWithVariant } from '@/lib/products/displayName';
+import { describeInfoPart, productInfoRow } from '@/lib/products/filters';
+import { ProductInfoRow } from '@/components/atoms/typography/ProductInfoRow';
 import { toRouteCollection } from '@/lib/products/catalogue';
 import { getPriceUnit, type Product } from '@/types/products';
 import { getStorageUrl } from '@/lib/utils/getStorageUrl';
@@ -44,13 +46,20 @@ export async function CatalogueProductDetail({
     const tProducts = await getTranslations('products');
     const tBreadcrumb = await getTranslations('breadcrumb');
     const tNames = await getTranslations('collections.names');
-    const tFilterValues = await getTranslations('filters.values');
+    const tAll = await getTranslations();
 
     const content = product.i18n[locale as 'bg' | 'en'];
     const patternName = tPatterns(pattern as 'plank');
     // Alt text, basket and links use name + variant; the SEO title keeps the plain name.
     const fullName = nameWithVariant(content);
-    const subtitle = subtitleLine(content.variant, seriesLabel(product, (key) => tFilterValues(key as 'brand.soya')));
+    const infoLabels = productInfoRow(product).map((slot) =>
+        slot
+            .map((part) => {
+                const { path, values } = describeInfoPart(product.collection, part, locale);
+                return tAll(path as 'filters.title', values);
+            })
+            .join(' ')
+    );
 
     const breadcrumbItems = [
         { label: tBreadcrumb('home'), href: '/' },
@@ -129,11 +138,7 @@ export async function CatalogueProductDetail({
                                     <Typography variant="h3" component="h1" color="text.primary">
                                         {content.name}
                                     </Typography>
-                                    {subtitle ? (
-                                        <Typography variant="subtitle2" color="info.400">
-                                            {subtitle}
-                                        </Typography>
-                                    ) : null}
+                                    <ProductInfoRow labels={infoLabels} />
                                 </Stack>
                                 <AuthenticatedPrice
                                     price={product.price}

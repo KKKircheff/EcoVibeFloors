@@ -198,6 +198,9 @@ export interface Product {
     sourceUrl?: string; // Original DIG webshop URL
 }
 
+/** One word of the info row under the product name. 'name' = a label from collections.names, else a filter key. */
+export type InfoPart = { key: string; code: string };
+
 /**
  * The fields a product card reads. A full Product is assignable to it, so pages can pass either.
  * Why it exists: filtered grids ship the list to the browser, and descriptions/SEO/raw specs
@@ -219,7 +222,9 @@ export type CardProduct = Pick<
     | 'productLine'
     | 'series'
 > & {
-    i18n: Record<'bg' | 'en', { name: string; variant?: string }>;
+    i18n: Record<'bg' | 'en', { name: string }>;
+    /** Pre-computed in toCardProduct: the raw specs it comes from are not shipped to the browser. */
+    infoRow: InfoPart[][];
     specifications?: {
         appearance?: Pick<Appearance, 'gradeCode'>;
         dimensions?: Dimensions;

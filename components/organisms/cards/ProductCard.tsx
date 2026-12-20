@@ -12,7 +12,8 @@ import { toRouteCollection } from '@/lib/products/catalogue';
 import { AuthenticatedPrice } from '@/components/molecules/price/AuthenticatedPrice';
 import OriginBadge from '@/components/atoms/badges/OriginBadge';
 import { resolveOrigin } from '@/lib/products/origin';
-import { seriesLabel, subtitleLine } from '@/lib/products/displayName';
+import { describeInfoPart } from '@/lib/products/filters';
+import { ProductInfoRow } from '@/components/atoms/typography/ProductInfoRow';
 
 export interface ProductCardProps {
     product: CardProduct;
@@ -29,9 +30,13 @@ export function ProductCard({ product, showPriceUnit = false }: ProductCardProps
     const [hoverImageLoaded, setHoverImageLoaded] = useState(false);
 
     const localizedContent = product.i18n[locale as keyof typeof product.i18n];
-    const subtitle = subtitleLine(
-        localizedContent.variant,
-        seriesLabel(product, (key) => t(`filters.values.${key}` as 'filters.title'))
+    const infoLabels = product.infoRow.map((slot) =>
+        slot
+            .map((part) => {
+                const { path, values } = describeInfoPart(product.collection, part, locale);
+                return t(path as 'filters.title', values);
+            })
+            .join(' ')
     );
 
     // Index 0 = gallery card, index 1 = hover. Matches the admin ProductImageManager labels.
@@ -161,16 +166,8 @@ export function ProductCard({ product, showPriceUnit = false }: ProductCardProps
                     <Typography variant="h4" component="h3" gutterBottom sx={{ flexGrow: 1 }}>
                         {localizedContent.name}
                     </Typography>
-                    {subtitle ? <Typography variant="subtitle2">{subtitle}</Typography> : null}
                     <Stack direction="column" spacing={0.5}>
-                        <Stack direction={{ xs: 'column', md: 'row' }} alignItems={'çenter'} justifyContent={'space-between'}>
-                            {product.specifications?.appearance?.gradeCode ? <Typography variant="subtitle1">
-                                {t(`collections.names.${product.specifications?.appearance?.gradeCode}`)}
-                            </Typography> : null}
-                            {product.constructionType ? <Typography variant="subtitle1">
-                                {t(`collections.names.${product.constructionType}`)}
-                            </Typography> : null}
-                        </Stack>
+                        <ProductInfoRow labels={infoLabels} />
                         <Typography variant="subtitle2">
                             {t(`collections.names.${product.collection}`)}
                         </Typography>

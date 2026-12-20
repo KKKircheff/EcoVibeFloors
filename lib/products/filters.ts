@@ -5,7 +5,7 @@
  * Why derive values here and not store them: supplier data is raw English text
  * (specifications.general). One mapping function turns it into short codes; messages turn codes into BG/EN words.
  */
-import type { CardProduct, Product } from '@/types/products';
+import type { CardProduct, InfoPart, Product } from '@/types/products';
 import { resolveOrigin } from '@/lib/products/origin';
 
 export type FilterCategory =
@@ -186,6 +186,54 @@ export function productFilterValues(p: Product, key: FilterKey): string[] {
     return v ? [v] : [];
 }
 
+export function filterCategoryOf(collection: string): FilterCategory {
+    return collection === 'oak' ? 'parquet' : (collection as FilterCategory);
+}
+
+/**
+ * The two-slot row under the product name (same layout for every category).
+ * DIG parquet keeps its own grade + construction words; everything else reuses the filter values,
+ * so the card says exactly what the filters say. A slot can hold several parts (series: "Sōya Pro").
+ */
+export function productInfoRow(p: Product): InfoPart[][] {
+    const part = (key: FilterKey): InfoPart[] => productFilterValues(p, key).map((code) => ({ key, code }));
+    const category = filterCategoryOf(p.collection);
+    let slots: InfoPart[][];
+
+    if (category === 'parquet') {
+        const dig = p.specifications?.appearance?.gradeCode || p.constructionType;
+        slots = dig
+            ? [
+                  p.specifications?.appearance?.gradeCode ? [{ key: 'name', code: p.specifications.appearance.gradeCode }] : [],
+                  p.constructionType ? [{ key: 'name', code: p.constructionType }] : [],
+              ]
+            : [part('grade'), part('thickness')];
+    } else if (category === 'spc' || category === 'lvt') {
+        slots = [[...part('brand'), ...part('series')], part('system')];
+    } else if (category === 'dureco') {
+        slots = [part('version'), part('look')];
+    } else if (category === 'wall-panels') {
+        slots = [part('type'), part('format')];
+    } else if (category === 'room-divider') {
+        slots = [part('type')];
+    } else if (category === 'hybrid-wood') {
+        slots = [part('collection'), part('finish')];
+    } else {
+        slots = [];
+    }
+    return slots.filter((s) => s.length > 0);
+}
+
+/** Message path (+ values) for one info part. 'name' parts are the old DIG words. */
+export function describeInfoPart(
+    collection: string,
+    part: InfoPart,
+    locale: string
+): { path: string; values?: Record<string, string> } {
+    if (part.key === 'name') return { path: `collections.names.${part.code}` };
+    return describeFilterValue(filterCategoryOf(collection), part.key as FilterKey, part.code, locale);
+}
+
 /** Strips descriptions, SEO and raw specs: this list is sent to the browser, so it must stay small. */
 export function toCardProduct(p: Product): CardProduct {
     return {
@@ -203,9 +251,10 @@ export function toCardProduct(p: Product): CardProduct {
         productLine: p.productLine,
         series: p.series,
         i18n: {
-            bg: { name: p.i18n.bg.name, variant: p.i18n.bg.variant },
-            en: { name: p.i18n.en.name, variant: p.i18n.en.variant },
+            bg: { name: p.i18n.bg.name },
+            en: { name: p.i18n.en.name },
         },
+        infoRow: productInfoRow(p),
         specifications: {
             appearance: { gradeCode: p.specifications?.appearance?.gradeCode },
             dimensions: p.specifications?.dimensions,

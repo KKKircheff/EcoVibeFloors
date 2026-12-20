@@ -8,6 +8,7 @@ import PageLayoutContainer from '@/components/layout/PageLayoutContainer';
 import Footer from '@/components/organisms/footer/Footer';
 import Breadcrumb from '@/components/molecules/breadcrumb/Breadcrumb';
 import { MobileShowroomCta } from '@/components/molecules/cta/MobileShowroomCta';
+import { toCardProduct } from '@/lib/products/filters';
 import { ProductGrid } from '@/components/organisms/grids/ProductGrid';
 import { routing } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo';
@@ -89,7 +90,7 @@ export default async function CataloguePatternPage({ params }: PatternPageProps)
 
             <PageLayoutContainer bgcolor="primary.contrastText" py={{ xs: 6, md: 10 }}>
                 <ProductGrid
-                    products={products}
+                    products={products.map(toCardProduct)}
                     showPriceUnit
                     emptyMessage={tCatalogue('empty')}
                     emptyAction={<MobileShowroomCta />}
