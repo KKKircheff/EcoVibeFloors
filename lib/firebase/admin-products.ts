@@ -24,10 +24,21 @@ function serialize(data: FirebaseFirestore.DocumentData): Record<string, unknown
     );
 }
 
+/**
+ * The Ter Hürne import creates new products as drafts, and the founder hides archived ones.
+ * Public pages, sitemap and cards show only a missing status or 'published'. A missing status
+ * counts as published, so all older products stay visible. The admin panel reads through
+ * lib/firebase/db.ts, so it still lists drafts and archived products.
+ */
+function isPublic(data: FirebaseFirestore.DocumentData): boolean {
+    const status = data.metadata?.status;
+    return status === undefined || status === 'published';
+}
+
 /** Fetch a single product by its slug (direct document ID lookup). */
 export async function getProductBySlug(slug: string): Promise<Product | null> {
     const snap = await adminDb.collection(COLLECTION).doc(slug).get();
-    if (!snap.exists) return null;
+    if (!snap.exists || !isPublic(snap.data()!)) return null;
     return { ...serialize(snap.data()!), slug: snap.id } as Product;
 }
 
@@ -39,7 +50,9 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
 // (counts, card images, sitemap) share a single Firestore read.
 export const getAllProducts = cache(async (): Promise<Product[]> => {
     const snap = await adminDb.collection(COLLECTION).get();
-    return snap.docs.map((d) => ({ ...serialize(d.data()), slug: d.id })) as Product[];
+    return snap.docs
+        .filter((d) => isPublic(d.data()))
+        .map((d) => ({ ...serialize(d.data()), slug: d.id })) as Product[];
 });
 
 /**
@@ -57,7 +70,9 @@ export async function getProductsByCollectionAndPattern(
         .where('collection', '==', collection)
         .where('pattern', '==', pattern)
         .get();
-    return snap.docs.map((d) => ({ ...serialize(d.data()), slug: d.id })) as Product[];
+    return snap.docs
+        .filter((d) => isPublic(d.data()))
+        .map((d) => ({ ...serialize(d.data()), slug: d.id })) as Product[];
 }
 
 // Some callers use the Storage folder name 'hy-wood'; Firestore stores 'hybrid-wood'.

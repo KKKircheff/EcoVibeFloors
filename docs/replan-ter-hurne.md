@@ -99,6 +99,15 @@ Verified on 8 logged-in product pages (founder screenshots), exact to the cent:
 - Pricing settings get `discountGroups` (editable in admin). Import stores `listPrice` + `discountGroup` in `product-costs`; `net` = listPrice × (1 − discount). Changing a discount + "Recalculate" updates all prices.
 - Stock levels are not available without login → dropped for now.
 
+### Stock and availability (founder, 2026-12-20)
+
+- **The website never shows stock or delivery times** (matches `docs/brand/rules.md` rule 2).
+- Flow: the customer sends a request (basket) or calls → the founder checks availability on the Ter Hürne portal → answers with the real delivery time.
+- A price-list entry only means "can be ordered", not "in stock".
+- Discontinued products: re-run the public scraper monthly; a product page that disappears → set `metadata.status = 'archived'` (hidden).
+- **Archived products are hidden** on public pages, like drafts.
+- Later option: ask Ter Hürne for an official dealer stock feed (file/API).
+
 ## Website check results (2026-12-20)
 
 - terhuerne.com product pages (sample of 9 lines): EAN, dimensions, ~22–33 spec fields, ~8–40 images, datasheets on all. **No prices anywhere** → prices only from price lists.
@@ -128,6 +137,32 @@ Verified on 8 logged-in product pages (founder screenshots), exact to the cent:
 - Same input for each writer: product specs + collection facts + the BG reference texts + `docs/translation-context/`.
 - Writers: **Claude Opus (decided)** vs Google Gemini via Antigravity in a second herdr pane.
 - ~5 products from different lines. Texts labelled A/B (blind). The founder picks; the winner writes the rest.
+
+## Sales model (founder, 2026-12-20)
+
+- **No samples by post.** The call to action is **"call our mobile showroom"** (a consultant with a van of samples visits the customer).
+- **Market: Sofia first.** Other cities later. Samples by post maybe later — not decided.
+- **The basket stays** (founder, 2026-12-20): it is a request list — the customer collects the products they are
+  interested in and sends one request. Not samples by post. In step 5, check its wording says "запитване" (request),
+  not "мостри по пощата", and add the mobile-showroom call to action next to it.
+
+## Brand kit (`docs/brand/`, copied 2026-12-20) — verify, do not trust blindly
+
+The marketing studio is still in development. Known gaps vs. this plan:
+1. `products/ter-hurne.md` has no **Dureco**, **wall panels** (SilentDesign, UniqueDesign, LivingWall) or **Divisio** → add facts from the scraped data in step 4b/5.
+2. **SPC naming conflict:** the kit says "keep SPC out of Ter Hürne claims" and calls Avatara "дизайнерска настилка" (not vinyl, Talcusan).
+   This plan has a page "SPC – твърди винилови подове" that also lists Avatara Perform. → Decide in step 5: page title must not call
+   Avatara "vinyl" (e.g. "SPC и твърди дизайнерски подове", or label Avatara cards "дизайнерска настилка").
+3. Links to `/bg/oak` become `/bg/parquet` after step 5.
+4. `brand.md` "Open questions" section is still open (eco claims, underfloor heating claims, delivery terms).
+Rules that already match this plan: no prices in texts, prices only for logged-in users (`AuthenticatedPrice`), no stock claims, no Floer, eco claims need proof, mobile showroom Sofia.
+
+## Storage protections (approved 2026-12-20, apply in step 4b)
+
+- **All images per product** (founder changed this 2026-12-20; avg ~7, max 25, ≈0.7 GB); scraped images are already WebP. Two sizes: full (max 1600 px) + thumbnail (400 px).
+- `next.config.ts` `images.qualities` 100 → **80**.
+- `storage.rules`: writes only `image/*`, max **5 MB** per file.
+- Founder: set a Google Cloud **budget alert** (e.g. €5/month).
 
 ## Build order
 

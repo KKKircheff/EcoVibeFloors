@@ -11,7 +11,7 @@ const PATTERNS = [
     'classic-olio', 'noblessse-olio', 'herringbone-olio',
     'dorpen', 'hongaarse-punt', 'landhuis',
     'walvisgraat-click', 'natuur-click', 'landhuis-click', 'tegel-click', 'visgraat-click',
-    'tile', 'panel', 'slat',
+    'tile', 'panel', 'slat', 'accessory',
 ];
 
 interface Props {

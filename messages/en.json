@@ -415,7 +415,8 @@
     "landhuisDescription": "Wide plank manor style with glue-down installation for maximum stability in high-traffic commercial environments.",
     "tile": "Tiles",
     "panel": "Panels",
-    "slat": "Slats"
+    "slat": "Slats",
+    "accessory": "Accessories"
   },
   "installationSystems": {
     "click": "Click System",
@@ -1899,9 +1900,14 @@
       "transportPack": "Transport per pack (€)",
       "categoryMargins": "Margin per collection (optional)",
       "marginBlank": "Blank = default margin",
+      "discountGroups": "Discount groups (%)",
+      "dgStandard": "Standard (parquet, Hywood, Dureco, Sōya, Avatara, panels)",
+      "dgAccessories": "Accessories (LivingWall, wall accessories)",
+      "dgDivisio": "Divisio",
+      "dgHelp": "0 to 90. Buying price = list price minus this discount",
       "save": "Save settings",
       "saved": "Settings saved",
-      "invalid": "Check the values: surcharge and VAT 0–100, margins 1–10, transport 0 or more.",
+      "invalid": "Check the values: surcharge and VAT 0–100, margins 1–10, transport 0 or more, discounts 0–90.",
       "costsTitle": "Products with a buying price",
       "empty": "No buying prices yet. Prices appear here when products have a cost entry.",
       "colProduct": "Product",

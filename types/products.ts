@@ -275,6 +275,7 @@ export type ProductPattern =
     | 'tile'
     | 'panel'
     | 'slat'
+    | 'accessory'
     // Hybrid Wood patterns (hy-wood collection)
     | 'classic-evo'
     | 'noblessse-evo'

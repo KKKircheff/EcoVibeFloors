@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
                 pathname: '/v0/b/*/o/**',
             },
         ],
-        qualities: [100],
+        qualities: [80],
         formats: ['image/webp', 'image/avif'],
     },
     modularizeImports: {

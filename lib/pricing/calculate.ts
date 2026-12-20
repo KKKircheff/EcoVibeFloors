@@ -6,18 +6,28 @@
 import { z } from 'zod';
 import { getPriceUnit, isValidCollection, type PriceUnit } from '@/types/products';
 
+export type DiscountGroup = 'standard' | 'accessories' | 'divisio';
+
+// Ter Hürne shows RRP = list price + 4.9%. This is the supplier's rule, not our editable surcharge.
+export const TER_HURNE_RRP_FACTOR = 1.049;
+
 export interface PricingSettings {
     surchargePct: number;
     vatPct: number;
     defaultMargin: number;
     categoryMargins: Record<string, number>;
     transport: Record<PriceUnit, number>;
+    // Percent off the supplier list price, per product group.
+    discountGroups: Record<DiscountGroup, number>;
 }
 
 export interface ProductCost {
     slug: string;
     sku: string;
     net: number;
+    // Set by the import. When both exist, "net" can be recomputed from the discount group.
+    listPrice?: number;
+    discountGroup?: DiscountGroup;
     rrp?: number;
     priceUnit?: PriceUnit;
     currency?: string;
@@ -31,6 +41,7 @@ export const DEFAULT_PRICING_SETTINGS: PricingSettings = {
     defaultMargin: 1.5,
     categoryMargins: {},
     transport: { m2: 0, piece: 0, pack: 0 },
+    discountGroups: { standard: 35, accessories: 42, divisio: 23 },
 };
 
 const money = (max: number) => z.number().finite().min(0).max(max);
@@ -44,7 +55,27 @@ export const pricingSettingsSchema = z.object({
         .record(z.string(), z.number().finite().min(1).max(10))
         .refine((m) => Object.keys(m).every(isValidCollection), 'Unknown collection'),
     transport: z.object({ m2: money(10000), piece: money(10000), pack: money(10000) }),
+    discountGroups: z.object({ standard: money(90), accessories: money(90), divisio: money(90) }),
 });
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** Buying price = list price minus the discount of the product's group. */
+export function netFromListPrice(listPrice: number, group: DiscountGroup, settings: PricingSettings): number {
+    return round2(listPrice * (1 - settings.discountGroups[group] / 100));
+}
+
+export function rrpFromListPrice(listPrice: number): number {
+    return round2(listPrice * TER_HURNE_RRP_FACTOR);
+}
+
+/** Net from list price + group when the cost doc has them, else the stored net (older products). */
+export function effectiveNet(cost: ProductCost, settings: PricingSettings): number {
+    if (cost.listPrice !== undefined && cost.discountGroup && cost.discountGroup in settings.discountGroups) {
+        return netFromListPrice(cost.listPrice, cost.discountGroup, settings);
+    }
+    return cost.net;
+}
 
 export function marginFor(settings: PricingSettings, collection: string): number {
     return settings.categoryMargins[collection] ?? settings.defaultMargin;

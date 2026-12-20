@@ -4,19 +4,31 @@ rules_version = '2';
 // Product images are publicly readable, but uploads are restricted
 service firebase.storage {
   match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null
+             && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Uploads must be images under 5 MB. Deletes are split out because
+    // request.resource is null on delete, so the image checks would block it.
+    function isSmallImage() {
+      return request.resource.contentType.matches('image/.*')
+             && request.resource.size < 5 * 1024 * 1024;
+    }
+
     // Public read access for product images
     // Authenticated admins (role === 'admin' in Firestore) can upload/delete
     match /products/{allPaths=**} {
       allow read: if true;
-      allow write: if request.auth != null
-                   && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      allow create, update: if isAdmin() && isSmallImage();
+      allow delete: if isAdmin();
     }
 
     // Public read access for author photos
     match /authors/{allPaths=**} {
       allow read: if true;
-      allow write: if request.auth != null
-                   && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      allow create, update: if isAdmin() && isSmallImage();
+      allow delete: if isAdmin();
     }
 
     // Block all other paths by default

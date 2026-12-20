@@ -27,6 +27,9 @@ export function PricingSettingsForm({ settings, onSaved }: Props) {
         m2: String(settings.transport.m2),
         piece: String(settings.transport.piece),
         pack: String(settings.transport.pack),
+        dg_standard: String(settings.discountGroups.standard),
+        dg_accessories: String(settings.discountGroups.accessories),
+        dg_divisio: String(settings.discountGroups.divisio),
         ...Object.fromEntries(MARGIN_COLLECTIONS.map((c) => [`cm_${c}`, String(settings.categoryMargins[c] ?? '')])),
     } as Record<string, string>);
     const [pending, setPending] = useState(false);
@@ -45,6 +48,11 @@ export function PricingSettingsForm({ settings, onSaved }: Props) {
             defaultMargin: Number(v.defaultMargin),
             categoryMargins,
             transport: { m2: Number(v.m2), piece: Number(v.piece), pack: Number(v.pack) },
+            discountGroups: {
+                standard: Number(v.dg_standard),
+                accessories: Number(v.dg_accessories),
+                divisio: Number(v.dg_divisio),
+            },
         };
         // Quick local hint only; the server validates again.
         if (!pricingSettingsSchema.safeParse(input).success) {
@@ -94,6 +102,12 @@ export function PricingSettingsForm({ settings, onSaved }: Props) {
                 <Typography variant="subtitle2">{t('categoryMargins')}</Typography>
                 <Grid container spacing={2}>
                     {MARGIN_COLLECTIONS.map((c) => field(`cm_${c}`, tc(c), t('marginBlank')))}
+                </Grid>
+                <Typography variant="subtitle2">{t('discountGroups')}</Typography>
+                <Grid container spacing={2}>
+                    {field('dg_standard', t('dgStandard'), t('dgHelp'), '0.1')}
+                    {field('dg_accessories', t('dgAccessories'), t('dgHelp'), '0.1')}
+                    {field('dg_divisio', t('dgDivisio'), t('dgHelp'), '0.1')}
                 </Grid>
                 <Stack direction="row">
                     <Button

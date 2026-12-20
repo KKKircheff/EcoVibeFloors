@@ -24,6 +24,7 @@ export async function getPricingSettings(): Promise<PricingSettings> {
         ...d,
         categoryMargins: d.categoryMargins ?? {},
         transport: { ...DEFAULT_PRICING_SETTINGS.transport, ...d.transport },
+        discountGroups: { ...DEFAULT_PRICING_SETTINGS.discountGroups, ...d.discountGroups },
     } as PricingSettings;
 }
 
