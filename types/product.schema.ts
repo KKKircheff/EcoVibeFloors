@@ -91,6 +91,7 @@ export const SpecificationsSchema = z.object({
  */
 export const LocalizedContentSchema = z.object({
     name: z.string().min(1, 'Product name is required'),
+    variant: z.string().optional(),
     description: z.string().optional(),
     finishingNote: z.string().nullable().optional(),
     features: z.array(z.string()).optional(),

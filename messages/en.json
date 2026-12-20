@@ -1443,6 +1443,7 @@
       "tabEnglish": "English (EN)",
       "name": "Name",
       "nameRequired": "{locale} name is required",
+      "variant": "Variant (optional, e.g. Wide plank)",
       "description": "Description",
       "features": "Features (one per line)",
       "featuresHelp": "Enter each feature on a new line",

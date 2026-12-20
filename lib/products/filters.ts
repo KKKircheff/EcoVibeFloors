@@ -200,7 +200,12 @@ export function toCardProduct(p: Product): CardProduct {
         priceUnit: p.priceUnit,
         constructionType: p.constructionType,
         origin: resolveOrigin(p),
-        i18n: { bg: { name: p.i18n.bg.name }, en: { name: p.i18n.en.name } },
+        productLine: p.productLine,
+        series: p.series,
+        i18n: {
+            bg: { name: p.i18n.bg.name, variant: p.i18n.bg.variant },
+            en: { name: p.i18n.en.name, variant: p.i18n.en.variant },
+        },
         specifications: {
             appearance: { gradeCode: p.specifications?.appearance?.gradeCode },
             dimensions: p.specifications?.dimensions,

@@ -14,6 +14,7 @@ import OriginBadge from '@/components/atoms/badges/OriginBadge';
 import DesignFamilyLinks from '@/components/molecules/links/DesignFamilyLinks';
 import { getProductsByDesignFamily } from '@/lib/firebase/admin-products';
 import { resolveOrigin } from '@/lib/products/origin';
+import { nameWithVariant, seriesLabel, subtitleLine } from '@/lib/products/displayName';
 import { toRouteCollection } from '@/lib/products/catalogue';
 import { getPriceUnit, type Product } from '@/types/products';
 import { getStorageUrl } from '@/lib/utils/getStorageUrl';
@@ -43,16 +44,20 @@ export async function CatalogueProductDetail({
     const tProducts = await getTranslations('products');
     const tBreadcrumb = await getTranslations('breadcrumb');
     const tNames = await getTranslations('collections.names');
+    const tFilterValues = await getTranslations('filters.values');
 
     const content = product.i18n[locale as 'bg' | 'en'];
     const patternName = tPatterns(pattern as 'plank');
+    // Alt text, basket and links use name + variant; the SEO title keeps the plain name.
+    const fullName = nameWithVariant(content);
+    const subtitle = subtitleLine(content.variant, seriesLabel(product, (key) => tFilterValues(key as 'brand.soya')));
 
     const breadcrumbItems = [
         { label: tBreadcrumb('home'), href: '/' },
         { label: tBreadcrumb('collections'), href: '/collections' },
         { label: tNames(routeCollection as 'parquet'), href: `/${routeCollection}` },
         { label: patternName, href: `/${routeCollection}/${pattern}` },
-        { label: content.name },
+        { label: fullName },
     ];
 
     const imageUrls = product.images.map(
@@ -70,7 +75,7 @@ export async function CatalogueProductDetail({
     for (const p of others.filter((o) => o.collection !== product.collection)) {
         const route = toRouteCollection(p.collection);
         const list = buildsByRoute.get(route) ?? [];
-        list.push({ name: p.i18n[locale as 'bg' | 'en'].name, href: hrefOf(p) });
+        list.push({ name: nameWithVariant(p.i18n[locale as 'bg' | 'en']), href: hrefOf(p) });
         buildsByRoute.set(route, list);
     }
     const otherBuilds = [...buildsByRoute].map(([route, items]) => ({
@@ -81,7 +86,7 @@ export async function CatalogueProductDetail({
     const sameLine = others
         .filter((p) => p.collection === product.collection)
         .slice(0, 6)
-        .map((p) => ({ name: p.i18n[locale as 'bg' | 'en'].name, href: hrefOf(p) }));
+        .map((p) => ({ name: nameWithVariant(p.i18n[locale as 'bg' | 'en']), href: hrefOf(p) }));
 
     const dim = product.specifications?.dimensions ?? product.dimensions;
     const dimensionLines = [
@@ -108,7 +113,7 @@ export async function CatalogueProductDetail({
                 <Breadcrumb items={breadcrumbItems} />
                 <Grid container spacing={{ xs: 4, md: 12 }}>
                     <Grid size={{ xs: 12, md: 6 }}>
-                        <ProductImageGallery images={imageUrls} productName={content.name} />
+                        <ProductImageGallery images={imageUrls} productName={fullName} />
                     </Grid>
 
                     <Grid size={{ xs: 12, md: 6 }}>
@@ -120,9 +125,16 @@ export async function CatalogueProductDetail({
                                 alignItems={{ xs: 'flex-start', sm: 'baseline' }}
                                 justifyContent="space-between"
                             >
-                                <Typography variant="h3" component="h1" color="text.primary">
-                                    {content.name}
-                                </Typography>
+                                <Stack>
+                                    <Typography variant="h3" component="h1" color="text.primary">
+                                        {content.name}
+                                    </Typography>
+                                    {subtitle ? (
+                                        <Typography variant="subtitle2" color="info.400">
+                                            {subtitle}
+                                        </Typography>
+                                    ) : null}
+                                </Stack>
                                 <AuthenticatedPrice
                                     price={product.price}
                                     unit={getPriceUnit(product)}
@@ -157,7 +169,7 @@ export async function CatalogueProductDetail({
                             <ProductActions
                                 product={{
                                     sku: product.sku,
-                                    productName: content.name,
+                                    productName: fullName,
                                     collection: product.collection,
                                     pattern: product.pattern,
                                     price: product.price,

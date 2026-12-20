@@ -12,6 +12,7 @@ import { toRouteCollection } from '@/lib/products/catalogue';
 import { AuthenticatedPrice } from '@/components/molecules/price/AuthenticatedPrice';
 import OriginBadge from '@/components/atoms/badges/OriginBadge';
 import { resolveOrigin } from '@/lib/products/origin';
+import { seriesLabel, subtitleLine } from '@/lib/products/displayName';
 
 export interface ProductCardProps {
     product: CardProduct;
@@ -28,6 +29,10 @@ export function ProductCard({ product, showPriceUnit = false }: ProductCardProps
     const [hoverImageLoaded, setHoverImageLoaded] = useState(false);
 
     const localizedContent = product.i18n[locale as keyof typeof product.i18n];
+    const subtitle = subtitleLine(
+        localizedContent.variant,
+        seriesLabel(product, (key) => t(`filters.values.${key}` as 'filters.title'))
+    );
 
     // Index 0 = gallery card, index 1 = hover. Matches the admin ProductImageManager labels.
     const mainImageIndex = product.displayImages?.[0] ?? 0;
@@ -156,6 +161,7 @@ export function ProductCard({ product, showPriceUnit = false }: ProductCardProps
                     <Typography variant="h4" component="h3" gutterBottom sx={{ flexGrow: 1 }}>
                         {localizedContent.name}
                     </Typography>
+                    {subtitle ? <Typography variant="subtitle2">{subtitle}</Typography> : null}
                     <Stack direction="column" spacing={0.5}>
                         <Stack direction={{ xs: 'column', md: 'row' }} alignItems={'çenter'} justifyContent={'space-between'}>
                             {product.specifications?.appearance?.gradeCode ? <Typography variant="subtitle1">

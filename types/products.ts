@@ -113,6 +113,7 @@ export interface SEOMetadata {
 
 export interface LocalizedContent {
     name: string;
+    variant?: string; // Ter Hürne: e.g. "Wide plank"; empty string when none
     description?: string;
     finishingNote?: string | null; // Note about finishing options for unfinished products
     features?: string[];
@@ -215,8 +216,10 @@ export type CardProduct = Pick<
     | 'priceUnit'
     | 'constructionType'
     | 'origin'
+    | 'productLine'
+    | 'series'
 > & {
-    i18n: Record<'bg' | 'en', { name: string }>;
+    i18n: Record<'bg' | 'en', { name: string; variant?: string }>;
     specifications?: {
         appearance?: Pick<Appearance, 'gradeCode'>;
         dimensions?: Dimensions;

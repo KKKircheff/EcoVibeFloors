@@ -38,12 +38,14 @@ export interface ProductFormValues {
     i18n: {
         bg: {
             name: string;
+            variant: string;
             description: string;
             features: string[];
             seo: { title: string; description: string; keywords: string[] };
         };
         en: {
             name: string;
+            variant: string;
             description: string;
             features: string[];
             seo: { title: string; description: string; keywords: string[] };
@@ -103,6 +105,7 @@ function productToFormValues(product: Product): ProductFormValues {
         i18n: {
             bg: {
                 name: product.i18n?.bg?.name ?? '',
+                variant: product.i18n?.bg?.variant ?? '',
                 description: product.i18n?.bg?.description ?? '',
                 features: product.i18n?.bg?.features ?? [],
                 seo: {
@@ -117,6 +120,7 @@ function productToFormValues(product: Product): ProductFormValues {
             },
             en: {
                 name: product.i18n?.en?.name ?? '',
+                variant: product.i18n?.en?.variant ?? '',
                 description: product.i18n?.en?.description ?? '',
                 features: product.i18n?.en?.features ?? [],
                 seo: {
@@ -205,6 +209,7 @@ function formValuesToProduct(values: ProductFormValues, isEdit: boolean): Omit<P
         i18n: {
             bg: {
                 name: values.i18n.bg.name,
+                variant: values.i18n.bg.variant,
                 description: values.i18n.bg.description,
                 features: values.i18n.bg.features.filter(Boolean),
                 seo: {
@@ -215,6 +220,7 @@ function formValuesToProduct(values: ProductFormValues, isEdit: boolean): Omit<P
             },
             en: {
                 name: values.i18n.en.name,
+                variant: values.i18n.en.variant,
                 description: values.i18n.en.description,
                 features: values.i18n.en.features.filter(Boolean),
                 seo: {
@@ -261,8 +267,8 @@ const defaultValues: ProductFormValues = {
     origin: '',
     priceUnit: '',
     i18n: {
-        bg: { name: '', description: '', features: [], seo: { title: '', description: '', keywords: [] } },
-        en: { name: '', description: '', features: [], seo: { title: '', description: '', keywords: [] } },
+        bg: { name: '', variant: '', description: '', features: [], seo: { title: '', description: '', keywords: [] } },
+        en: { name: '', variant: '', description: '', features: [], seo: { title: '', description: '', keywords: [] } },
     },
     specifications: {
         dimensions: { length: '', width: '', thickness: '' },

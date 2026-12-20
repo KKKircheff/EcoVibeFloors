@@ -38,6 +38,13 @@ function LocalePanel({
                 )}
             />
             <Controller
+                name={`${prefix}.variant`}
+                control={control}
+                render={({ field }) => (
+                    <TextField {...field} label={t('variant')} size="small" fullWidth />
+                )}
+            />
+            <Controller
                 name={`${prefix}.description`}
                 control={control}
                 render={({ field }) => (
