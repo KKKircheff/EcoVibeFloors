@@ -91,3 +91,14 @@ click (also "клик система"), UV, HDF, SPC, LVT, FSC, AC5, V-кана�
 ## Rooms
 
 дневна / хол, спалня, кухня, баня, коридор / антре, детска стая, офис, търговско помещение.
+
+## Word choice — the everyday-word test (founder, 2026-12-20)
+
+Use words in this order:
+1. **Glossary term first.** If this glossary has the term, use it — even when it is technical (трислоен, ламели, четкана,
+   V-фуга, клик система, клас на натоварване, подово отопление). These are the words a Bulgarian flooring expert uses. Explain once if needed.
+2. **Otherwise an everyday word** a typical Sofia homeowner (30–55) knows without a dictionary (дъб, ясен, бук, орех, бор, камък, плочка).
+3. **Otherwise describe it** in plain words. Never use rare, bookish, regional or Russian-sounding words, and never translate a foreign
+   trade word literally. Example: not "лиственица" → "светъл дървесен декор с жива, изразена шарка".
+
+Rare tree and material names count as rare words (e.g. лиственица). Product names (e.g. "Larch Bornholm") are never translated and stay as they are.
