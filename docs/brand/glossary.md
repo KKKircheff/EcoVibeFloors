@@ -1,0 +1,91 @@
+# Glossary: BG and EN
+
+> Sources: workfolder `tools/domain/flooring-terminology-bg-en.md`, `strategy/brand-voice.md` §5.3; website
+> `docs/translation-context/terminology-map.json`, `messages/bg.json`; product data. Date: 2026-11-13.
+> Rule: one term per text. Explain abbreviations on first use.
+
+## Names never translated (exact spelling)
+
+
+| Name                                                                                          | Note                                                                                                |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **EcoVibe Floors**                                                                            | brand name in text (open: "EcoVibeFloors"). Hashtag `#EcoVibeFloors`. Domain ecovibefloors.com      |
+| **Ter Hürne**                                                                                 | with umlaut ü. Only in hashtags: `#TerHurne`                                                        |
+| **Dutch Interior Group** / **DIG**                                                            | write the full name first, then DIG. Hashtag `#DutchInteriorGroup`                                  |
+| **Hywood**                                                                                    | Ter Hürne line. The website collection is called **Hybrid Wood** (BG explanation: "хибридно дърво") |
+| **Naturholz**, **Tailored**, **Avatara**, **Sōya**                                            | Ter Hürne lines (Sōya with ō; "Soya" is acceptable in hashtags)                                     |
+| **Nature Protec EVO** (lacquer), **Nature Protec OLIO** (oil)                                 | Ter Hürne surface names                                                                             |
+| **CLICKitEASY**, **CLICKitEASY Pro / HB**, **LOCKitEASY**                                     | Ter Hürne connection systems                                                                        |
+| **Aqua-Seal**, **Talcusan®**, **SoftSense**                                                   | Ter Hürne material names                                                                            |
+| Collection names: Classic, Noblesse, Herringbone, Elements, Estate, Unique, Moods of Provence | keep in Latin                                                                                       |
+| DIG product names (Amsterdam, Lonneker, Budapest Chevron...)                                  | the site also shows BG forms (Амстердам...). Use the site's form for the language                   |
+
+
+## Kept in Latin script
+
+click (also "клик система"), UV, HDF, SPC, LVT, FSC, AC5, V-канал (V-groove).
+
+## Product types
+
+
+| English                              | Bulgarian                                                     | Note                                                  |
+| ------------------------------------ | ------------------------------------------------------------- | ----------------------------------------------------- |
+| engineered parquet                   | инженерен паркет / трислоен / многослоен паркет               | main term; both are understood                        |
+| solid wood parquet                   | масивен паркет                                                | DIG has a few solid oak products                      |
+| real wood floor on HDF core (Hywood) | хибридно дърво; "истински дъб върху водоустойчива HDF основа" | not vinyl                                             |
+| luxury vinyl tiles                   | LVT настилка (Luxury Vinyl Tiles)                             | Ter Hürne Sōya                                        |
+| design floor                         | дизайнерска настилка                                          | Ter Hürne Avatara (type: see `products/ter-hurne.md`) |
+| laminate                             | ламинат                                                       | not in our range; only for comparison of types        |
+
+
+## Construction and surface
+
+
+| English                             | Bulgarian                                                       |
+| ----------------------------------- | --------------------------------------------------------------- |
+| top layer / wear layer              | горен слой (от естествен дъб)                                   |
+| HDF core                            | HDF основа / ядро: "плоча от дървесни влакна с висока плътност" |
+| oak / walnut / ash                  | дъб / орех / ясен                                               |
+| lacquer, UV lacquer                 | лак, UV лак (лакирана повърхност)                               |
+| oil finish                          | маслено покритие (омаслена повърхност)                          |
+| unfinished                          | необработен (без финиш)                                         |
+| brushed                             | брашована / четкана повърхност                                  |
+| bevel, micro bevel                  | фаска, микрофаска                                               |
+| colour treatment                    | цветова обработка                                               |
+| grade: even / balanced / expressive | равномерен / балансиран / изразителен клас (визуален клас)      |
+| rustic / select                     | рустик / селект                                                 |
+
+
+## Formats
+
+
+| English                          | Bulgarian                                                                                                                                                                                                                           |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| plank (one wooden floor element) | **ламели** (main word). Allowed: **паркетни елементи** (specs, tables). Avoid: **дъсчици** (short herringbone pieces),"парчета" and "плочки" for wooden floor elements ("плочки" sounds like tiles). Confirmed by Kiril, 2026-11-19 |
+| extra-wide plank                 | екстра широка дъска                                                                                                                                                                                                                 |
+| 3-strip                          | трилентов                                                                                                                                                                                                                           |
+| herringbone                      | рибена кост                                                                                                                                                                                                                         |
+| chevron                          | шеврон (унгарска шарка)                                                                                                                                                                                                             |
+
+
+## Installation
+
+
+| English                      | Bulgarian                               |
+| ---------------------------- | --------------------------------------- |
+| click system                 | клик система                            |
+| floating installation        | плаващ монтаж                           |
+| glue-down                    | лепене / монтаж чрез залепване          |
+| underlay                     | подложка                                |
+| subfloor                     | подова основа                           |
+| underfloor heating / cooling | подово отопление / охлаждане            |
+| expansion gap                | дилатационна фуга                       |
+| acclimatisation              | аклиматизация                           |
+| wet room                     | мокро помещение                         |
+| usage class                  | клас на натоварване (клас на износване) |
+| skirting                     | перваз                                  |
+
+
+## Rooms
+
+дневна / хол, спалня, кухня, баня, коридор / антре, детска стая, офис, търговско помещение.
