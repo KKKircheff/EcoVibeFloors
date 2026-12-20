@@ -15,6 +15,7 @@ import { PiBag } from 'react-icons/pi';
 import { AuthMenu } from '@/components/molecules/nav/AuthMenu';
 import { useAuth } from '@/hooks';
 import { isAdminEmail } from '@/lib/admin-config';
+import { useTranslations } from 'next-intl';
 
 type Props = {
     routes: NavRoute[],
@@ -33,6 +34,7 @@ const SideDrawer = ({
 }: Props) => {
 
     const { itemCount } = useSampleBasket();
+    const tNav = useTranslations('navigation');
     const router = useRouter();
     const { user } = useAuth();
     const showAdminLink = isAdminEmail(user?.email);
@@ -131,7 +133,7 @@ const SideDrawer = ({
                     <Stack direction="row" alignItems="center" spacing={1}>
                         <IconButton
                             onClick={navigateToBasket}
-                            aria-label="Sample basket"
+                            aria-label={tNav('requestList')}
                         >
                             <Badge badgeContent={itemCount} color="primary">
                                 <PiBag

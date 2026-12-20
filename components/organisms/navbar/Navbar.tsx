@@ -152,7 +152,7 @@ export default function Navbar({ locale }: Props) {
                         <AuthMenu isScrolled={isScrolled} />
                         <IconButton
                             onClick={navigateToBasket}
-                            aria-label="Sample basket"
+                            aria-label={t('requestList')}
                         >
                             <Badge badgeContent={itemCount} color="primary">
                                 <PiBag

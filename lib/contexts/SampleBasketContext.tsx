@@ -11,9 +11,16 @@ export interface SampleItem {
     imageUrl: string;
 }
 
+// `code` lets the UI show a translated message; `message` is only a plain fallback.
+export interface AddItemResult {
+    success: boolean;
+    code: 'added' | 'exists' | 'max';
+    message: string;
+}
+
 interface SampleBasketContextType {
     items: SampleItem[];
-    addItem: (item: SampleItem) => { success: boolean; message: string };
+    addItem: (item: SampleItem) => AddItemResult;
     removeItem: (sku: string) => void;
     clearBasket: () => void;
     isInBasket: (sku: string) => boolean;
@@ -23,7 +30,8 @@ interface SampleBasketContextType {
 const SampleBasketContext = createContext<SampleBasketContextType | undefined>(undefined);
 
 const STORAGE_KEY = 'ecovibefloors_sample_basket';
-const MAX_ITEMS = 5;
+export const MAX_BASKET_ITEMS = 5;
+const MAX_ITEMS = MAX_BASKET_ITEMS;
 
 export function SampleBasketProvider({ children }: { children: ReactNode }) {
     const [items, setItems] = useState<SampleItem[]>([]);
@@ -51,19 +59,19 @@ export function SampleBasketProvider({ children }: { children: ReactNode }) {
         }
     }, [items, isHydrated]);
 
-    const addItem = (item: SampleItem): { success: boolean; message: string } => {
+    const addItem = (item: SampleItem): AddItemResult => {
         // Check if already in basket
         if (items.some((i) => i.sku === item.sku)) {
-            return { success: false, message: 'Sample already in basket' };
+            return { success: false, code: 'exists', message: 'Product already in the request' };
         }
 
         // Check max limit
         if (items.length >= MAX_ITEMS) {
-            return { success: false, message: `Maximum ${MAX_ITEMS} samples allowed` };
+            return { success: false, code: 'max', message: `Maximum ${MAX_ITEMS} products allowed` };
         }
 
         setItems((prev) => [...prev, item]);
-        return { success: true, message: 'Sample added to basket' };
+        return { success: true, code: 'added', message: 'Product added to the request' };
     };
 
     const removeItem = (sku: string) => {

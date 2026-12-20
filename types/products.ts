@@ -214,11 +214,13 @@ export type CardProduct = Pick<
     | 'price'
     | 'priceUnit'
     | 'constructionType'
+    | 'origin'
 > & {
     i18n: Record<'bg' | 'en', { name: string }>;
     specifications?: {
         appearance?: Pick<Appearance, 'gradeCode'>;
         dimensions?: Dimensions;
+        certifications?: Pick<Certifications, 'countryCode'>;
     };
 };
 

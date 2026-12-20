@@ -6,6 +6,7 @@
  * (specifications.general). One mapping function turns it into short codes; messages turn codes into BG/EN words.
  */
 import type { CardProduct, Product } from '@/types/products';
+import { resolveOrigin } from '@/lib/products/origin';
 
 export type FilterCategory =
     | 'parquet'
@@ -82,11 +83,8 @@ function finishOf(p: Product): string | undefined {
 function valueOf(p: Product, key: FilterKey): string | undefined {
     const g = general(p);
     switch (key) {
-        case 'origin': {
-            if (p.origin) return p.origin;
-            const c = lower(p.specifications?.certifications?.countryCode);
-            return c === 'netherlands' ? 'nl' : c === 'germany' ? 'de' : undefined;
-        }
+        case 'origin':
+            return resolveOrigin(p);
         case 'wood': {
             // Decor wall panels are prints, not wood: only the veneer (SilentDesign) panels carry a species.
             if (p.collection === 'wall-panels' && p.productLine !== 'silentdesign') return undefined;
@@ -201,6 +199,7 @@ export function toCardProduct(p: Product): CardProduct {
         price: p.price,
         priceUnit: p.priceUnit,
         constructionType: p.constructionType,
+        origin: resolveOrigin(p),
         i18n: { bg: { name: p.i18n.bg.name }, en: { name: p.i18n.en.name } },
         specifications: {
             appearance: { gradeCode: p.specifications?.appearance?.gradeCode },

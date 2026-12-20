@@ -5,16 +5,25 @@ import { useTranslations } from 'next-intl';
 import PrimaryActionButton from '@/components/atoms/buttons/PrimaryActionButton';
 import { useRouter } from '@/i18n/navigation';
 
-// Same number as the footer. Samples are not sent by post: the customer calls and a consultant visits with samples.
+// Same number as the footer. We do not send samples by post: the customer calls and a consultant visits with samples.
 const SHOWROOM_PHONE = '+359876962484';
 
-export function MobileShowroomCta() {
+interface MobileShowroomCtaProps {
+    // Smaller, left-aligned version that sits next to a form button.
+    compact?: boolean;
+}
+
+export function MobileShowroomCta({ compact = false }: MobileShowroomCtaProps) {
     const t = useTranslations('catalogue.showroom');
     const router = useRouter();
 
     return (
-        <Stack spacing={3} alignItems="center" textAlign="center">
-            <Typography variant="h4" component="h2" fontWeight={600}>
+        <Stack
+            spacing={compact ? 1.5 : 3}
+            alignItems={compact ? 'flex-start' : 'center'}
+            textAlign={compact ? 'left' : 'center'}
+        >
+            <Typography variant={compact ? 'h6' : 'h4'} component="h2" fontWeight={600}>
                 {t('title')}
             </Typography>
             <Typography variant="body1" maxWidth="640px">

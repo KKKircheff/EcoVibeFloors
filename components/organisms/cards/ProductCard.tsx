@@ -10,6 +10,8 @@ import { ProductCardSkeleton } from '@/components/atoms/feedback/ProductCardSkel
 import { getStorageUrl } from '@/lib/utils/getStorageUrl';
 import { toRouteCollection } from '@/lib/products/catalogue';
 import { AuthenticatedPrice } from '@/components/molecules/price/AuthenticatedPrice';
+import OriginBadge from '@/components/atoms/badges/OriginBadge';
+import { resolveOrigin } from '@/lib/products/origin';
 
 export interface ProductCardProps {
     product: CardProduct;
@@ -112,6 +114,10 @@ export function ProductCard({ product, showPriceUnit = false }: ProductCardProps
                 <Box
                     borderRadius={borderRadius.sm}
                     sx={{ position: 'relative', width: '100%', paddingBottom: '120%' }}>
+                    <OriginBadge
+                        origin={resolveOrigin(product)}
+                        sx={{ position: 'absolute', top: 8, left: 8, zIndex: 1 }}
+                    />
                     <Image
                         src={mainImageUrl}
                         alt={product.imageAlt[locale as keyof typeof product.imageAlt]}

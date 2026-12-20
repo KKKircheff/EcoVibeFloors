@@ -45,8 +45,8 @@
     "semantic_hash": ""
   },
   "app/api/chat/route.ts": {
-    "mtime": 1780137230.9946861,
-    "ast_hash": "8bfa5e66554692ada194636fe5b0f204",
+    "mtime": 1797786080.0538855,
+    "ast_hash": "cd748717261c886dda2b1f222beed85c",
     "semantic_hash": ""
   },
   "app/[locale]/layout.tsx": {
@@ -515,8 +515,8 @@
     "semantic_hash": ""
   },
   "app/[locale]/hybrid-wood/[pattern]/[slug]/page.tsx": {
-    "mtime": 1775990895.4356437,
-    "ast_hash": "917478c171cce01570727a53206a5e8b",
+    "mtime": 1797786257.1651163,
+    "ast_hash": "0104142fa11319fb20b43f8c4cfe67a2",
     "semantic_hash": ""
   },
   "app/[locale]/privacy-policy/page.tsx": {
@@ -530,8 +530,8 @@
     "semantic_hash": ""
   },
   "app/[locale]/sample-basket/SampleBasketContent.section.tsx": {
-    "mtime": 1775299391.2217693,
-    "ast_hash": "d58adf4bf0eebc63893f88cfe2cffed5",
+    "mtime": 1797786058.6273868,
+    "ast_hash": "1cef62047d6971a20648daf9cc4a7de3",
     "semantic_hash": ""
   },
   "app/[locale]/terms-of-service/page.tsx": {
@@ -865,8 +865,8 @@
     "semantic_hash": ""
   },
   "components/molecules/samples/SampleBasketItem.tsx": {
-    "mtime": 1775297769.5768585,
-    "ast_hash": "f82a254530d3556ca5dcf2fcae462f80",
+    "mtime": 1797785838.3221953,
+    "ast_hash": "4d4c277cae5acafc297d17d4f07b7949",
     "semantic_hash": ""
   },
   "components/organisms/basket/EmptyBasket.tsx": {
@@ -900,8 +900,8 @@
     "semantic_hash": ""
   },
   "components/organisms/cards/ProductCard.tsx": {
-    "mtime": 1797784787.6496248,
-    "ast_hash": "92e9473fe447ff225d4a94f3a563e85c",
+    "mtime": 1797786118.7696228,
+    "ast_hash": "a65debe4d149fc53ad7d901e36396558",
     "semantic_hash": ""
   },
   "components/organisms/cards/ProductCollectionCard.tsx": {
@@ -980,13 +980,13 @@
     "semantic_hash": ""
   },
   "components/organisms/navbar/Navbar.tsx": {
-    "mtime": 1776006854.3981926,
-    "ast_hash": "ff16b6811e2b6d1a4a81a4c11229a18b",
+    "mtime": 1797785749.060648,
+    "ast_hash": "857c24817e97bd5c8c05e4d06152bf89",
     "semantic_hash": ""
   },
   "components/organisms/navbar/SideDrawer.tsx": {
-    "mtime": 1775421286.9911444,
-    "ast_hash": "b7ce17729ff540170900f6a56e7c7729",
+    "mtime": 1797785798.7681036,
+    "ast_hash": "2747327c332eff37e8ba3aa17163b520",
     "semantic_hash": ""
   },
   "components/organisms/navbar/UnderNavBar.tsx": {
@@ -1000,8 +1000,8 @@
     "semantic_hash": ""
   },
   "components/organisms/product-detail/ProductActions.tsx": {
-    "mtime": 1775297534.2355046,
-    "ast_hash": "8f85e130e08633f30a97316e1d7d298d",
+    "mtime": 1797785929.1293447,
+    "ast_hash": "966ec2368401c548b10eb2abd20cbee5",
     "semantic_hash": ""
   },
   "components/organisms/product-detail/ProductImageGallery.tsx": {
@@ -1140,8 +1140,8 @@
     "semantic_hash": ""
   },
   "lib/contexts/SampleBasketContext.tsx": {
-    "mtime": 1760598722.5026994,
-    "ast_hash": "075d31c627fa28df8c52ef3642aa0777",
+    "mtime": 1797785940.4706213,
+    "ast_hash": "f3280bc62a2e752d33739849b6b3ad73",
     "semantic_hash": ""
   },
   "lib/contexts/ToastContext.tsx": {
@@ -1150,8 +1150,8 @@
     "semantic_hash": ""
   },
   "lib/firebase/admin-products.ts": {
-    "mtime": 1797783626.935248,
-    "ast_hash": "7e107c3ce032146e68e4fb94c6a39d40",
+    "mtime": 1797786178.694349,
+    "ast_hash": "5649af4704972a3b5454fa02a56c38b3",
     "semantic_hash": ""
   },
   "lib/firebase/auth.ts": {
@@ -1335,8 +1335,8 @@
     "semantic_hash": ""
   },
   "types/products.ts": {
-    "mtime": 1797784787.6496248,
-    "ast_hash": "6f3624d377b6c1f3a14161f383ac3149",
+    "mtime": 1797785696.038586,
+    "ast_hash": "e6427c308bb5a8e1e6549e1ab8887d30",
     "semantic_hash": ""
   },
   "types/treatments.ts": {
@@ -1675,8 +1675,8 @@
     "semantic_hash": ""
   },
   "components/molecules/cta/MobileShowroomCta.tsx": {
-    "mtime": 1797782517.702011,
-    "ast_hash": "ce50c3734fe5b57ef957e8afbb9361cd",
+    "mtime": 1797785960.8291223,
+    "ast_hash": "a14bd5573a8371e9c9a3b65083e41059",
     "semantic_hash": ""
   },
   "lib/products/catalogue.ts": {
@@ -1845,8 +1845,8 @@
     "semantic_hash": ""
   },
   "app/[locale]/parquet/[pattern]/[sku]/page.tsx": {
-    "mtime": 1797783801.270435,
-    "ast_hash": "ec073c2495db2b672f80d78f602b3b07",
+    "mtime": 1797786281.3198292,
+    "ast_hash": "d17c4f0fa1ec06aa128fcbaa666c911f",
     "semantic_hash": ""
   },
   "app/[locale]/parquet/[pattern]/page.tsx": {
@@ -1875,8 +1875,8 @@
     "semantic_hash": ""
   },
   "components/organisms/product-detail/CatalogueProductDetail.tsx": {
-    "mtime": 1797783697.6800444,
-    "ast_hash": "8f50ccf9b6c0930bb5e99bc5098d2f37",
+    "mtime": 1797786209.278753,
+    "ast_hash": "1a46c809aa5b8bbaac73d8da36221fa2",
     "semantic_hash": ""
   },
   "components/organisms/product-detail/catalogueSpecCategories.ts": {
@@ -1910,13 +1910,33 @@
     "semantic_hash": ""
   },
   "lib/products/filters.ts": {
-    "mtime": 1797784930.4256048,
-    "ast_hash": "826df5d239a6dcf39c88350e023a6231",
+    "mtime": 1797785663.6251707,
+    "ast_hash": "c192230e0ac2a443d8ba8ca355ef1465",
     "semantic_hash": ""
   },
   "tmp/vibe/single-source/scratch/print-facets.ts": {
     "mtime": 1797785004.8514547,
     "ast_hash": "c651cfbb300cdc3a8374676ca65ae663",
+    "semantic_hash": ""
+  },
+  "components/atoms/badges/OriginBadge.tsx": {
+    "mtime": 1797785733.351138,
+    "ast_hash": "5645bc7e7a0c7757c908f2e57407f6b3",
+    "semantic_hash": ""
+  },
+  "components/molecules/links/DesignFamilyLinks.tsx": {
+    "mtime": 1797786221.929001,
+    "ast_hash": "355bbb602a3f6a31f2dd2de21450a63a",
+    "semantic_hash": ""
+  },
+  "lib/products/origin.ts": {
+    "mtime": 1797785625.5979953,
+    "ast_hash": "35d0d231452d4972f71aa719a2914bea",
+    "semantic_hash": ""
+  },
+  "tmp/vibe/single-source/scratch/print-origin-families.ts": {
+    "mtime": 1797786317.7948413,
+    "ast_hash": "5f601445a4a840813c0434e52a752275",
     "semantic_hash": ""
   }
 }

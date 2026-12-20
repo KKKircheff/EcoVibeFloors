@@ -100,6 +100,15 @@ export async function getProductsByCollection(collection: string): Promise<Produ
     return names.flatMap((n) => all.filter((p) => p.collection === n));
 }
 
+/**
+ * Products that share a designFamily (e.g. one design in LVT and in SPC). Public only, like every read here.
+ * Filters the cached full read, so it costs no extra query.
+ */
+export async function getProductsByDesignFamily(designFamily: string): Promise<Product[]> {
+    const all = await getAllProducts();
+    return all.filter((p) => p.designFamily === designFamily);
+}
+
 /** Find one product by SKU inside a collection (used for card images). */
 export async function getProductBySku(collection: string, sku: string): Promise<Product | null> {
     const products = await getProductsByCollection(collection);

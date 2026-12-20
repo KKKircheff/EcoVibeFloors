@@ -10,6 +10,11 @@ import ProductActions from '@/components/organisms/product-detail/ProductActions
 import { ProductSpecs } from '@/components/organisms/product-sections/ProductSpecs';
 import { AuthenticatedPrice } from '@/components/molecules/price/AuthenticatedPrice';
 import { ProductJsonLd } from '@/components/atoms/seo/ProductJsonLd';
+import OriginBadge from '@/components/atoms/badges/OriginBadge';
+import DesignFamilyLinks from '@/components/molecules/links/DesignFamilyLinks';
+import { getProductsByDesignFamily } from '@/lib/firebase/admin-products';
+import { resolveOrigin } from '@/lib/products/origin';
+import { toRouteCollection } from '@/lib/products/catalogue';
 import { getPriceUnit, type Product } from '@/types/products';
 import { getStorageUrl } from '@/lib/utils/getStorageUrl';
 import { buildSpecCategories } from './catalogueSpecCategories';
@@ -57,6 +62,27 @@ export async function CatalogueProductDetail({
     const specCategories = buildSpecCategories(product, (key) => tProducts(key as 'price'));
     const canonicalUrl = `https://ecovibefloors.com/${locale}/${routeCollection}/${pattern}/${slug}`;
 
+    // Same design in other categories (e.g. LVT <-> SPC), and in other series of this category.
+    const family = product.designFamily ? await getProductsByDesignFamily(product.designFamily) : [];
+    const hrefOf = (p: Product) => `/${toRouteCollection(p.collection)}/${p.pattern}/${p.slug}`;
+    const others = family.filter((p) => p.slug !== product.slug);
+    const buildsByRoute = new Map<string, { name: string; href: string }[]>();
+    for (const p of others.filter((o) => o.collection !== product.collection)) {
+        const route = toRouteCollection(p.collection);
+        const list = buildsByRoute.get(route) ?? [];
+        list.push({ name: p.i18n[locale as 'bg' | 'en'].name, href: hrefOf(p) });
+        buildsByRoute.set(route, list);
+    }
+    const otherBuilds = [...buildsByRoute].map(([route, items]) => ({
+        label: tNames(route as 'parquet'),
+        items,
+    }));
+    // Capped: a big decor can exist in many series.
+    const sameLine = others
+        .filter((p) => p.collection === product.collection)
+        .slice(0, 6)
+        .map((p) => ({ name: p.i18n[locale as 'bg' | 'en'].name, href: hrefOf(p) }));
+
     const dim = product.specifications?.dimensions ?? product.dimensions;
     const dimensionLines = [
         dim?.length ? { label: tProducts('length'), value: dim.length } : null,
@@ -87,6 +113,7 @@ export async function CatalogueProductDetail({
 
                     <Grid size={{ xs: 12, md: 6 }}>
                         <Stack spacing={3}>
+                            <OriginBadge origin={resolveOrigin(product)} />
                             <Stack
                                 direction={{ xs: 'column', sm: 'row' }}
                                 spacing={{ xs: 1, sm: 2 }}
@@ -139,6 +166,13 @@ export async function CatalogueProductDetail({
                                 addToBasketText={tProducts('addToBasket')}
                                 removeFromBasketText={tProducts('removeFromBasket')}
                                 orderSamplesText={tProducts('orderSamples')}
+                            />
+
+                            <DesignFamilyLinks
+                                title={tProducts('designFamily.otherBuilds')}
+                                sameLineTitle={tProducts('designFamily.sameLine')}
+                                otherBuilds={otherBuilds}
+                                sameLine={sameLine}
                             />
 
                             {content.features && content.features.length > 0 && (

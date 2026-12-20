@@ -9,6 +9,7 @@ import { useToast } from '@/lib/contexts/ToastContext';
 import SampleBasketItem from '@/components/molecules/samples/SampleBasketItem';
 import EmptyBasket from '@/components/organisms/basket/EmptyBasket';
 import ContactFormTextField from '@/components/molecules/inputs/ContactFormTextField';
+import { MobileShowroomCta } from '@/components/molecules/cta/MobileShowroomCta';
 import { useRouter } from '@/i18n/navigation';
 
 export type SampleOrderInfo = {
@@ -27,7 +28,6 @@ export type SampleOrderInfo = {
 export default function SampleBasketContent() {
     const t = useTranslations('sampleBasket');
     const tForm = useTranslations('contact.form');
-    const tButtons = useTranslations('buttons');
     const tErrors = useTranslations('errors.contact');
     const tPatterns = useTranslations('patterns');
 
@@ -69,11 +69,11 @@ export default function SampleBasketContent() {
         return {
             to: ['kircheff@protonmail.com', 'georgievgancho@gmail.com', 'contact@ecovibefloors.com'],
             message: {
-                subject: `Поръчка на мостри - EcoVibe Floors (${items.length} ${items.length === 1 ? 'продукт' : 'продукта'})`,
-                text: 'Sample order request',
+                subject: `Запитване за продукти - EcoVibe Floors (${items.length} ${items.length === 1 ? 'продукт' : 'продукта'})`,
+                text: 'Product request',
                 html: `<code>
                     <body>
-                    <h2>Нова поръчка на мостри</h2>
+                    <h2>Ново запитване</h2>
                     <p><strong>Дата:</strong> ${created}</p>
 
                     <h3>Клиент:</h3>
@@ -82,11 +82,11 @@ export default function SampleBasketContent() {
                     <p><strong>Телефон:</strong> ${formValues.phonenumber}</p>
                     <p><strong>е-майл:</strong> ${formValues.email}</p>
 
-                    <h3>Адрес за доставка:</h3>
+                    <h3>Адрес на обекта:</h3>
                     <p>${formValues.deliveryAddress.street}</p>
                     <p>${formValues.deliveryAddress.city}, ${formValues.deliveryAddress.postalCode}</p>
 
-                    <h3>Поръчани мостри (${items.length}):</h3>
+                    <h3>Продукти в запитването (${items.length}):</h3>
                     <ol>${samplesHtml}</ol>
 
                     ${formValues.message ? `<p><strong>Бележки:</strong> ${formValues.message}</p>` : ''}
@@ -143,11 +143,14 @@ export default function SampleBasketContent() {
     // Empty basket state
     if (itemCount === 0) {
         return (
-            <EmptyBasket
-                title={t('emptyTitle')}
-                subtitle={t('emptySubtitle')}
-                buttonText={t('backToCollections')}
-            />
+            <Stack spacing={6}>
+                <EmptyBasket
+                    title={t('emptyTitle')}
+                    subtitle={t('emptySubtitle')}
+                    buttonText={t('backToCollections')}
+                />
+                <MobileShowroomCta />
+            </Stack>
         );
     }
 
@@ -319,19 +322,22 @@ export default function SampleBasketContent() {
                         </Stack>
 
                         {/* Submit Button */}
-                        <Box>
-                            <Button
-                                type="submit"
-                                disabled={isLoading}
-                                variant="contained"
-                                size="large"
-                                sx={{
-                                    minWidth: { xs: '100%', sm: 300 },
-                                }}
-                            >
-                                {tButtons('submitButton')}
-                            </Button>
-                        </Box>
+                        <Stack direction={{ xs: 'column', md: 'row' }} spacing={{ xs: 4, md: 8 }} alignItems={{ md: 'flex-start' }}>
+                            <Box>
+                                <Button
+                                    type="submit"
+                                    disabled={isLoading}
+                                    variant="contained"
+                                    size="large"
+                                    sx={{
+                                        minWidth: { xs: '100%', sm: 300 },
+                                    }}
+                                >
+                                    {t('submit')}
+                                </Button>
+                            </Box>
+                            <MobileShowroomCta compact />
+                        </Stack>
                     </Stack>
                 </form>
             </Stack>

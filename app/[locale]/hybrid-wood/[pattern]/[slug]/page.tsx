@@ -12,6 +12,8 @@ import ProductActions from '@/components/organisms/product-detail/ProductActions
 import { ProductSpecs, SpecCategory } from '@/components/organisms/product-sections/ProductSpecs';
 import { AuthenticatedPrice } from '@/components/molecules/price/AuthenticatedPrice';
 import { ProductJsonLd } from '@/components/atoms/seo/ProductJsonLd';
+import OriginBadge from '@/components/atoms/badges/OriginBadge';
+import { resolveOrigin } from '@/lib/products/origin';
 import { isValidPattern } from '@/types/products';
 import { routing } from '@/i18n/routing';
 import { Messages } from '@/global';
@@ -313,6 +315,7 @@ export default async function HybridWoodProductPage({ params }: ProductDetailPag
                         <Stack spacing={3}>
                             {/* Title and Price Row */}
                             <Stack spacing={2}>
+                                <OriginBadge origin={resolveOrigin(product)} />
                                 <Stack
                                     direction={{ xs: 'column', sm: 'row' }}
                                     spacing={{ xs: 1, sm: 2 }}

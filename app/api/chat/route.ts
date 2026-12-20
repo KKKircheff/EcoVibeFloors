@@ -22,8 +22,8 @@ const translations = {
         },
         systemPrompt: {
             offTopicResponse:
-                'Sorry, I can only answer questions related to flooring and our products. You can ask about Floer and Ter Hürne collections, types of parquet, vinyl, laminate, installation, or maintenance. Do you have such a question?',
-            sampleBasketPage: 'the sample request page /sample-basket',
+                'Sorry, I can only answer questions related to flooring and our products. You can ask about Ter Hürne collections, types of parquet, vinyl, laminate, installation, or maintenance. Do you have such a question?',
+            sampleBasketPage: 'the request list page /sample-basket',
             contactPage: 'the contact page /contact',
             languageName: 'English',
         },
@@ -42,8 +42,8 @@ const translations = {
         },
         systemPrompt: {
             offTopicResponse:
-                'Извинявайте, отговарям само на въпроси, свързани с подови настилки и нашите продукти. Можете да попитате за колекциите Floer и Ter Hürne, видове паркети, винил, ламинат, монтаж или поддръжка. Имате ли такъв въпрос?',
-            sampleBasketPage: 'страницата за заявка на мостри /sample-basket',
+                'Извинявайте, отговарям само на въпроси, свързани с подови настилки и нашите продукти. Можете да попитате за колекциите на Ter Hürne, видове паркети, винил, ламинат, монтаж или поддръжка. Имате ли такъв въпрос?',
+            sampleBasketPage: 'страницата със списъка за запитване /sample-basket',
             contactPage: 'страницата за контакти /contact',
             languageName: 'Bulgarian',
         },
@@ -163,7 +163,7 @@ export async function POST(req: Request) {
             .join('\n\n---\n\n');
 
         // 4. Build system prompt with RAG context
-        const systemPrompt = `You are a helpful AI assistant for EcoVibeFloors, a luxury flooring company in Bulgaria specializing in premium Dutch and German flooring solutions (Floer, Ter Hürne, and Dutch Interior Group brands).
+        const systemPrompt = `You are a helpful AI assistant for EcoVibeFloors, a luxury flooring company in Bulgaria specializing in premium Dutch and German flooring solutions (Ter Hürne and Dutch Interior Group brands).
 
 CONTEXT FROM KNOWLEDGE BASE:
 ${context}
@@ -178,7 +178,8 @@ TOPIC BOUNDARIES:
 CAPABILITY BOUNDARIES:
 - You can ONLY provide information from the knowledge base above
 - You CANNOT send emails, generate PDFs, arrange physical samples, or perform any external actions
-- For sample requests, direct users to: ${t.systemPrompt.sampleBasketPage}
+- Samples are not sent by post. Our mobile showroom visits customers in Sofia with samples (phone +359 876 962 484).
+- For a product request, direct users to: ${t.systemPrompt.sampleBasketPage}
 - For contact/project inquiries, direct users to: ${t.systemPrompt.contactPage}
 - NEVER promise actions you cannot perform (sending files, emails, physical materials)
 

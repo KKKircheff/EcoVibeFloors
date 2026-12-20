@@ -148,7 +148,8 @@
     "Dureco": "Dureco",
     "Wall_Panels": "Wall panels",
     "Divisio": "Divisio",
-    "Parquet": "Parquet"
+    "Parquet": "Parquet",
+    "requestList": "Request list"
   },
   "breadcrumb": {
     "home": "Home",
@@ -451,10 +452,10 @@
     "noProductsFound": "No products found",
     "pricePerSquareMeter": "per square meter",
     "requestQuote": "Request Quote",
-    "orderSamples": "Order Samples",
+    "orderSamples": "Send request",
     "contactUs": "Contact Us",
-    "addToBasket": "Add to Product List",
-    "removeFromBasket": "Remove from Product List",
+    "addToBasket": "Add to request",
+    "removeFromBasket": "Remove from request",
     "dimensions": "Dimensions",
     "appearance": "Appearance",
     "warranty": "Warranty",
@@ -570,7 +571,15 @@
     "usageClass": "Usage class",
     "wearLayer": "Wear layer",
     "residential": "residential",
-    "commercial": "commercial"
+    "commercial": "commercial",
+    "originBadge": {
+      "de": "German quality",
+      "nl": "Dutch quality"
+    },
+    "designFamily": {
+      "otherBuilds": "This design is also available as:",
+      "sameLine": "Same design in other series:"
+    }
   },
   "contact": {
     "metadata": {
@@ -594,17 +603,17 @@
   },
   "sampleBasket": {
     "title": "Product Information Request",
-    "subtitle": "You have {count} of {max} samples in your request list",
+    "subtitle": "{count} of {max} products in your request",
     "samplesTitle": "Products",
-    "deliveryInfo": "Delivery Information",
+    "deliveryInfo": "Your details",
     "emptyTitle": "You haven't added any products to your request",
     "emptySubtitle": "Browse our collections and add products to your request list",
     "backToCollections": "Back to Collections",
-    "itemRemoved": "Product removed from the basket",
+    "itemRemoved": "Product removed from your request",
     "orderSuccess": "Product information request submitted successfully! We will contact you soon.",
     "emptyBasketError": "Your product list is empty. Please add products before submitting.",
     "form": {
-      "street": "Street Address",
+      "street": "Site address",
       "city": "City",
       "postalCode": "Postal Code",
       "notes": "Additional Notes (optional)"
@@ -622,7 +631,14 @@
         "required": "Postal code is required",
         "invalid": "Please enter a valid 4-digit postal code"
       }
-    }
+    },
+    "toast": {
+      "added": "Product added to your request",
+      "exists": "This product is already in your request",
+      "max": "You can add up to {max} products"
+    },
+    "removeItemLabel": "Remove product",
+    "submit": "Send request"
   },
   "blog": {
     "hero": {
@@ -2284,7 +2300,7 @@
     "empty": "There are no published products in this category yet.",
     "showroom": {
       "title": "Call our mobile showroom",
-      "text": "A consultant visits you with samples. You see the colours and designs at home.",
+      "text": "Our mobile showroom comes to you in Sofia with samples. You see the colours and designs at home.",
       "call": "Call us",
       "contact": "Write to us"
     }

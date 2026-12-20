@@ -3,6 +3,7 @@
 import { Stack, Typography, IconButton, Box } from '@mui/material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import { SampleItem } from '@/lib/contexts/SampleBasketContext';
 
 interface SampleBasketItemProps {
@@ -12,6 +13,7 @@ interface SampleBasketItemProps {
 }
 
 export default function SampleBasketItem({ item, onRemove, patternLabel }: SampleBasketItemProps) {
+    const t = useTranslations('sampleBasket');
     return (
         <Stack
             direction="row"
@@ -61,7 +63,7 @@ export default function SampleBasketItem({ item, onRemove, patternLabel }: Sampl
             <IconButton
                 onClick={() => onRemove(item.sku)}
                 color="error"
-                aria-label="Remove sample"
+                aria-label={t('removeItemLabel')}
                 sx={{ flexShrink: 0 }}
             >
                 <DeleteOutlineIcon />
