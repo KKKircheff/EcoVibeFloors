@@ -50,7 +50,8 @@ serviceAccountKey.json
 next-env.d.ts
 
 # scripts (development only - Firebase upload utilities)
-/scripts
+/scripts/*
+!/scripts/ter-hurne/
 
 /tmp/
 

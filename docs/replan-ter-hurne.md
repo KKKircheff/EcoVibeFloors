@@ -80,6 +80,25 @@ shop price (incl. VAT) = (buying price × (1 + surcharge %) + transport per unit
 - **Images:** from the website product pages (8–40 per product) → WebP (thumbnail + full) → Storage. Base on `scripts/upload-vinyl-images-to-firebase.js`. B2B portal only if website images turn out too small.
 - Price lists (md) in `tmp/products-ter-heurne/` = cross-check. The PDFs are not read.
 
+### Update 2026-12-20 — no login, prices from price lists + discount groups
+
+Login-based scraping was dropped (the automated login was blocked). The scraper reads **public** product pages only
+(specs, description, images, downloads, EAN). Prices come from the price-list md files (`listPrice`, excl. VAT, before surcharge).
+Verified on 8 logged-in product pages (founder screenshots), exact to the cent:
+
+- **RRP (site) = listPrice × 1.049** (the 4.9% surcharge) for every product.
+- **Buying price = listPrice × (1 − discount of the product's group):**
+
+| Discount group | from 1 PU (our base) | from N PU | Products |
+|---|---|---|---|
+| `standard` | **35%** | 42% | Parquet, Hywood, Dureco, Sōya, Avatara, SilentDesign panels (UniqueDesign assumed — not yet verified) |
+| `accessories` | **42%** | 52% | LivingWall, wall & ceiling accessories |
+| `divisio` | **~23%** | ~30% | Divisio (from `wall-prices-internal.csv`; its file has RRP incl. surcharge, no list price → listPrice = RRP / 1.049) |
+
+- Wall panels are priced **per m²**; LivingWall accessories per piece (SET).
+- Pricing settings get `discountGroups` (editable in admin). Import stores `listPrice` + `discountGroup` in `product-costs`; `net` = listPrice × (1 − discount). Changing a discount + "Recalculate" updates all prices.
+- Stock levels are not available without login → dropped for now.
+
 ## Website check results (2026-12-20)
 
 - terhuerne.com product pages (sample of 9 lines): EAN, dimensions, ~22–33 spec fields, ~8–40 images, datasheets on all. **No prices anywhere** → prices only from price lists.
