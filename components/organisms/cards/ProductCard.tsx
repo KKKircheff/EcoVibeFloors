@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { Stack, Typography, Box } from '@mui/material';
 import { useLocale, useTranslations } from 'next-intl';
-import { Product } from '@/types/products';
+import { Product, getPriceUnit } from '@/types/products';
 import { useRouter } from '@/i18n/navigation';
 import { borderRadius } from '@/lib/styles/borderRadius';
 import { ProductCardSkeleton } from '@/components/atoms/feedback/ProductCardSkeleton';
@@ -12,8 +12,10 @@ import { AuthenticatedPrice } from '@/components/molecules/price/AuthenticatedPr
 
 export interface ProductCardProps {
     product: Product;
+    // Ter Hürne range only: show the price unit (м² / бр. / пакет). Older cards stay as they are.
+    showPriceUnit?: boolean;
 }
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, showPriceUnit = false }: ProductCardProps) {
     const t = useTranslations();
     const locale = useLocale();
     const router = useRouter();
@@ -168,6 +170,7 @@ export function ProductCard({ product }: ProductCardProps) {
                             color="primary.600"
                             fontWeight='500'
                             direction='row'
+                            unit={showPriceUnit ? getPriceUnit(product) : undefined}
                         />
                     </Stack>
                 </Stack>

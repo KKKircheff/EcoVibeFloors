@@ -11,6 +11,11 @@ export type PathNames =
     | '/vinyl'
     | '/click-vinyl'
     | '/glue-down-vinyl'
+    | '/spc'
+    | '/lvt'
+    | '/dureco'
+    | '/wall-panels'
+    | '/room-divider'
     | '/admin';
 
 export type NavRoute = {
@@ -64,6 +69,11 @@ export const navRoutes: NavRoute[] = [
                 icon: '',
                 visible: true,
             },
+            { name: 'SPC', path: '/spc', icon: '', visible: true },
+            { name: 'LVT', path: '/lvt', icon: '', visible: true },
+            { name: 'Dureco', path: '/dureco', icon: '', visible: true },
+            { name: 'Wall Panels', path: '/wall-panels', icon: '', visible: true },
+            { name: 'Divisio', path: '/room-divider', icon: '', visible: true },
             // {
             //     name: 'All Collections',
             //     path: '/collections',

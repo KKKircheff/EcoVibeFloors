@@ -5,7 +5,9 @@ interface ProductJsonLdProps {
     description: string;
     sku: string;
     gtin?: string | number;
-    price: number;
+    price?: number;
+    // false = no offers block (no price, no availability). Used where the price may show only via AuthenticatedPrice.
+    includeOffer?: boolean;
     currency?: string;
     imageUrl: string;
     url: string;
@@ -20,6 +22,7 @@ export function ProductJsonLd({
     sku,
     gtin,
     price,
+    includeOffer = true,
     currency = 'EUR',
     imageUrl,
     url,
@@ -40,19 +43,21 @@ export function ProductJsonLd({
             '@type': 'Brand',
             name: brand,
         },
-        offers: {
-            '@type': 'Offer',
-            url,
-            priceCurrency: currency,
-            price: price.toFixed(2),
-            availability: `https://schema.org/${availability}`,
-            itemCondition: `https://schema.org/${condition}`,
-            seller: {
-                '@type': 'Organization',
-                name: 'EcoVibeFloors',
-                url: 'https://ecovibefloors.com',
+        ...(includeOffer && price !== undefined && {
+            offers: {
+                '@type': 'Offer',
+                url,
+                priceCurrency: currency,
+                price: price.toFixed(2),
+                availability: `https://schema.org/${availability}`,
+                itemCondition: `https://schema.org/${condition}`,
+                seller: {
+                    '@type': 'Organization',
+                    name: 'EcoVibeFloors',
+                    url: 'https://ecovibefloors.com',
+                },
             },
-        },
+        }),
     };
 
     return (

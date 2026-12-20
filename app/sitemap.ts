@@ -5,6 +5,7 @@ import {getAllTreatments} from '@/utils/treatments';
 import {getAllBlogPosts} from '@/lib/firebase/blog';
 import {getAllAuthorSlugs} from '@/lib/authors/authors';
 import {routing} from '@/i18n/routing';
+import {CATALOGUE_COLLECTIONS} from '@/lib/products/catalogue';
 
 /**
  * Dynamic sitemap generator for EcoVibeFloors
@@ -107,6 +108,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Each collection has its own route structure (e.g., /hybrid-wood/[pattern]/[slug])
     try {
         const allProducts = await getAllProducts();
+
+        // Category pages of the Ter Hürne range. Only categories with a public product, so draft-only
+        // categories stay out of the sitemap.
+        const publicCategories = new Set(allProducts.map((p) => p.collection));
+        CATALOGUE_COLLECTIONS.filter((c) => publicCategories.has(c)).forEach((collection) => {
+            locales.forEach((locale) => {
+                sitemapEntries.push({
+                    url: buildUrl(locale, `/${collection}`),
+                    lastModified: sitemapLastMod,
+                    alternates: {
+                        languages: {
+                            ...Object.fromEntries(locales.map((l) => [l, buildUrl(l, `/${collection}`)])),
+                            'x-default': buildUrl('bg', `/${collection}`),
+                        },
+                    },
+                });
+            });
+        });
+
         const collectionLastModCache = new Map<string, Date>();
 
         allProducts.forEach((product) => {

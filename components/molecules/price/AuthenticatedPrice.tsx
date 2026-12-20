@@ -5,13 +5,16 @@ import { Typography, Skeleton, Stack } from '@mui/material';
 import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/hooks';
+import type { PriceUnit } from '@/types/products';
 
 export interface AuthenticatedPriceProps {
     price: number;
     variant?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'subtitle1' | 'subtitle2' | 'body1' | 'body2';
     color?: string;
     fontWeight?: string | number;
-    direction?: 'row' | 'column'
+    direction?: 'row' | 'column';
+    // Set for the Ter Hürne range, where the unit differs (м² / бр. / пакет). Missing = as before.
+    unit?: PriceUnit;
 }
 
 export function AuthenticatedPrice({
@@ -19,7 +22,8 @@ export function AuthenticatedPrice({
     variant = 'h6',
     color = 'primary.900',
     fontWeight = 'semibold',
-    direction = 'column'
+    direction = 'column',
+    unit
 }: AuthenticatedPriceProps) {
     const { isAuthenticated, loading } = useAuth();
     const t = useTranslations('auth');
@@ -50,7 +54,7 @@ export function AuthenticatedPrice({
                     fontWeight={fontWeight}
                     fontFamily={'Montserrat'}
                 >
-                    {p('price')}: €{price.toFixed(2)}{' '}
+                    {p('price')}: €{price.toFixed(2)}{unit ? ` / ${p(`priceUnitShort.${unit}`)}` : ''}{' '}
                 </Typography>
                 <Typography
                     component="span"

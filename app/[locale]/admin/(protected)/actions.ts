@@ -20,6 +20,8 @@ export async function revalidateProduct(
     slug: string
 ): Promise<void> {
     for (const locale of routing.locales) {
+        // Category page (Ter Hürne range) shows one card per pattern, so it changes too.
+        revalidatePath(`/${locale}/${collection}`);
         revalidatePath(`/${locale}/${collection}/${pattern}/${slug}`);
         // Also revalidate the pattern listing page (shows updated product card)
         revalidatePath(`/${locale}/${collection}/${pattern}`);

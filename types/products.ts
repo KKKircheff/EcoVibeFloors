@@ -310,9 +310,10 @@ export function isValidLocale(locale: string): locale is Locale {
     return locale === 'bg' || locale === 'en';
 }
 
-// Route guard for the live public pattern pages. The list is deliberately NOT widened with
+// Route guard for the old public pattern pages (oak, hybrid-wood, vinyl). The list is deliberately NOT widened with
 // tile/panel/slat: it would turn URLs like /oak/tile from 404 into empty pages.
-// New patterns join here when their routes exist (step 4).
+// The Ter Hürne categories (spc, lvt, dureco, wall-panels, room-divider) validate per collection
+// with isCataloguePattern() in lib/products/catalogue.ts.
 export function isValidPattern(pattern: string): pattern is ProductPattern {
     return [
         // Hy-Wood patterns

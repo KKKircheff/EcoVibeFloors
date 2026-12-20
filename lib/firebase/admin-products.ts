@@ -10,6 +10,7 @@ import { cache } from 'react';
 import { Timestamp } from 'firebase-admin/firestore';
 import { adminDb } from '@/lib/firebase-admin';
 import { Product } from '@/types/products';
+import { isPublicStatus } from '@/lib/products/visibility';
 
 const COLLECTION = 'products';
 
@@ -29,10 +30,10 @@ function serialize(data: FirebaseFirestore.DocumentData): Record<string, unknown
  * Public pages, sitemap and cards show only a missing status or 'published'. A missing status
  * counts as published, so all older products stay visible. The admin panel reads through
  * lib/firebase/db.ts, so it still lists drafts and archived products.
+ * Founder preview: SHOW_DRAFTS=1 in .env.local also shows drafts, never in a production build.
  */
 function isPublic(data: FirebaseFirestore.DocumentData): boolean {
-    const status = data.metadata?.status;
-    return status === undefined || status === 'published';
+    return isPublicStatus(data.metadata?.status, process.env);
 }
 
 /** Fetch a single product by its slug (direct document ID lookup). */

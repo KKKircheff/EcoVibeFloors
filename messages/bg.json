@@ -142,7 +142,12 @@
     "language": "Език",
     "naturalOak": "Естествен дъбов паркет",
     "hybridWood": "Хибридно дърво",
-    "burgerMenuButton": "Меню"
+    "burgerMenuButton": "Меню",
+    "SPC": "SPC подове",
+    "LVT": "LVT подове",
+    "Dureco": "Dureco",
+    "Wall_Panels": "Стенни панели",
+    "Divisio": "Divisio"
   },
   "breadcrumb": {
     "home": "Начало",
@@ -414,7 +419,11 @@
     "tile": "Плочи",
     "panel": "Панели",
     "slat": "Ламели",
-    "accessory": "Аксесоари"
+    "accessory": "Аксесоари",
+    "tileDescription": "Квадратни и правоъгълни плочи с визия на камък, бетон или дърво.",
+    "panelDescription": "Панели за стени с декоративен или акустичен ефект.",
+    "slatDescription": "Ламели за преграда, които делят пространството и пропускат светлина.",
+    "accessoryDescription": "Профили, комплекти и допълнения към настилката или панелите."
   },
   "installationSystems": {
     "click": "Клик система",
@@ -549,7 +558,17 @@
     "finish": "Покритие",
     "installationMethod": "Метод на монтаж",
     "coveragePerPack": "Покритие на пакет",
-    "countryOfProduction": "Страна на производство"
+    "countryOfProduction": "Страна на производство",
+    "priceUnitShort": {
+      "m2": "м²",
+      "piece": "бр.",
+      "pack": "пакет"
+    },
+    "moreDetails": "Още подробности",
+    "usageClass": "Клас на натоварване",
+    "wearLayer": "Износоустойчив слой",
+    "residential": "за дома",
+    "commercial": "за търговски обекти"
   },
   "contact": {
     "metadata": {
@@ -2184,6 +2203,45 @@
           "research": "Изследване"
         }
       }
+    }
+  },
+  "catalogue": {
+    "spc": {
+      "title": "SPC подове – твърди и водоустойчиви",
+      "intro": "Твърди настилки с клик система. Подходящи за дневна, кухня и баня.",
+      "metaTitle": "SPC подове – твърди и водоустойчиви | Eco Vibe Floors",
+      "metaDescription": "SPC подове от Ter Hürne: твърди, водоустойчиви настилки с клик система в дървесни и каменни визии."
+    },
+    "lvt": {
+      "title": "LVT подове – тънки дизайнерски настилки",
+      "intro": "Тънки настилки с дървесни и каменни декори. Лепят се или се закрепват с клик система.",
+      "metaTitle": "LVT подове – тънки дизайнерски настилки | Eco Vibe Floors",
+      "metaDescription": "LVT подове от Ter Hürne: тънки дизайнерски настилки в дървесни и каменни декори."
+    },
+    "dureco": {
+      "title": "Dureco – водоустойчив дизайнерски под",
+      "intro": "Водоустойчив дизайнерски под във версия Strong (12 мм) и Silent (7 мм с корк).",
+      "metaTitle": "Dureco – водоустойчив дизайнерски под | Eco Vibe Floors",
+      "metaDescription": "Dureco от Ter Hürne: водоустойчив дизайнерски под в дървесни и каменни визии."
+    },
+    "wall-panels": {
+      "title": "Стенни и акустични панели",
+      "intro": "Панели за стени от дъб и орех. Има акустични и декоративни модели.",
+      "metaTitle": "Стенни и акустични панели | Eco Vibe Floors",
+      "metaDescription": "Стенни и акустични панели от Ter Hürne: SilentDesign, UniqueDesign и LivingWall."
+    },
+    "room-divider": {
+      "title": "Divisio – преграда от ламели",
+      "intro": "Преграда от ламели за разделяне на пространството. Избирате декор, ламели и монтажен профил.",
+      "metaTitle": "Divisio – преграда от ламели | Eco Vibe Floors",
+      "metaDescription": "Divisio от Ter Hürne: преграда от ламели в декори Oak New York, черно и бяло."
+    },
+    "empty": "В тази категория все още няма публикувани продукти.",
+    "showroom": {
+      "title": "Обадете се на нашия мобилен шоурум",
+      "text": "Консултант идва при вас с мостри. Разглеждате цветовете и декорите на място.",
+      "call": "Обадете се",
+      "contact": "Пишете ни"
     }
   }
 }
