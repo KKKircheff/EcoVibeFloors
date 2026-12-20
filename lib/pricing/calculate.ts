@@ -44,6 +44,18 @@ export const DEFAULT_PRICING_SETTINGS: PricingSettings = {
     discountGroups: { standard: 35, accessories: 42, divisio: 23 },
 };
 
+/** Merge a stored settings doc over the defaults so a partly filled doc never breaks the maths. */
+export function mergePricingSettings(raw: Record<string, any> | undefined): PricingSettings {
+    const d = raw ?? {};
+    return {
+        ...DEFAULT_PRICING_SETTINGS,
+        ...d,
+        categoryMargins: d.categoryMargins ?? {},
+        transport: { ...DEFAULT_PRICING_SETTINGS.transport, ...d.transport },
+        discountGroups: { ...DEFAULT_PRICING_SETTINGS.discountGroups, ...d.discountGroups },
+    } as PricingSettings;
+}
+
 const money = (max: number) => z.number().finite().min(0).max(max);
 
 // Server re-validates with this schema: never trust the form.

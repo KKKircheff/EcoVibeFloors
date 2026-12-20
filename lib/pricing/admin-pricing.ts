@@ -7,6 +7,7 @@ import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { adminDb } from '@/lib/firebase-admin';
 import {
     DEFAULT_PRICING_SETTINGS,
+    mergePricingSettings,
     type PricingSettings,
     type ProductCost,
 } from '@/lib/pricing/calculate';
@@ -17,15 +18,7 @@ const COSTS_COLLECTION = 'product-costs';
 export async function getPricingSettings(): Promise<PricingSettings> {
     const snap = await adminDb.doc(SETTINGS_DOC).get();
     if (!snap.exists) return DEFAULT_PRICING_SETTINGS;
-    const d = snap.data()!;
-    // Merge over defaults so a partly filled doc never breaks the maths.
-    return {
-        ...DEFAULT_PRICING_SETTINGS,
-        ...d,
-        categoryMargins: d.categoryMargins ?? {},
-        transport: { ...DEFAULT_PRICING_SETTINGS.transport, ...d.transport },
-        discountGroups: { ...DEFAULT_PRICING_SETTINGS.discountGroups, ...d.discountGroups },
-    } as PricingSettings;
+    return mergePricingSettings(snap.data());
 }
 
 export async function savePricingSettings(settings: PricingSettings): Promise<void> {

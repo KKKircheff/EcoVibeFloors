@@ -33,5 +33,20 @@ come from the price-list md files. Step 1 (login) is optional and not needed.
 - `urls.json` — article number → product URL
 - `price-lists/` — price lists unzipped from `tmp/products-ter-heurne/price lists md.zip`
 
+## Import (scraped JSON → Firestore + Storage)
+
+`import.ts` is a dry run by default. It reads Firestore and Storage but writes nothing.
+It writes `tmp/scraper/import-report.md` and `import-plan.json`. Read the report first.
+
+- Dry run: `npx tsx scripts/ter-hurne/import.ts`
+- Dry run + test the image resize on ONE product (local files only, no upload):
+  `npx tsx scripts/ter-hurne/import.ts --proof-images=1101210400`
+- Real write: add `--write`. Options: `--only=a,b`, `--limit=N`, `--skip-images`.
+  Only run it after the founder approves the report.
+
+Rules: new products are drafts. Existing Hywood docs get only the catalogue fields (matched by sku).
+Texts, slugs, images, pattern and price of existing products are never changed. Nothing is deleted.
+Buying prices go only to `product-costs`. Images are cached in `tmp/scraper/images/`, so a re-run does not download again.
+
 The scraper stops after 5 errors in a row. If the login expires, run `login` again, then `scrape`. Finished files stay.
 If the browser is missing: `npx playwright install chromium`.

@@ -1,4 +1,5 @@
 import { FIREBASE_STORAGE_BUCKET } from '@/lib/firebase';
+import { toStorageCollection } from '@/lib/utils/storageCollection';
 
 /**
  * Generates Firebase Storage URL from a raw Storage path.
@@ -9,15 +10,8 @@ export function getFirebaseStorageUrl(path: string): string {
     return `https://firebasestorage.googleapis.com/v0/b/${FIREBASE_STORAGE_BUCKET}/o/${encodedPath}?alt=media`;
 }
 
-// Firestore stores 'hybrid-wood' but the Storage folder is 'hy-wood'. New collections map 1:1.
-// Pure on purpose: admin client components share it, so upload paths match the public site.
-const STORAGE_COLLECTION_MAP: Record<string, string> = {
-    'hybrid-wood': 'hy-wood',
-};
-
-export function toStorageCollection(collection: string): string {
-    return STORAGE_COLLECTION_MAP[collection] ?? collection;
-}
+// Kept re-exported so existing imports keep working. The pure code lives in storageCollection.ts.
+export { toStorageCollection } from '@/lib/utils/storageCollection';
 
 /**
  * Generates Firebase Storage URLs for product images
