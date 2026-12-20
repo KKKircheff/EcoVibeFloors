@@ -1,0 +1,9 @@
+# Words that must never appear in Bulgarian customer texts (one per line, matched case-insensitively as a word start).
+# Source: founder corrections 2026-12-20. See docs/brand/glossary.md.
+трилентов
+летв
+брашован
+лиственица
+евтин
+достъпн
+Floer

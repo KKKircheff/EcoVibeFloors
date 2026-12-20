@@ -49,7 +49,8 @@ click (also "клик система"), UV, HDF, SPC, LVT, FSC, AC5, V-кана�
 | lacquer, UV lacquer                 | лак, UV лак (лакирана повърхност)                               |
 | oil finish                          | маслено покритие (омаслена повърхност)                          |
 | unfinished                          | необработен (без финиш)                                         |
-| brushed                             | брашована / четкана повърхност                                  |
+| brushed                             | четкана повърхност                                  |
+| larch (wood type in a decor name, e.g. "Larch Bornholm") | do not write **"лиственица"** in texts (correct botanical word, but buyers do not know it). Keep the product name; describe the look by colour and grain, e.g. "светъл дървесен декор с жива, изразена шарка" (founder, 2026-12-20). |
 | bevel, micro bevel                  | фаска, микрофаска                                               |
 | colour treatment                    | цветова обработка                                               |
 | grade: even / balanced / expressive | равномерен / балансиран / изразителен клас (визуален клас)      |
@@ -63,7 +64,8 @@ click (also "клик система"), UV, HDF, SPC, LVT, FSC, AC5, V-кана�
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | plank (one wooden floor element) | **ламели** (main word). Allowed: **паркетни елементи** (specs, tables). Avoid: **дъсчици** (short herringbone pieces),"парчета" and "плочки" for wooden floor elements ("плочки" sounds like tiles). Confirmed by Kiril, 2026-11-19 |
 | extra-wide plank                 | екстра широка дъска                                                                                                                                                                                                                 |
-| 3-strip                          | трилентов                                                                                                                                                                                                                           |
+| 3-strip (the look: 3 rows of short pieces on one board) | describe the look: **дъска с рисунък от три реда къси ламели**. Construction (3 layers of wood) = **трислоен паркет**. **Never "трилентов"** (founder, 2026-12-20). |
+| rod / strip / stave (short piece of the top layer) | **ламела / ламели**. **Never "летва / летви"** (founder, 2026-12-20). |
 | herringbone                      | рибена кост                                                                                                                                                                                                                         |
 | chevron                          | шеврон (унгарска шарка)                                                                                                                                                                                                             |
 
