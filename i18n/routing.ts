@@ -10,8 +10,6 @@ export type PathNames =
     | '/custom-oak'
     | '/hybrid-wood'
     | '/vinyl'
-    | '/click-vinyl'
-    | '/glue-down-vinyl'
     | '/spc'
     | '/lvt'
     | '/dureco'
@@ -55,18 +53,6 @@ export const navRoutes: NavRoute[] = [
             {
                 name: 'Hybrid Wood',
                 path: '/hybrid-wood',
-                icon: '',
-                visible: true,
-            },
-            {
-                name: 'Click Vinyl',
-                path: '/click-vinyl',
-                icon: '',
-                visible: true,
-            },
-            {
-                name: 'Glue-Down Vinyl',
-                path: '/glue-down-vinyl',
                 icon: '',
                 visible: true,
             },

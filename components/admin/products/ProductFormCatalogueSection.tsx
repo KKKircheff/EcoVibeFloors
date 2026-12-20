@@ -24,7 +24,6 @@ export function ProductFormCatalogueSection({ control }: Props) {
                 { value: 'ter-hurne', label: t('brands.terHurne') },
                 { value: 'dig', label: t('brands.dig') },
                 { value: 'hywood', label: t('brands.hywood') },
-                { value: 'floer', label: t('brands.floer') },
             ],
         },
         {
@@ -69,6 +68,10 @@ export function ProductFormCatalogueSection({ control }: Props) {
                                 {s.options.map((o) => (
                                     <MenuItem key={o.value} value={o.value}>{o.label}</MenuItem>
                                 ))}
+                                {/* An old doc (e.g. brand 'floer') may hold a value that is no longer offered: show it as plain text so the form still opens. */}
+                                {field.value && !s.options.some((o) => o.value === field.value) && (
+                                    <MenuItem value={field.value}>{String(field.value)}</MenuItem>
+                                )}
                             </TextField>
                         )}
                     />

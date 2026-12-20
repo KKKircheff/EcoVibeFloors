@@ -12,7 +12,7 @@ export interface KnowledgeChunk {
   // Metadata for filtering
   locale: 'en' | 'bg';
   contentType: 'product' | 'page' | 'document';
-  category: 'hybrid-wood' | 'oak' | 'click-vinyl' | 'glue-down-vinyl' | 'general';
+  category: 'hybrid-wood' | 'oak' | 'general';
 
   // Source tracking
   sourceId: string;

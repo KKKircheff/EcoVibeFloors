@@ -45,7 +45,7 @@ export async function getStyleCardImages(
     }
 
     // Generate Firebase Storage URLs
-    // Note: Use the collection parameter (file-level type like 'glue-down-vinyl', 'click-vinyl')
+    // Note: Use the collection parameter (file-level type like 'hy-wood', 'parquet')
     // NOT product.collection (which contains sub-collection names like 'village-vinyl')
     // Firebase Storage structure uses the file-level collection type
     // A DIG doc under /parquet may still be stored as 'oak' (images too) until the move script has run.

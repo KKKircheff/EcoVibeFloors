@@ -10,7 +10,7 @@ import { cache } from 'react';
 import { Timestamp } from 'firebase-admin/firestore';
 import { adminDb } from '@/lib/firebase-admin';
 import { Product } from '@/types/products';
-import { isPublicStatus } from '@/lib/products/visibility';
+import { isPublicStatus, isRetiredProduct } from '@/lib/products/visibility';
 import { PARQUET_SOURCE_COLLECTIONS } from '@/lib/products/catalogue';
 
 const COLLECTION = 'products';
@@ -34,6 +34,7 @@ function serialize(data: FirebaseFirestore.DocumentData): Record<string, unknown
  * Founder preview: SHOW_DRAFTS=1 in .env.local also shows drafts, never in a production build.
  */
 function isPublic(data: FirebaseFirestore.DocumentData): boolean {
+    if (isRetiredProduct(data)) return false;
     return isPublicStatus(data.metadata?.status, process.env);
 }
 

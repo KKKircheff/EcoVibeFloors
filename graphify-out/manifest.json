@@ -10,8 +10,8 @@
     "semantic_hash": ""
   },
   "next.config.ts": {
-    "mtime": 1797783829.713082,
-    "ast_hash": "82235694639eff26d7b1a0be77a400fb",
+    "mtime": 1797787060.2923553,
+    "ast_hash": "d4201079aca083ef94c2fb760b691682",
     "semantic_hash": ""
   },
   "not-found.tsx": {
@@ -35,13 +35,13 @@
     "semantic_hash": ""
   },
   "app/robots.ts": {
-    "mtime": 1776718836.108876,
-    "ast_hash": "2393a18d97ae10d579cc92e89cf17eea",
+    "mtime": 1797787180.820208,
+    "ast_hash": "df133c575ff7e735e2546033a72f4c41",
     "semantic_hash": ""
   },
   "app/sitemap.ts": {
-    "mtime": 1797783825.459785,
-    "ast_hash": "0d8804b0cfe113106a38ddf055ad5c3c",
+    "mtime": 1797787113.4482405,
+    "ast_hash": "ed4f599547788093b8ddf92ca70153a7",
     "semantic_hash": ""
   },
   "app/api/chat/route.ts": {
@@ -200,8 +200,8 @@
     "semantic_hash": ""
   },
   "app/[locale]/blog/[slug]/(sections)/BlogSidebar.section.tsx": {
-    "mtime": 1797783807.7583456,
-    "ast_hash": "e6dc8107555581ec01db4a374fc9335b",
+    "mtime": 1797787180.820208,
+    "ast_hash": "9baba7abb67e96e60c593ae8a8e17627",
     "semantic_hash": ""
   },
   "app/[locale]/blog/[slug]/(sections)/BlogTocCard.section.tsx": {
@@ -219,84 +219,9 @@
     "ast_hash": "23b0a30c57f70f391e19de6a974dd9f4",
     "semantic_hash": ""
   },
-  "app/[locale]/click-vinyl/page.tsx": {
-    "mtime": 1775912609.2556987,
-    "ast_hash": "53617987dfe312a3781cd52c45f7cb8e",
-    "semantic_hash": ""
-  },
-  "app/[locale]/click-vinyl/(sections)/ClickTechnology.section.tsx": {
-    "mtime": 1775297844.3269787,
-    "ast_hash": "2c9e008f6a78fc78079e2e6861b62364",
-    "semantic_hash": ""
-  },
-  "app/[locale]/click-vinyl/(sections)/ClickVinylCollections.section.tsx": {
-    "mtime": 1797759546.7415357,
-    "ast_hash": "695030a9ff5880790db41f1a296966e9",
-    "semantic_hash": ""
-  },
-  "app/[locale]/click-vinyl/(sections)/ClickVinylCTA.section.tsx": {
-    "mtime": 1775297844.3429797,
-    "ast_hash": "edf0d1256262653874e71e78140de395",
-    "semantic_hash": ""
-  },
-  "app/[locale]/click-vinyl/(sections)/ClickVinylFeatures.section.tsx": {
-    "mtime": 1775297844.3500204,
-    "ast_hash": "57cb9bb8b3a5d52d6b7b35e6574b5629",
-    "semantic_hash": ""
-  },
-  "app/[locale]/click-vinyl/(sections)/ClickVinylHero.section.tsx": {
-    "mtime": 1775297844.3590207,
-    "ast_hash": "311112106b5aec58a0b8b90b78181104",
-    "semantic_hash": ""
-  },
-  "app/[locale]/click-vinyl/(sections)/ClickVinylOverview.section.tsx": {
-    "mtime": 1775299226.0719209,
-    "ast_hash": "51ea72579853d02e85f38cf5819f595f",
-    "semantic_hash": ""
-  },
-  "app/[locale]/click-vinyl/(sections)/Collections.section.tsx": {
-    "mtime": 1775297844.3735392,
-    "ast_hash": "2080d81e2799622a04adea2dd78bb467",
-    "semantic_hash": ""
-  },
-  "app/[locale]/click-vinyl/(sections)/Features.section.tsx": {
-    "mtime": 1775297844.3815422,
-    "ast_hash": "a723754133386393b37271fd994ca83f",
-    "semantic_hash": ""
-  },
-  "app/[locale]/click-vinyl/(sections)/Installation.section.tsx": {
-    "mtime": 1775297844.3895702,
-    "ast_hash": "195cacbeef298bad7d4fec1e323dc9f3",
-    "semantic_hash": ""
-  },
-  "app/[locale]/click-vinyl/(sections)/Introduction.section.tsx": {
-    "mtime": 1775297844.396579,
-    "ast_hash": "572c68f72e468e9e7a2061a627751b0f",
-    "semantic_hash": ""
-  },
-  "app/[locale]/click-vinyl/what-is-click-vinyl/page.tsx": {
-    "mtime": 1775912979.154587,
-    "ast_hash": "4fba5f6375b6d71be9e6ed3f60f205ee",
-    "semantic_hash": ""
-  },
-  "app/[locale]/click-vinyl/what-is-click-vinyl/WhatIsClickVinylHero.section.tsx": {
-    "mtime": 1775297844.4185426,
-    "ast_hash": "e981ffb7683a0bc9cea34f3186a6b35d",
-    "semantic_hash": ""
-  },
-  "app/[locale]/click-vinyl/[pattern]/page.tsx": {
-    "mtime": 1775990080.504141,
-    "ast_hash": "6c1eaed27c13eeaf1236dc3be155ced0",
-    "semantic_hash": ""
-  },
-  "app/[locale]/click-vinyl/[pattern]/[slug]/page.tsx": {
-    "mtime": 1775989778.7362752,
-    "ast_hash": "20ce4fc450ad45771d9c29c4b2ed2e98",
-    "semantic_hash": ""
-  },
   "app/[locale]/collections/CollectionsGrid.section.tsx": {
-    "mtime": 1797759581.179846,
-    "ast_hash": "74d43bd3a95041e0a5cf100bd262c5cc",
+    "mtime": 1797787166.775841,
+    "ast_hash": "2b40f83a5026a27e0854e70aa5ad822e",
     "semantic_hash": ""
   },
   "app/[locale]/collections/CollectionsHero.section.tsx": {
@@ -339,84 +264,9 @@
     "ast_hash": "fb2f653065b4309b225a16bb8e1a610e",
     "semantic_hash": ""
   },
-  "app/[locale]/glue-down-vinyl/page.tsx": {
-    "mtime": 1775912662.0054233,
-    "ast_hash": "268c266d0b224b7231f12548918c669d",
-    "semantic_hash": ""
-  },
-  "app/[locale]/glue-down-vinyl/(sections)/Collections.section.tsx": {
-    "mtime": 1775297844.5211644,
-    "ast_hash": "335ac44086011658a1072bebbc8a7eae",
-    "semantic_hash": ""
-  },
-  "app/[locale]/glue-down-vinyl/(sections)/DrybackTechnology.section.tsx": {
-    "mtime": 1775297844.530163,
-    "ast_hash": "b7f18bf63f68e71e59c1c22a643277d1",
-    "semantic_hash": ""
-  },
-  "app/[locale]/glue-down-vinyl/(sections)/Features.section.tsx": {
-    "mtime": 1775297844.5391667,
-    "ast_hash": "834caa4ecda53c51fc50b2771f556df6",
-    "semantic_hash": ""
-  },
-  "app/[locale]/glue-down-vinyl/(sections)/GlueDownVinylCollections.section.tsx": {
-    "mtime": 1797759546.7430434,
-    "ast_hash": "6d89ecdd7343449b7ef6bb649b35cabf",
-    "semantic_hash": ""
-  },
-  "app/[locale]/glue-down-vinyl/(sections)/GlueDownVinylCTA.section.tsx": {
-    "mtime": 1775297844.5551784,
-    "ast_hash": "b1efd5a8796b40843e37ac7a332cfed8",
-    "semantic_hash": ""
-  },
-  "app/[locale]/glue-down-vinyl/(sections)/GlueDownVinylFeatures.section.tsx": {
-    "mtime": 1775297844.5631835,
-    "ast_hash": "51d99a6e9c27eaded2f8c41f7d10fba7",
-    "semantic_hash": ""
-  },
-  "app/[locale]/glue-down-vinyl/(sections)/GlueDownVinylHero.section.tsx": {
-    "mtime": 1775297844.570737,
-    "ast_hash": "2924d7f56531d76319ef953d152acc81",
-    "semantic_hash": ""
-  },
-  "app/[locale]/glue-down-vinyl/(sections)/GlueDownVinylOverview.section.tsx": {
-    "mtime": 1775299234.0125287,
-    "ast_hash": "c895718039e498b4fc4a2095dfeaa6bf",
-    "semantic_hash": ""
-  },
-  "app/[locale]/glue-down-vinyl/(sections)/Installation.section.tsx": {
-    "mtime": 1775297844.5877366,
-    "ast_hash": "841740ef5b91132ee479c2fe0a804425",
-    "semantic_hash": ""
-  },
-  "app/[locale]/glue-down-vinyl/(sections)/Introduction.section.tsx": {
-    "mtime": 1775297844.5957382,
-    "ast_hash": "25b759bd8eae47168afea554af66dbfc",
-    "semantic_hash": ""
-  },
-  "app/[locale]/glue-down-vinyl/what-is-glue-down-vinyl/page.tsx": {
-    "mtime": 1775913030.0615304,
-    "ast_hash": "9ba65b45ac1dc9dff853cdf112a191cd",
-    "semantic_hash": ""
-  },
-  "app/[locale]/glue-down-vinyl/what-is-glue-down-vinyl/WhatIsGlueDownVinylHero.section.tsx": {
-    "mtime": 1775297844.6197357,
-    "ast_hash": "498ceac8cf0b2b421252f886a8930077",
-    "semantic_hash": ""
-  },
-  "app/[locale]/glue-down-vinyl/[pattern]/page.tsx": {
-    "mtime": 1775990097.403913,
-    "ast_hash": "7c175c5273780c77ff8f58a5b78898bb",
-    "semantic_hash": ""
-  },
-  "app/[locale]/glue-down-vinyl/[pattern]/[slug]/page.tsx": {
-    "mtime": 1775989860.7144876,
-    "ast_hash": "240fca63ad818df82cc2695961812e06",
-    "semantic_hash": ""
-  },
   "app/[locale]/home/Homecards.section.tsx": {
-    "mtime": 1797783807.6814947,
-    "ast_hash": "bcc2799f6996124e06fed0e0560739fb",
+    "mtime": 1797787166.8497877,
+    "ast_hash": "3ae5e475b24efd0675c388d36dda57b5",
     "semantic_hash": ""
   },
   "app/[locale]/home/HomeFAQ.section.tsx": {
@@ -590,8 +440,8 @@
     "semantic_hash": ""
   },
   "components/admin/blog/StorageImagePicker.tsx": {
-    "mtime": 1797760940.2306495,
-    "ast_hash": "7eacd8a2f7d273cd1fd589dc03550383",
+    "mtime": 1797787132.980714,
+    "ast_hash": "b8b46211d42df21cbab1e21196f7c2c5",
     "semantic_hash": ""
   },
   "components/admin/layout/AdminAuthProvider.tsx": {
@@ -620,8 +470,8 @@
     "semantic_hash": ""
   },
   "components/admin/products/ProductFormBasicSection.tsx": {
-    "mtime": 1797769989.3084073,
-    "ast_hash": "4a048951dc81310e87260780ad6df253",
+    "mtime": 1797787144.6233819,
+    "ast_hash": "780d076baf07b0be1ced7b1825a35e65",
     "semantic_hash": ""
   },
   "components/admin/products/ProductFormLocalizedSection.tsx": {
@@ -640,8 +490,8 @@
     "semantic_hash": ""
   },
   "components/admin/products/ProductsTable.tsx": {
-    "mtime": 1797760954.7947907,
-    "ast_hash": "047828913d18ffcbebee647481d0ff00",
+    "mtime": 1797787132.980714,
+    "ast_hash": "da09e9f6a8acdb04538e62b979e56d0f",
     "semantic_hash": ""
   },
   "components/atoms/blog/BlogCardExcerpt.tsx": {
@@ -1100,8 +950,8 @@
     "semantic_hash": ""
   },
   "i18n/routing.ts": {
-    "mtime": 1797783814.4609113,
-    "ast_hash": "12b7d949d8a564bb8b1895d9cf7998b6",
+    "mtime": 1797787113.4482405,
+    "ast_hash": "6cb510fcbb251754b9e18a6463839de7",
     "semantic_hash": ""
   },
   "lib/admin-config.ts": {
@@ -1130,8 +980,8 @@
     "semantic_hash": ""
   },
   "lib/chat-ai-assistant/types.ts": {
-    "mtime": 1780135053.1238012,
-    "ast_hash": "4f33033309a6c9544814d84b7e548308",
+    "mtime": 1797787113.456432,
+    "ast_hash": "10f7c30183a4de328b0929d9f3124d0d",
     "semantic_hash": ""
   },
   "lib/contexts/AuthContext.tsx": {
@@ -1150,8 +1000,8 @@
     "semantic_hash": ""
   },
   "lib/firebase/admin-products.ts": {
-    "mtime": 1797786178.694349,
-    "ast_hash": "5649af4704972a3b5454fa02a56c38b3",
+    "mtime": 1797787095.199541,
+    "ast_hash": "87c75a69fb568ef612d6947ffaa0f8ed",
     "semantic_hash": ""
   },
   "lib/firebase/auth.ts": {
@@ -1265,8 +1115,8 @@
     "semantic_hash": ""
   },
   "lib/utils/getCollectionCardImages.ts": {
-    "mtime": 1797783650.620342,
-    "ast_hash": "a8db6e142093a433d1387755ad6013b2",
+    "mtime": 1797787166.4834397,
+    "ast_hash": "118c33c629642fd4743193c5b0f987b0",
     "semantic_hash": ""
   },
   "lib/utils/getStorageUrl.ts": {
@@ -1275,8 +1125,8 @@
     "semantic_hash": ""
   },
   "lib/utils/getStyleCardImages.ts": {
-    "mtime": 1797783638.6480498,
-    "ast_hash": "7874ce3352e3d5d18b1d12b4302da05e",
+    "mtime": 1797787113.456432,
+    "ast_hash": "378ef06d5bea884724964e2153e11d7e",
     "semantic_hash": ""
   },
   "lib/utils/scrollToEndOfElement.ts": {
@@ -1335,8 +1185,8 @@
     "semantic_hash": ""
   },
   "types/products.ts": {
-    "mtime": 1797785696.038586,
-    "ast_hash": "e6427c308bb5a8e1e6549e1ab8887d30",
+    "mtime": 1797787132.979589,
+    "ast_hash": "fe468795599ae4ad1474808039b67a5e",
     "semantic_hash": ""
   },
   "types/treatments.ts": {
@@ -1385,13 +1235,13 @@
     "semantic_hash": ""
   },
   "utils/embedding-scripts/embed-products.ts": {
-    "mtime": 1797759660.3497844,
-    "ast_hash": "eab8628b9714bcad7490412d31f29ab3",
+    "mtime": 1797787113.4585733,
+    "ast_hash": "66b7a7b8988cf5494fa955db8afb8164",
     "semantic_hash": ""
   },
   "utils/embedding-scripts/pages-to-scrape.ts": {
-    "mtime": 1762614025.1052878,
-    "ast_hash": "c385b3877b1d023806daa87b0caaedbd",
+    "mtime": 1797787117.3727252,
+    "ast_hash": "ede3c5cb1f413357e78718538bb5f13d",
     "semantic_hash": ""
   },
   "utils/embedding-scripts/shared/embedding-utils.ts": {
@@ -1400,8 +1250,8 @@
     "semantic_hash": ""
   },
   "utils/products/getCollections.ts": {
-    "mtime": 1797783814.4609113,
-    "ast_hash": "eb8fb6e3b5a33cbaeab569698b9e90bb",
+    "mtime": 1797787154.3573737,
+    "ast_hash": "c6a55bfb006157decfb17935aac4d45e",
     "semantic_hash": ""
   },
   "utils/products/index.ts": {
@@ -1510,8 +1360,8 @@
     "semantic_hash": ""
   },
   "components/admin/products/ProductFormCatalogueSection.tsx": {
-    "mtime": 1797761051.3506942,
-    "ast_hash": "4de6ebfdc7aa49ccdb84f88bc266b1c9",
+    "mtime": 1797787144.6233819,
+    "ast_hash": "0ce461bf74a737d5852cbc7d02ebc23c",
     "semantic_hash": ""
   },
   "app/[locale]/admin/(protected)/pricing/actions.ts": {
@@ -1685,8 +1535,8 @@
     "semantic_hash": ""
   },
   "lib/products/visibility.ts": {
-    "mtime": 1797782315.06678,
-    "ast_hash": "4dcf2bca968f830ca3e86bb0cf03b373",
+    "mtime": 1797787080.8092897,
+    "ast_hash": "5b30cc1fe1ad90170dc0593f414baec6",
     "semantic_hash": ""
   },
   "tmp/scripts/fix-udar-hywood.ts": {
@@ -1937,6 +1787,16 @@
   "tmp/vibe/single-source/scratch/print-origin-families.ts": {
     "mtime": 1797786317.7948413,
     "ast_hash": "5f601445a4a840813c0434e52a752275",
+    "semantic_hash": ""
+  },
+  "components/organisms/grids/CollectionCardsGrid.tsx": {
+    "mtime": 1797787166.6971247,
+    "ast_hash": "850f7c30068908128bd0402c20c51903",
+    "semantic_hash": ""
+  },
+  "scripts/ter-hurne/archive-floer.ts": {
+    "mtime": 1797787180.993743,
+    "ast_hash": "9856fe9a3e50a9f2a104d704968f7624",
     "semantic_hash": ""
   }
 }

@@ -1,16 +1,16 @@
 # Graph Report - EcoVibeFloors  (2026-12-20)
 
 ## Corpus Check
-- 364 files · ~268,833 words
+- 336 files · ~263,520 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1787 nodes · 3970 edges · 119 communities (98 shown, 21 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 118 edges (avg confidence: 0.8)
+- 1701 nodes · 3633 edges · 130 communities (106 shown, 24 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 93 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `891feb92`
+- Built from commit: `66c61d78`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -104,22 +104,32 @@
 - [[_COMMUNITY_Community 90|Community 90]]
 - [[_COMMUNITY_Community 98|Community 98]]
 - [[_COMMUNITY_Community 99|Community 99]]
+- [[_COMMUNITY_Community 100|Community 100]]
 - [[_COMMUNITY_Community 101|Community 101]]
+- [[_COMMUNITY_Community 102|Community 102]]
 - [[_COMMUNITY_Community 103|Community 103]]
 - [[_COMMUNITY_Community 104|Community 104]]
+- [[_COMMUNITY_Community 105|Community 105]]
+- [[_COMMUNITY_Community 106|Community 106]]
+- [[_COMMUNITY_Community 107|Community 107]]
+- [[_COMMUNITY_Community 108|Community 108]]
+- [[_COMMUNITY_Community 109|Community 109]]
+- [[_COMMUNITY_Community 110|Community 110]]
+- [[_COMMUNITY_Community 111|Community 111]]
+- [[_COMMUNITY_Community 112|Community 112]]
 - [[_COMMUNITY_Community 117|Community 117]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `generateMetadata()` - 54 edges
-2. `buildAlternates()` - 45 edges
-3. `PageLayoutContainer()` - 37 edges
-4. `generateStaticParams()` - 32 edges
-5. `BlogContent()` - 30 edges
-6. `BlogTitle()` - 28 edges
-7. `getStorageUrl()` - 28 edges
-8. `routing` - 27 edges
-9. `Product` - 25 edges
-10. `BaseValidator` - 23 edges
+1. `buildAlternates()` - 33 edges
+2. `PageLayoutContainer()` - 29 edges
+3. `generateStaticParams()` - 28 edges
+4. `Product` - 25 edges
+5. `routing` - 23 edges
+6. `BaseValidator` - 23 edges
+7. `getStorageUrl()` - 23 edges
+8. `FirebaseResult` - 23 edges
+9. `BlogContent()` - 18 edges
+10. `StorageService` - 18 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `productImageUrl()` --calls--> `getStorageUrl()`  [INFERRED]
@@ -136,19 +146,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (119 total, 21 thin omitted)
-
-### Community 0 - "Community 0"
-Cohesion: 0.07
-Nodes (9): generateStaticParams(), generateMetadata(), BlogIndexPage(), ClickVinylPage(), CollectionsPage(), ContactPage(), NewProductPage(), WhatIsClickVinylPage() (+1 more)
+## Communities (130 total, 24 thin omitted)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.12
-Nodes (31): extractProduct(), parseDimensions(), parseNumber(), RawPage, readDom(), ScrapedProduct, paths, PRICE_LIST_FILES (+23 more)
+Cohesion: 0.18
+Nodes (19): paths, PRICE_LIST_FILES, root, scraperDir, flag(), main(), outFile(), Row (+11 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.05
-Nodes (38): generateMetadata(), generateStaticParams(), ProductCollectionCard(), TreatmentCard(), TreatmentCardProps, pulse, ProductCollectionCardSkeleton(), pulse (+30 more)
+Cohesion: 0.17
+Nodes (8): TreatmentCard(), TreatmentCardProps, TreatmentCardSkeleton(), TreatmentGrid(), TreatmentGridProps, TreatmentSwatchGallery(), TreatmentSwatchGalleryProps, OakTreatment
 
 ### Community 3 - "Community 3"
 Cohesion: 0.07
@@ -156,7 +162,7 @@ Nodes (28): ErrorHandler, Address, BaseValidator, BillingInfo, ConsultationReque
 
 ### Community 4 - "Community 4"
 Cohesion: 0.09
-Nodes (38): CategoryProducts(), CategoryProductsProps, FilterableProductGrid(), FilterableProductGridProps, Translate, FilterGroup(), FilterGroupOption, FilterGroupProps (+30 more)
+Nodes (39): CategoryProducts(), CategoryProductsProps, FilterableProductGrid(), FilterableProductGridProps, Translate, FilterGroup(), FilterGroupOption, FilterGroupProps (+31 more)
 
 ### Community 5 - "Community 5"
 Cohesion: 0.06
@@ -167,40 +173,40 @@ Cohesion: 0.05
 Nodes (51): AppearanceSchema, CertificationsSchema, DimensionsSchema, FinishingOptionsSchema, formatValidationErrors(), I18nContent, I18nContentSchema, ImageAltTextSchema (+43 more)
 
 ### Community 7 - "Community 7"
-Cohesion: 0.08
-Nodes (22): Appearance, buildImageUrl(), buildImageUrlByIndex(), Certifications, CollectionInfo, Dimensions, getCollectionThumbnails(), I18nContent (+14 more)
+Cohesion: 0.09
+Nodes (21): Appearance, buildImageUrl(), buildImageUrlByIndex(), Certifications, CollectionInfo, Dimensions, getCollectionThumbnails(), I18nContent (+13 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.16
-Nodes (18): generateMetadata(), generateStaticParams(), Author, AUTHORS, getAllAuthorSlugs(), getAuthor(), AuthorByline(), AuthorBylineProps (+10 more)
+Cohesion: 0.20
+Nodes (14): generateMetadata(), generateStaticParams(), AUTHORS, AuthorSlug, getAllAuthorSlugs(), getAuthor(), BlogPostFormBasicSection(), HeroImagePreview() (+6 more)
 
 ### Community 9 - "Community 9"
-Cohesion: 0.11
-Nodes (25): collections, collectionUtils, FIRESTORE_INDEXES, getDocRef, ConsultationsDB, NewslettersDB, NewsletterSubscription, OrdersDB (+17 more)
+Cohesion: 0.13
+Nodes (22): collections, collectionUtils, FIRESTORE_INDEXES, getDocRef, ConsultationsDB, NewslettersDB, NewsletterSubscription, OrdersDB (+14 more)
 
 ### Community 10 - "Community 10"
-Cohesion: 0.12
-Nodes (21): AddItemResult, SampleBasketContext, SampleBasketContextType, SampleBasketProvider(), SampleItem, useSampleBasket(), ToastContext, ToastContextType (+13 more)
+Cohesion: 0.11
+Nodes (20): AddItemResult, SampleBasketContext, SampleBasketContextType, SampleBasketProvider(), SampleItem, ToastContext, ToastContextType, ToastProvider() (+12 more)
 
 ### Community 11 - "Community 11"
-Cohesion: 0.08
-Nodes (37): getStoragePath(), main(), Action, args, CATALOGUE_FIELDS, count(), Existing, averageProcessedBytes() (+29 more)
+Cohesion: 0.10
+Nodes (27): main(), Action, args, CATALOGUE_FIELDS, count(), Existing, averageProcessedBytes(), listStoragePaths() (+19 more)
 
 ### Community 12 - "Community 12"
 Cohesion: 0.12
-Nodes (14): getProductsByCollection(), CollectionHero(), CollectionHeroProps, generateMetadata(), HybridWoodPage(), HybridWoodPageProps, OakHero(), generateMetadata() (+6 more)
+Nodes (14): CollectionHero(), CollectionHeroProps, generateMetadata(), HybridWoodPageProps, LearnMoreLink(), LearnMoreLinkProps, OakHero(), generateMetadata() (+6 more)
 
 ### Community 13 - "Community 13"
 Cohesion: 0.12
 Nodes (19): args, buildSharedFields(), buildTranslationFields(), CONTENT_ENV_PATH, db, __dirname, draftPath, DRY_RUN (+11 more)
 
 ### Community 14 - "Community 14"
-Cohesion: 0.12
-Nodes (19): AdminLayout(), metadata, AuthContext, AuthContextType, AuthResult, handleRedirectResult(), onAuthStateChangedListener(), signIn() (+11 more)
+Cohesion: 0.17
+Nodes (15): AdminLayout(), metadata, AuthContext, AuthContextType, AuthResult, handleRedirectResult(), onAuthStateChangedListener(), signIn() (+7 more)
 
 ### Community 15 - "Community 15"
-Cohesion: 0.33
-Nodes (5): AuthenticatedPrice(), AuthenticatedPriceProps, ProductCost, P, PriceUnit
+Cohesion: 0.29
+Nodes (12): generateMetadata(), generateStaticParams(), TreatmentDetailPage(), TreatmentDetailPageProps, getAllTreatments(), getTreatmentBySlug(), getTreatmentCategories(), getTreatmentCount() (+4 more)
 
 ### Community 16 - "Community 16"
 Cohesion: 0.16
@@ -208,7 +214,7 @@ Nodes (14): clickVinylCollection, glueDownVinylCollection, hyWoodCollection, oak
 
 ### Community 17 - "Community 17"
 Cohesion: 0.23
-Nodes (15): adminDb, buildRows(), Fail, loadPricingData(), recalculatePricesAction(), savePricingSettingsAction(), getPricingSettings(), getProductCosts() (+7 more)
+Nodes (10): Author, AuthorByline(), AuthorBylineProps, BlogTranslationFormValues, BlogPostHeader(), BlogPostHeaderProps, BlogJsonLd(), BlogJsonLdProps (+2 more)
 
 ### Community 18 - "Community 18"
 Cohesion: 0.21
@@ -219,52 +225,52 @@ Cohesion: 0.29
 Nodes (12): main(), polishBulgarianText(), detectContentType(), main(), translateToBulgarian(), buildTranslationSystemPrompt(), callGemini(), callGeminiWithRetry() (+4 more)
 
 ### Community 20 - "Community 20"
-Cohesion: 0.15
-Nodes (12): candidates, currentSlugs, currentSrc, file, hits, legacyOnly, legacySlugs, legacySrc (+4 more)
+Cohesion: 0.17
+Nodes (10): getValidTreatmentSlugs(), isValidTreatmentSlug(), TreatmentCategory, TreatmentCharacteristics, TreatmentCollection, TreatmentCollectionMetadata, TreatmentI18n, TreatmentImageAlt (+2 more)
 
 ### Community 21 - "Community 21"
-Cohesion: 0.06
-Nodes (38): getUrl(), handleCopy(), CollectionCard(), CollectionCardProps, ProductCollectionCardProps, CollectionsGrid(), CollectionsGridProps, CollectionCardSkeleton() (+30 more)
+Cohesion: 0.05
+Nodes (45): getUrl(), handleCopy(), CollectionCard(), CollectionCardProps, CollectionsGrid(), CollectionsGridProps, CollectionCardSkeleton(), getProductBySku() (+37 more)
 
 ### Community 22 - "Community 22"
-Cohesion: 0.12
-Nodes (11): generateMetadata(), GlueDownVinylPage(), GlueDownVinylPageProps, DrybackTechnology(), GlueDownVinylCollections(), GlueDownVinylCTA(), GlueDownVinylHero(), generateMetadata() (+3 more)
+Cohesion: 0.23
+Nodes (5): ProductCollectionCard(), ProductCollectionCardProps, ProductCollectionCardSkeleton(), pulse, ProductCollectionProps
 
 ### Community 24 - "Community 24"
-Cohesion: 0.12
-Nodes (15): AuthLayout(), metadata, BlogLayout(), AuthProvider(), Locale, navRoutes, PathNames, PublicChrome() (+7 more)
+Cohesion: 0.11
+Nodes (11): AuthProvider(), Locale, NavRoute, navRoutes, PathNames, PublicChrome(), PublicChromeProps, Props (+3 more)
 
 ### Community 25 - "Community 25"
-Cohesion: 0.10
-Nodes (33): deleteUserAccount(), getCurrentUser(), getCurrentUserData(), hasRole(), isAdmin(), isAuthenticated(), isDesigner(), isDesignProfessional() (+25 more)
+Cohesion: 0.11
+Nodes (32): deleteUserAccount(), getCurrentUser(), getCurrentUserData(), hasRole(), isAdmin(), isAuthenticated(), isDesigner(), isDesignProfessional() (+24 more)
 
 ### Community 26 - "Community 26"
-Cohesion: 0.14
-Nodes (15): auth, PricingRow, calculateShopPrice(), DEFAULT_PRICING_SETTINGS, DiscountGroup, marginFor(), PricingSettings, pricingSettingsSchema (+7 more)
+Cohesion: 0.06
+Nodes (58): ALLOWED_ORIGINS, subscribeToNewsletter(), adminDb, app, auth, firebaseConfig, handleSubmit(), AuthenticatedPriceProps (+50 more)
 
 ### Community 27 - "Community 27"
-Cohesion: 0.13
-Nodes (28): generateMetadata(), generateStaticParams(), ProductDetailPageProps, generateMetadata(), generateStaticParams(), generateMetadata(), generateStaticParams(), ProductDetailPageProps (+20 more)
+Cohesion: 0.21
+Nodes (16): generateStaticParams(), generateMetadata(), generateStaticParams(), getAllProducts, getProductBySlug(), isParquetSource(), ProductJsonLd(), ProductJsonLdProps (+8 more)
 
 ### Community 28 - "Community 28"
-Cohesion: 0.22
-Nodes (11): BlogCategoryBadge(), BlogCategoryBadgeProps, BlogPostCard(), BlogPostCardProps, formatDate(), getFirebaseStorageUrl(), BlogPostFormProps, BlogPostGrid() (+3 more)
+Cohesion: 0.33
+Nodes (8): BlogPostCard(), BlogPostCardProps, formatDate(), getFirebaseStorageUrl(), BlogPostFormProps, BlogPostsTableProps, BlogPostGridProps, BlogPost
 
 ### Community 29 - "Community 29"
-Cohesion: 0.13
-Nodes (16): AuthorSlug, BlogMarkdownEditor(), BlogMarkdownEditorProps, Mode, PREVIEW_STYLES, BlogPostForm(), BlogPostFormValues, blogPostToFormValues() (+8 more)
+Cohesion: 0.14
+Nodes (14): BlogMarkdownEditor(), BlogMarkdownEditorProps, Mode, PREVIEW_STYLES, BlogPostForm(), BlogPostFormValues, blogPostToFormValues(), defaultValues (+6 more)
 
 ### Community 30 - "Community 30"
-Cohesion: 0.15
-Nodes (16): handleMenuClose(), handleSignOut(), useAuth(), ADMIN_EMAILS, isAdminEmail(), AuthMenu(), AuthMenuProps, LanguageSelector() (+8 more)
+Cohesion: 0.16
+Nodes (15): handleMenuClose(), handleSignOut(), useAuth(), useSampleBasket(), ADMIN_EMAILS, isAdminEmail(), AuthMenu(), AuthMenuProps (+7 more)
 
 ### Community 31 - "Community 31"
-Cohesion: 0.33
-Nodes (5): args, collectionPath, multiplier, offset, Product
+Cohesion: 0.13
+Nodes (10): FirebaseDB, handleDelete(), PaginatedResult, QueryOptions, args, Collection, collectionPath, multiplier (+2 more)
 
 ### Community 32 - "Community 32"
-Cohesion: 0.46
-Nodes (6): getAuthErrorTranslationKey(), checkForRedirectResult(), handleInputChange(), handleSubmit(), handleTabChange(), validateForm()
+Cohesion: 0.33
+Nodes (7): getAuthErrorTranslationKey(), checkForRedirectResult(), handleGoogleSignIn(), handleInputChange(), handleSubmit(), handleTabChange(), validateForm()
 
 ### Community 33 - "Community 33"
 Cohesion: 0.38
@@ -278,41 +284,37 @@ Nodes (5): API_ENDPOINTS, CURRENCY, DEFAULT_LOCALE, FLOORING_CATEGORIES, SUPPORT
 Cohesion: 0.11
 Nodes (12): AuthMode, AuthPage(), LoginFormProps, SignUpFormProps, EmptyBasketProps, HeroButtonProps, PrimaryActionButton(), {Link, redirect, usePathname, useRouter, getPathname} (+4 more)
 
-### Community 36 - "Community 36"
-Cohesion: 0.12
-Nodes (6): FirebaseDB, StorageService, handleDelete(), FirebaseResult, QueryOptions, Collection
-
 ### Community 37 - "Community 37"
-Cohesion: 0.12
-Nodes (18): generateMetadata(), PatternPageProps, getCollectionLastModified(), sitemap(), sitemapLastMod, CategoryPage(), CategoryPageProps, generateMetadata() (+10 more)
+Cohesion: 0.19
+Nodes (13): generateMetadata(), PatternPageProps, CategoryPage(), CategoryPageProps, generateMetadata(), MobileShowroomCta(), MobileShowroomCtaProps, CataloguePatternPage() (+5 more)
 
 ### Community 38 - "Community 38"
 Cohesion: 0.40
 Nodes (4): compat, __dirname, eslintConfig, __filename
 
 ### Community 39 - "Community 39"
-Cohesion: 0.26
-Nodes (9): ALLOWED_ORIGINS, subscribeToNewsletter(), handleSubmit(), toRouteCollection(), revalidateBlogPost(), revalidateProduct(), revalidateTreatment(), NewsletterCard() (+1 more)
+Cohesion: 0.23
+Nodes (5): pulse, Props, Props, borderRadius, breakpoints
 
 ### Community 40 - "Community 40"
-Cohesion: 0.19
-Nodes (4): FloatingChatButton(), Props, colors, palette
+Cohesion: 0.15
+Nodes (7): GrayActionButton(), HeroButtonProps, FloatingChatButton(), Props, colors, heroTextsbackground, palette
 
 ### Community 41 - "Community 41"
-Cohesion: 0.17
-Nodes (3): NavRoute, ItemProps, ItemProps
+Cohesion: 0.20
+Nodes (3): BreadcrumbItem, BreadcrumbProps, GdprPageProps
 
 ### Community 42 - "Community 42"
-Cohesion: 0.12
-Nodes (18): FLAG_IMAGES, FLAG_STRIPES, OriginBadgeProps, ProductCard(), ProductCardProps, ProductCardSkeleton(), getProductsByDesignFamily(), ProductGridProps (+10 more)
+Cohesion: 0.16
+Nodes (15): ProductCard(), ProductCardProps, ProductCardSkeleton(), getProductsByDesignFamily(), ProductGridProps, AuthenticatedPrice(), CatalogueProductDetail(), CatalogueProductDetailProps (+7 more)
 
 ### Community 43 - "Community 43"
-Cohesion: 0.27
-Nodes (6): COLLECTION_ALIASES, isPublic(), serialize(), isPublicStatus(), envs, statuses
+Cohesion: 0.22
+Nodes (9): COLLECTION_ALIASES, isPublic(), serialize(), PARQUET_SOURCE_COLLECTIONS, isPublicStatus(), isRetiredProduct(), RETIRED_COLLECTIONS, envs (+1 more)
 
 ### Community 44 - "Community 44"
-Cohesion: 0.11
-Nodes (14): COLLECTIONS, SelectedImage, StorageImagePicker(), StorageImagePickerProps, ProductsDB, AdminProductsPage(), COLLECTION_LABELS, productImageUrl() (+6 more)
+Cohesion: 0.15
+Nodes (10): ProductsDB, AdminProductsPage(), COLLECTION_LABELS, productImageUrl(), ProductsTable(), ProductsTableProps, SortDir, SortField (+2 more)
 
 ### Community 45 - "Community 45"
 Cohesion: 0.40
@@ -335,116 +337,152 @@ Cohesion: 0.15
 Nodes (9): ChatAssistant(), ChatAssistantProps, MarkdownBlockProps, MarkdownComponents, MarkdownRenderer(), MarkdownRendererProps, MemoizedMarkdownBlock, ChatPageProps (+1 more)
 
 ### Community 50 - "Community 50"
-Cohesion: 0.24
-Nodes (14): netFromListPrice(), round2(), rrpFromListPrice(), normalizeImages(), buildSpecifications(), Classified, classify(), designFamilyOf() (+6 more)
+Cohesion: 0.22
+Nodes (5): routing, config, intlMiddleware, proxy(), TermsOfServicePageProps
 
 ### Community 52 - "Community 52"
-Cohesion: 0.07
-Nodes (10): AccessibilityPageProps, BreadcrumbItem, BreadcrumbProps, footerData, FooterLinkKeys, FooterProps, FooterSocialGroup(), GdprPageProps (+2 more)
+Cohesion: 0.13
+Nodes (7): AccessibilityPageProps, PageLayoutContainer(), Props, PrivacyPolicyPageProps, metadata, SampleBasketPage(), layoutPaddings
 
 ### Community 55 - "Community 55"
 Cohesion: 0.24
-Nodes (7): SpecRow, Translate, ProductSpecs(), ProductSpecsProps, SpecCategory, SpecItem, OakSpecs()
+Nodes (7): SpecRow, Translate, ProductSpecs(), ProductSpecsProps, SpecCategory, SpecItem, HybridWoodSpecs()
 
 ### Community 56 - "Community 56"
 Cohesion: 0.20
 Nodes (9): BulkPricing, Certification, Discount, Product, ProductAvailability, ProductCategory, ProductImage, ProductPricing (+1 more)
 
 ### Community 57 - "Community 57"
-Cohesion: 0.39
-Nodes (6): BlogTranslationFormValues, BlogSources(), BlogSourcesProps, BlogJsonLdProps, BlogFaqItem, BlogSource
+Cohesion: 0.25
+Nodes (10): BlogCategoryBadge(), BlogCategoryBadgeProps, BlogSources(), BlogSourcesProps, extractPreH2Blocks(), BlogArticleBodyProps, BlogHeroImage(), BlogHeroImageProps (+2 more)
+
+### Community 58 - "Community 58"
+Cohesion: 0.17
+Nodes (13): generateMetadata(), COLLECTIONS, getStoragePath(), SelectedImage, StorageImagePickerProps, buildCatalogueProductMetadata(), AdminDashboardPage(), CatalogueProductPage() (+5 more)
 
 ### Community 59 - "Community 59"
-Cohesion: 0.18
-Nodes (9): BlogPostsTable(), BlogPostsTableProps, CATEGORY_LABELS, SortDir, SortField, sortPosts(), STATUS_COLORS, AdminBlogPage() (+1 more)
+Cohesion: 0.15
+Nodes (10): BlogPostsTable(), CATEGORY_LABELS, SortDir, SortField, sortPosts(), STATUS_COLORS, AdminBlogPage(), StorageImagePicker() (+2 more)
 
 ### Community 60 - "Community 60"
 Cohesion: 0.07
-Nodes (24): EditProductPage(), imageLabel(), imageRole(), CATALOGUE_KEYS, catalogueFields(), defaultValues, formValuesToProduct(), ProductForm() (+16 more)
+Nodes (25): EditProductPage(), NewProductPage(), imageLabel(), imageRole(), CATALOGUE_KEYS, catalogueFields(), defaultValues, formValuesToProduct() (+17 more)
 
 ### Community 61 - "Community 61"
 Cohesion: 0.67
 Nodes (3): fix(), R, walk()
 
 ### Community 63 - "Community 63"
-Cohesion: 0.32
-Nodes (4): GrayActionButton(), HeroButtonProps, ImageTextGrid(), ImageTextGridProps
+Cohesion: 0.29
+Nodes (6): AuthLayout(), metadata, BlogLayout(), BlogLayoutProps, generateMetadata(), generateStaticParams()
 
 ### Community 66 - "Community 66"
-Cohesion: 0.29
-Nodes (12): getAllBlogPosts(), getBlogPostBySlug(), getBlogPostsByAuthor(), getBlogStaticParams(), getPublishedBlogPosts(), serialize(), BlogSchemaType, BlogSourceType (+4 more)
+Cohesion: 0.20
+Nodes (13): generateMetadata(), BlogIndexPage(), getAllBlogPosts(), getBlogPostBySlug(), getBlogStaticParams(), getPublishedBlogPosts(), serialize(), BlogSchemaType (+5 more)
 
 ### Community 72 - "Community 72"
-Cohesion: 0.18
-Nodes (7): FeatureCardProps, FeatureImageCard(), Props, baseTheme, luxuryTheme, montserrat, zenKakuGothicNew
+Cohesion: 0.12
+Nodes (12): FeatureCardProps, FeatureImageCard(), ImageTextGrid(), ImageTextGridProps, Props, baseTheme, caveat, luxuryTheme (+4 more)
 
 ### Community 74 - "Community 74"
 Cohesion: 0.09
-Nodes (25): generateMetadata(), BlogLayoutProps, BlogIndexPageProps, generateMetadata(), ClickVinylPageProps, generateMetadata(), CollectionsPageProps, generateMetadata() (+17 more)
+Nodes (18): BlogIndexPageProps, generateMetadata(), CollectionsHero(), CollectionsPage(), CollectionsPageProps, generateMetadata(), ContactHero(), ContactPageProps (+10 more)
 
 ### Community 75 - "Community 75"
-Cohesion: 0.09
-Nodes (23): CollectionsHero(), CustomOakHero(), HeroButtonConfig, HeroButtonGroup(), HeroButtonGroupProps, HeroButtonConfig, HeroContent(), HeroContentProps (+15 more)
+Cohesion: 0.11
+Nodes (18): HeroButtonConfig, HeroButtonGroup(), HeroButtonGroupProps, HeroButtonConfig, HeroContent(), HeroContentProps, HeroWrapper(), HeroWrapperProps (+10 more)
 
 ### Community 80 - "Community 80"
-Cohesion: 0.27
-Nodes (6): AdminHeader(), AdminHeaderProps, AdminSidebar(), UnderNavBar(), ProtectedAdminLayout(), navbarHeight
+Cohesion: 0.30
+Nodes (5): AdminHeader(), AdminHeaderProps, AdminSidebar(), UnderNavBar(), navbarHeight
 
 ### Community 85 - "Community 85"
-Cohesion: 0.15
-Nodes (19): getRelatedBlogPosts(), extractPreH2Blocks(), extractTocBlock(), getText(), InlineSegment, normalizeDashes(), parseBlocks(), parser (+11 more)
+Cohesion: 0.20
+Nodes (14): getRelatedBlogPosts(), extractTocBlock(), getText(), InlineSegment, normalizeDashes(), parseBlocks(), parser, processNode() (+6 more)
 
 ### Community 86 - "Community 86"
 Cohesion: 0.40
 Nodes (3): BlogTag(), BlogTagProps, BlogPostTagsProps
 
 ### Community 88 - "Community 88"
-Cohesion: 0.06
-Nodes (34): BlogSectionRenderer(), BlogSectionRendererProps, buildSections(), InlineContent(), Section, STATUS_ICONS, HeroButton(), HeroButtonProps (+26 more)
+Cohesion: 0.07
+Nodes (35): BlogSectionRenderer(), BlogSectionRendererProps, buildSections(), InlineContent(), Section, STATUS_ICONS, HeroButton(), HeroButtonProps (+27 more)
 
 ### Community 90 - "Community 90"
 Cohesion: 0.12
-Nodes (17): FeatureIconCard(), FeatureIconCardProps, ClickIcon(), ClickIconProps, HeatingIcon(), HeatingIconProps, ScratchIcon(), ScratchIconProps (+9 more)
+Nodes (13): FeatureIconCard(), FeatureIconCardProps, HeatingIcon(), HeatingIconProps, ScratchIcon(), ScratchIconProps, TreeIcon(), TreeIconProps (+5 more)
 
 ### Community 98 - "Community 98"
 Cohesion: 0.28
 Nodes (5): ContactInfo, clearFormFields(), contactTemplate(), submit(), CustomTextFieldProps
 
 ### Community 99 - "Community 99"
-Cohesion: 0.43
-Nodes (3): bucket, db, write
+Cohesion: 0.25
+Nodes (5): RETIRED_COLLECTIONS, write, bucket, db, write
 
-### Community 101 - "Community 101"
-Cohesion: 0.15
-Nodes (5): ImageModalProps, handleKeyDown(), handleNext(), handlePrevious(), ProductImageGalleryProps
+### Community 100 - "Community 100"
+Cohesion: 0.32
+Nodes (4): footerData, FooterLinkKeys, FooterProps, FooterSocialGroup()
+
+### Community 102 - "Community 102"
+Cohesion: 0.43
+Nodes (5): ProductCollectionGrid(), HybridWoodStyles(), OakPatterns(), getStyleCardImages(), StyleCardImages
 
 ### Community 104 - "Community 104"
 Cohesion: 0.18
 Nodes (4): FooterLinkKeys, Props, DesignFamilyLinksProps, FamilyLink
 
+### Community 105 - "Community 105"
+Cohesion: 0.43
+Nodes (6): extractProduct(), parseDimensions(), parseNumber(), RawPage, readDom(), ScrapedProduct
+
+### Community 106 - "Community 106"
+Cohesion: 0.32
+Nodes (7): BucketLike, exists(), ImageRef, imagesDir, ProcessedImage, processImage(), sleep()
+
+### Community 107 - "Community 107"
+Cohesion: 0.33
+Nodes (4): getCollectionLastModified(), sitemap(), sitemapLastMod, CATALOGUE_COLLECTIONS
+
+### Community 108 - "Community 108"
+Cohesion: 0.38
+Nodes (4): ImageModalProps, handleKeyDown(), handleNext(), handlePrevious()
+
+### Community 109 - "Community 109"
+Cohesion: 0.48
+Nodes (6): cells(), ensureUnzipped(), euro(), loadArticleNumbers(), PriceListEntry, productLineOf()
+
+### Community 110 - "Community 110"
+Cohesion: 0.40
+Nodes (4): FLAG_IMAGES, FLAG_STRIPES, OriginBadgeProps, ProductOrigin
+
+### Community 111 - "Community 111"
+Cohesion: 0.47
+Nodes (4): useAdminAuth(), AdminGuard(), AdminGuardProps, AdminLoginPage()
+
 ### Community 117 - "Community 117"
-Cohesion: 0.15
-Nodes (18): generateMetadata(), PatternPageProps, PatternPageProps, generateMetadata(), PatternPageProps, generateMetadata(), PatternPageProps, getProductsByCollectionAndPattern() (+10 more)
+Cohesion: 0.22
+Nodes (9): generateMetadata(), PatternPageProps, generateMetadata(), PatternPageProps, getProductsByCollectionAndPattern(), ProductGrid(), HybridWoodPatternPage(), OakPatternPage() (+1 more)
 
 ## Knowledge Gaps
-- **407 isolated node(s):** `__filename`, `__dirname`, `projectRoot`, `ProductPageProps`, `PatternPageProps` (+402 more)
+- **401 isolated node(s):** `__filename`, `__dirname`, `projectRoot`, `ProductPageProps`, `PatternPageProps` (+396 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **21 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **24 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `generateMetadata()` connect `Community 0` to `Community 66`, `Community 2`, `Community 27`, `Community 8`, `Community 74`, `Community 12`, `Community 52`, `Community 117`, `Community 22`, `Community 26`, `Community 59`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
-- **Why does `Product` connect `Community 42` to `Community 99`, `Community 4`, `Community 7`, `Community 9`, `Community 43`, `Community 44`, `Community 16`, `Community 55`, `Community 27`, `Community 60`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
-- **Why does `FirebaseResult` connect `Community 36` to `Community 25`, `Community 9`, `Community 14`?**
+- **Why does `FirebaseResult` connect `Community 36` to `Community 25`, `Community 14`, `Community 9`, `Community 31`?**
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+- **Why does `Product` connect `Community 42` to `Community 99`, `Community 4`, `Community 7`, `Community 9`, `Community 43`, `Community 44`, `Community 16`, `Community 55`, `Community 58`, `Community 60`?**
   _High betweenness centrality (0.033) - this node is a cross-community bridge._
-- **Are the 7 inferred relationships involving `generateMetadata()` (e.g. with `getAuthor()` and `getBlogPostBySlug()`) actually correct?**
-  _`generateMetadata()` has 7 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 8 inferred relationships involving `buildAlternates()` (e.g. with `generateMetadata()` and `generateMetadata()`) actually correct?**
-  _`buildAlternates()` has 8 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `getStorageUrl()` connect `Community 58` to `Community 5`, `Community 37`, `Community 102`, `Community 42`, `Community 44`, `Community 21`, `Community 27`, `Community 60`?**
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+- **Are the 6 inferred relationships involving `buildAlternates()` (e.g. with `generateMetadata()` and `generateMetadata()`) actually correct?**
+  _`buildAlternates()` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 3 inferred relationships involving `generateStaticParams()` (e.g. with `getAllAuthorSlugs()` and `getBlogStaticParams()`) actually correct?**
   _`generateStaticParams()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `__filename`, `__dirname`, `projectRoot` to the rest of the system?**
-  _412 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _406 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Community 0` be split into smaller, more focused modules?**
+  _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._

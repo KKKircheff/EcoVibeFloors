@@ -58,8 +58,6 @@ function productImageUrl(product: Product): string | null {
 const COLLECTION_LABELS: Record<string, string> = {
     oak: 'Oak',
     'hybrid-wood': 'Hy-Wood',
-    'click-vinyl': 'Click Vinyl',
-    'glue-down-vinyl': 'Glue-Down Vinyl',
     parquet: 'Parquet',
     spc: 'SPC',
     lvt: 'LVT',

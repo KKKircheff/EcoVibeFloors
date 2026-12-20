@@ -1,9 +1,6 @@
-import { Stack, Grid } from '@mui/material';
+import { Stack } from '@mui/material';
 
-import { getAllCollections } from '@/utils/products';
-import { getProductsByCollection } from '@/lib/firebase/admin-products';
-import { CollectionCard } from '@/components/organisms/cards/CollectionCard';
-import { getCollectionCardImages } from '@/lib/utils/getCollectionCardImages';
+import { CollectionCardsGrid } from '@/components/organisms/grids/CollectionCardsGrid';
 import { CollectionHero } from '@/components/organisms/hero/CollectionHero';
 
 interface CollectionsGridProps {
@@ -12,19 +9,6 @@ interface CollectionsGridProps {
 }
 
 export async function CollectionsGrid({ title, subtitle }: CollectionsGridProps) {
-    const collections = getAllCollections();
-
-    // Counts and card images both come from Firestore; resolve them before rendering.
-    const cards = await Promise.all(
-        collections.map(async (collection) => {
-            const productCount = (await getProductsByCollection(collection.id)).length;
-            const images = collection.cardImages
-                ? await getCollectionCardImages(collection.id, collection.cardImages.main, collection.cardImages.hover)
-                : null;
-            return { collection, productCount, images };
-        }),
-    );
-
     return (
         <Stack spacing={6}
             bgcolor={{ xs: 'grey.100', md: 'grey.100' }}
@@ -39,20 +23,7 @@ export async function CollectionsGrid({ title, subtitle }: CollectionsGridProps)
                 pb={{ xs: 2, md: 8 }}
             />
 
-            <Grid container spacing={{ xs: 3, md: 4 }}>
-                {cards.map(({ collection, productCount, images }) => (
-                    <Grid size={{ xs: 12, lg: 6 }} key={collection.id}>
-                        <CollectionCard
-                            collectionId={collection.id}
-                            nameKey={collection.nameKey}
-                            descriptionKey={collection.descriptionKey}
-                            mainImage={images?.mainImage}
-                            hoverImage={images?.hoverImage}
-                            productCount={productCount}
-                        />
-                    </Grid>
-                ))}
-            </Grid>
+            <CollectionCardsGrid />
         </Stack>
     );
 }

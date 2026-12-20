@@ -4,7 +4,8 @@
  */
 
 import { CollectionType } from '@/types/products';
-import { getProductBySku } from '@/lib/firebase/admin-products';
+import { getProductBySku, getProductsByCollection } from '@/lib/firebase/admin-products';
+import type { CollectionMetadata } from '@/utils/products/getCollections';
 import { getStorageUrl } from './getStorageUrl';
 
 interface CollectionCardImages {
@@ -68,4 +69,25 @@ export async function getCollectionCardImages(
         getImageUrl(collection, hoverConfig),
     ]);
     return { mainImage, hoverImage };
+}
+
+/**
+ * Card images for one category card. Order: fixed SKU config, else the first public product with 2+ images,
+ * else the static fallback photo. Never throws: a card must not break the home page or /collections.
+ */
+export async function getCategoryCardImages(meta: CollectionMetadata): Promise<CollectionCardImages | null> {
+    try {
+        if (meta.cardImages) {
+            return await getCollectionCardImages(meta.id, meta.cardImages.main, meta.cardImages.hover);
+        }
+        const products = await getProductsByCollection(meta.id);
+        const product = products.find((p) => p.images?.length >= 2);
+        if (product) {
+            const urls = (name: string) => getStorageUrl(product.collection, product.pattern, product.sku, name);
+            return { mainImage: urls(product.images[0]).full, hoverImage: urls(product.images[1]).full };
+        }
+    } catch (error) {
+        console.error(`Card images failed for ${meta.id}, using fallback:`, error);
+    }
+    return meta.fallbackImage ? { mainImage: meta.fallbackImage, hoverImage: meta.fallbackImage } : null;
 }

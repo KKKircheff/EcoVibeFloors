@@ -42,15 +42,16 @@ const nextConfig: NextConfig = {
             destination: '/:locale/hybrid-wood/:pattern/:slug',
             permanent: true,
         },
+        // Floer is gone: its product pages have no SPC/LVT twin, so they land on the category page (no chains).
         {
             source: '/:locale(en|bg)/collections/click-vinyl/:pattern/:slug',
-            destination: '/:locale/click-vinyl/:pattern/:slug',
-            permanent: true,
+            destination: '/:locale/spc',
+            statusCode: 301,
         },
         {
             source: '/:locale(en|bg)/collections/glue-down-vinyl/:pattern/:slug',
-            destination: '/:locale/glue-down-vinyl/:pattern/:slug',
-            permanent: true,
+            destination: '/:locale/lvt',
+            statusCode: 301,
         },
         {
             source: '/:locale(en|bg)/collections/oak/:pattern/:slug',
@@ -65,13 +66,13 @@ const nextConfig: NextConfig = {
         },
         {
             source: '/:locale(en|bg)/collections/click-vinyl/:pattern',
-            destination: '/:locale/click-vinyl/:pattern',
-            permanent: true,
+            destination: '/:locale/spc',
+            statusCode: 301,
         },
         {
             source: '/:locale(en|bg)/collections/glue-down-vinyl/:pattern',
-            destination: '/:locale/glue-down-vinyl/:pattern',
-            permanent: true,
+            destination: '/:locale/lvt',
+            statusCode: 301,
         },
         {
             source: '/:locale(en|bg)/collections/oak/:pattern',
@@ -87,6 +88,27 @@ const nextConfig: NextConfig = {
         {
             source: '/:locale(en|bg)/oak/:path*',
             destination: '/:locale/parquet/:path*',
+            statusCode: 301,
+        },
+        // Floer click/glue-down vinyl -> the new SPC / LVT categories. statusCode 301 on purpose (permanent: true = 308).
+        {
+            source: '/:locale(en|bg)/click-vinyl',
+            destination: '/:locale/spc',
+            statusCode: 301,
+        },
+        {
+            source: '/:locale(en|bg)/click-vinyl/:path*',
+            destination: '/:locale/spc',
+            statusCode: 301,
+        },
+        {
+            source: '/:locale(en|bg)/glue-down-vinyl',
+            destination: '/:locale/lvt',
+            statusCode: 301,
+        },
+        {
+            source: '/:locale(en|bg)/glue-down-vinyl/:path*',
+            destination: '/:locale/lvt',
             statusCode: 301,
         },
         // Old pattern names (fishbone, plank) -> collection landing page

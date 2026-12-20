@@ -15,7 +15,7 @@ import type { BlogCategory } from '@/lib/types/blog';
 import type { MinimalBlogPost } from '@/lib/firebase/blog';
 import type { CollectionType } from '@/types/products';
 import { getCollectionMetadata } from '@/utils/products/getCollections';
-import { getCollectionCardImages } from '@/lib/utils/getCollectionCardImages';
+import { getCategoryCardImages } from '@/lib/utils/getCollectionCardImages';
 import { BlogTocCard } from './BlogTocCard.section';
 import { BlogShareCard } from './BlogShareCard.section';
 import { NewsletterCard } from './NewsletterCard.section';
@@ -31,7 +31,7 @@ interface BlogSidebarProps {
 const categoryRouteMap: Record<BlogCategory, string> = {
     'engineered-parquet': '/parquet',
     hybrid: '/hybrid-wood',
-    'spc-lvt': '/click-vinyl',
+    'spc-lvt': '/spc',
     comparison: '/collections',
     brand: '/collections',
 };
@@ -39,7 +39,7 @@ const categoryRouteMap: Record<BlogCategory, string> = {
 const categoryCollectionMap: Partial<Record<BlogCategory, CollectionType>> = {
     'engineered-parquet': 'parquet',
     hybrid: 'hybrid-wood',
-    'spc-lvt': 'click-vinyl',
+    'spc-lvt': 'spc',
 };
 
 export async function BlogSidebar({
@@ -56,9 +56,7 @@ export async function BlogSidebar({
 
     const collectionId = categoryCollectionMap[category];
     const collectionMeta = collectionId ? getCollectionMetadata(collectionId) : null;
-    const collectionImage = collectionMeta?.cardImages
-        ? (await getCollectionCardImages(collectionId!, collectionMeta.cardImages.main, collectionMeta.cardImages.hover)).mainImage
-        : heroImageUrl;
+    const collectionImage = (collectionMeta && (await getCategoryCardImages(collectionMeta))?.mainImage) || heroImageUrl;
 
     return (
         <Stack

@@ -44,30 +44,6 @@ export const PAGES_TO_SCRAPE: PageToScrape[] = [
     type: 'collection',
     category: 'oak',
   },
-  {
-    url: 'https://ecovibefloors.com/en/click-vinyl',
-    locale: 'en',
-    type: 'collection',
-    category: 'click-vinyl',
-  },
-  {
-    url: 'https://ecovibefloors.com/bg/click-vinyl',
-    locale: 'bg',
-    type: 'collection',
-    category: 'click-vinyl',
-  },
-  {
-    url: 'https://ecovibefloors.com/en/glue-down-vinyl',
-    locale: 'en',
-    type: 'collection',
-    category: 'glue-down-vinyl',
-  },
-  {
-    url: 'https://ecovibefloors.com/bg/glue-down-vinyl',
-    locale: 'bg',
-    type: 'collection',
-    category: 'glue-down-vinyl',
-  },
 
   // Educational "what-is" pages
   {
@@ -93,29 +69,5 @@ export const PAGES_TO_SCRAPE: PageToScrape[] = [
     locale: 'bg',
     type: 'educational',
     category: 'oak',
-  },
-  {
-    url: 'https://ecovibefloors.com/en/click-vinyl/what-is-click-vinyl',
-    locale: 'en',
-    type: 'educational',
-    category: 'click-vinyl',
-  },
-  {
-    url: 'https://ecovibefloors.com/bg/click-vinyl/what-is-click-vinyl',
-    locale: 'bg',
-    type: 'educational',
-    category: 'click-vinyl',
-  },
-  {
-    url: 'https://ecovibefloors.com/en/glue-down-vinyl/what-is-glue-down-vinyl',
-    locale: 'en',
-    type: 'educational',
-    category: 'glue-down-vinyl',
-  },
-  {
-    url: 'https://ecovibefloors.com/bg/glue-down-vinyl/what-is-glue-down-vinyl',
-    locale: 'bg',
-    type: 'educational',
-    category: 'glue-down-vinyl',
   },
 ];

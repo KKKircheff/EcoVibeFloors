@@ -25,6 +25,7 @@ export interface CollectionMetadata {
     patterns: ProductPattern[]; // Available patterns for this collection
     heroImage?: string; // Optional hero image path (deprecated - use cardImages instead)
     cardImages?: CollectionCardImageConfig; // Images for collection card
+    fallbackImage?: string; // Static photo when the category has no public product image yet
 }
 
 export function getAllCollections(): CollectionMetadata[] {
@@ -32,7 +33,7 @@ export function getAllCollections(): CollectionMetadata[] {
         {
             id: 'parquet',
             slug: 'parquet',
-            nameKey: 'collections.names.parquet',
+            nameKey: 'navigation.Parquet',
             descriptionKey: 'collections.naturalOak.description',
             patterns: ['plank', 'herringbone', 'chevron'],
             cardImages: {
@@ -51,7 +52,7 @@ export function getAllCollections(): CollectionMetadata[] {
         {
             id: 'hybrid-wood',
             slug: 'hybrid-wood',
-            nameKey: 'collections.names.hybridWood',
+            nameKey: 'navigation.Hybrid_Wood',
             descriptionKey: 'collections.hybridWood.description',
             patterns: [
                 'classic-evo',
@@ -74,46 +75,47 @@ export function getAllCollections(): CollectionMetadata[] {
                 },
             },
         },
+        // Ter Hürne categories: no fixed card SKU, the card takes the first public product with 2+ images.
+        // Until a product is published (all are drafts in production) the card shows a static fallback photo.
         {
-            id: 'click-vinyl',
-            slug: 'click-vinyl',
-            nameKey: 'collections.names.clickVinyl',
-            descriptionKey: 'collections.clickVinyl.description',
-            patterns: ['walvisgraat-click', 'natuur-click', 'landhuis-click', 'tegel-click', 'visgraat-click'],
-            cardImages: {
-                main: {
-                    sku: 'FLR-3728',
-                    imageIndex: 5,
-                    // sku: 'FLR-3750',
-                    // imageIndex: 24,
-                    full: true,
-                },
-                hover: {
-                    sku: 'FLR-3728',
-                    // sku: 'FLR-3750',
-                    imageIndex: 1,
-                    full: true,
-                },
-            },
+            id: 'spc',
+            slug: 'spc',
+            nameKey: 'navigation.SPC',
+            descriptionKey: 'catalogue.spc.intro',
+            patterns: ['plank', 'tile', 'herringbone', 'chevron'],
+            fallbackImage: '/images/home-page/vn-large.jpg',
         },
         {
-            id: 'glue-down-vinyl',
-            slug: 'glue-down-vinyl',
-            nameKey: 'collections.names.glueDownVinyl',
-            descriptionKey: 'collections.glueDownVinyl.description',
-            patterns: ['dorpen', 'hongaarse-punt', 'landhuis'],
-            cardImages: {
-                main: {
-                    sku: 'FLR-3035',
-                    imageIndex: 0,
-                    full: true,
-                },
-                hover: {
-                    sku: 'FLR-3035',
-                    imageIndex: 6,
-                    full: true,
-                },
-            },
+            id: 'lvt',
+            slug: 'lvt',
+            nameKey: 'navigation.LVT',
+            descriptionKey: 'catalogue.lvt.intro',
+            patterns: ['plank', 'tile', 'herringbone', 'chevron'],
+            fallbackImage: '/images/home-page/vn-large.jpg',
+        },
+        {
+            id: 'dureco',
+            slug: 'dureco',
+            nameKey: 'navigation.Dureco',
+            descriptionKey: 'catalogue.dureco.intro',
+            patterns: ['plank', 'tile'],
+            fallbackImage: '/images/home-page/vn-large.jpg',
+        },
+        {
+            id: 'wall-panels',
+            slug: 'wall-panels',
+            nameKey: 'navigation.Wall_Panels',
+            descriptionKey: 'catalogue.wall-panels.intro',
+            patterns: ['panel', 'accessory'],
+            fallbackImage: '/images/home-page/no-large.jpg',
+        },
+        {
+            id: 'room-divider',
+            slug: 'room-divider',
+            nameKey: 'navigation.Divisio',
+            descriptionKey: 'catalogue.room-divider.intro',
+            patterns: ['slat', 'accessory'],
+            fallbackImage: '/images/home-page/no-large.jpg',
         },
         // Future collections to be added:
         // {

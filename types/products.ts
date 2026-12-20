@@ -270,6 +270,8 @@ export interface CollectionInfo {
 // Utility Types
 // ============================================================================
 
+// 'glue-down-vinyl' / 'click-vinyl' are retired (Floer) but stay in the type: the seed files in collections/ and
+// archived docs still use them. No route or card shows them any more.
 export type CollectionType =
     | 'hybrid-wood'
     | 'glue-down-vinyl'
@@ -356,16 +358,6 @@ export function isValidPattern(pattern: string): pattern is ProductPattern {
         // Oak patterns
         'herringbone',
         'chevron',
-        // Glue-down vinyl patterns
-        'dorpen',
-        'hongaarse-punt',
-        'landhuis',
-        // Click vinyl patterns
-        'walvisgraat-click',
-        'natuur-click',
-        'landhuis-click',
-        'tegel-click',
-        'visgraat-click',
     ].includes(pattern);
 }
 

@@ -32,8 +32,6 @@ interface StorageImagePickerProps {
 const COLLECTIONS = [
     { id: 'oak', label: 'Natural Oak' },
     { id: 'hybrid-wood', label: 'Hybrid Wood' },
-    { id: 'click-vinyl', label: 'Click Vinyl' },
-    { id: 'glue-down-vinyl', label: 'Glue-Down Vinyl' },
     { id: 'parquet', label: 'Parquet' },
     { id: 'spc', label: 'SPC' },
     { id: 'lvt', label: 'LVT' },

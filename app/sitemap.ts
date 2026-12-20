@@ -35,8 +35,6 @@ function getCollectionLastModified(collection: string): Date {
     const fileMap: Record<string, string> = {
         'hybrid-wood': 'hy-wood',
         'parquet': 'oak',
-        'click-vinyl': 'click-vinyl',
-        'glue-down-vinyl': 'glue-down-vinyl',
         'dig-oak-treatments': 'dig-oak-treatments',
     };
     const filename = fileMap[collection] ?? collection;
@@ -70,13 +68,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         {path: '/collections'},
         {path: '/parquet'},
         {path: '/hybrid-wood'},
-        {path: '/click-vinyl'},
-        {path: '/glue-down-vinyl'},
         {path: '/contact'},
         {path: '/blog'},
         {path: '/hybrid-wood/what-is-hybrid-wood'},
-        {path: '/click-vinyl/what-is-click-vinyl'},
-        {path: '/glue-down-vinyl/what-is-glue-down-vinyl'},
         {path: '/parquet/what-is-oak-flooring'},
         {path: '/parquet/treatments'},
         {path: '/terms-of-service'},

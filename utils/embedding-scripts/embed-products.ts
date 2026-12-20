@@ -158,7 +158,7 @@ async function main() {
     console.log('📦 Processing Product Collections...\n');
 
     const grouped = await loadProductsByCollection();
-    const allCollections = ['hybrid-wood', 'click-vinyl', 'glue-down-vinyl', 'oak'].map((name) => ({
+    const allCollections = ['hybrid-wood', 'oak'].map((name) => ({
         name,
         products: grouped[name] ?? [],
     }));

@@ -9,8 +9,6 @@ const PATTERNS = [
     'plank', 'herringbone', 'chevron',
     'classic-evo', 'noblessse-evo', 'herringbone-evo',
     'classic-olio', 'noblessse-olio', 'herringbone-olio',
-    'dorpen', 'hongaarse-punt', 'landhuis',
-    'walvisgraat-click', 'natuur-click', 'landhuis-click', 'tegel-click', 'visgraat-click',
     'tile', 'panel', 'slat', 'accessory',
 ];
 
@@ -24,8 +22,6 @@ export function ProductFormBasicSection({ control }: Props) {
     const COLLECTIONS = [
         { value: 'oak', label: t('collections.oak') },
         { value: 'hybrid-wood', label: t('collections.hyWood') },
-        { value: 'click-vinyl', label: t('collections.clickVinyl') },
-        { value: 'glue-down-vinyl', label: t('collections.glueDownVinyl') },
         { value: 'parquet', label: t('collections.parquet') },
         { value: 'spc', label: t('collections.spc') },
         { value: 'lvt', label: t('collections.lvt') },
@@ -102,6 +98,10 @@ export function ProductFormBasicSection({ control }: Props) {
                             {COLLECTIONS.map((c) => (
                                 <MenuItem key={c.value} value={c.value}>{c.label}</MenuItem>
                             ))}
+                            {/* Archived Floer docs keep their old collection: show it as plain text so the form still opens. */}
+                            {field.value && !COLLECTIONS.some((c) => c.value === field.value) && (
+                                <MenuItem value={field.value}>{String(field.value)}</MenuItem>
+                            )}
                         </TextField>
                     )}
                 />
@@ -122,6 +122,9 @@ export function ProductFormBasicSection({ control }: Props) {
                             {PATTERNS.map((p) => (
                                 <MenuItem key={p} value={p}>{p}</MenuItem>
                             ))}
+                            {field.value && !PATTERNS.includes(field.value) && (
+                                <MenuItem value={field.value}>{String(field.value)}</MenuItem>
+                            )}
                         </TextField>
                     )}
                 />
