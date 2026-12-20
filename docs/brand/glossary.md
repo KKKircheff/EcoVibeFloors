@@ -51,6 +51,7 @@ click (also "клик система"), UV, HDF, SPC, LVT, FSC, AC5, V-кана�
 | unfinished                          | необработен (без финиш)                                         |
 | brushed                             | четкана повърхност                                  |
 | larch (wood type in a decor name, e.g. "Larch Bornholm") | do not write **"лиственица"** in texts (correct botanical word, but buyers do not know it). Keep the product name; describe the look by colour and grain, e.g. "светъл дървесен декор с жива, изразена шарка" (founder, 2026-12-20). |
+| impact sound / footstep sound (DE "Trittschall") | **"шум от стъпки"**; "impact sound insulation" → **"изолация срещу шума от стъпки"**. Never "ударен шум/звук", "ударна шумоизолация" or "шумоизолация при удар": a heel is not a hit, and buyers do not use the building term. Do not use "контакт" (it also means an electrical socket) (founder, 2026-12-20). |
 | bevel, micro bevel                  | фаска, микрофаска                                               |
 | colour treatment                    | цветова обработка                                               |
 | grade: even / balanced / expressive | равномерен / балансиран / изразителен клас (визуален клас)      |
