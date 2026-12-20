@@ -8,9 +8,9 @@ export async function GlueDownVinylCollections() {
     const tPatterns = await getTranslations('patterns');
 
     // Get images from product data by SKU for each pattern
-    const dorpenImages = getStyleCardImages('glue-down-vinyl', 'FLR-3040', 8, 3);
-    const landhuisImages = getStyleCardImages('glue-down-vinyl', 'FLR-3234', 11, 9);
-    const hongaarsePuntImages = getStyleCardImages('glue-down-vinyl', 'FLR-3571', 10, 0);
+    const dorpenImages = await getStyleCardImages('glue-down-vinyl', 'FLR-3040', 8, 3);
+    const landhuisImages = await getStyleCardImages('glue-down-vinyl', 'FLR-3234', 11, 9);
+    const hongaarsePuntImages = await getStyleCardImages('glue-down-vinyl', 'FLR-3571', 10, 0);
 
     const stylesConfig = [
         {

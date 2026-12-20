@@ -4,7 +4,7 @@
  */
 
 import {CollectionType} from '@/types/products';
-import {getProductsByCollection} from '@/utils/products/getProducts';
+import {getProductBySku} from '@/lib/firebase/admin-products';
 import {getStorageUrl} from './getStorageUrl';
 
 interface StyleCardImages {
@@ -21,18 +21,14 @@ interface StyleCardImages {
  * @param full - Whether to use full or thumbnail images (default: true)
  * @returns Object with mainImage and hoverImage Firebase Storage URLs
  */
-export function getStyleCardImages(
+export async function getStyleCardImages(
     collection: CollectionType,
     sku: string,
     mainImageIndex: number = 0,
     hoverImageIndex: number = 1,
     full: boolean = true
-): StyleCardImages {
-    // Get all products from collection
-    const products = getProductsByCollection(collection);
-
-    // Find product by SKU
-    const product = products.find((p) => p.sku === sku);
+): Promise<StyleCardImages> {
+    const product = await getProductBySku(collection, sku);
 
     if (!product) {
         throw new Error(`Product with SKU ${sku} not found in collection: ${collection}`);

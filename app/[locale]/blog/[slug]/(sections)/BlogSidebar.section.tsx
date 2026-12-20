@@ -57,7 +57,7 @@ export async function BlogSidebar({
     const collectionId = categoryCollectionMap[category];
     const collectionMeta = collectionId ? getCollectionMetadata(collectionId) : null;
     const collectionImage = collectionMeta?.cardImages
-        ? getCollectionCardImages(collectionId!, collectionMeta.cardImages.main, collectionMeta.cardImages.hover).mainImage
+        ? (await getCollectionCardImages(collectionId!, collectionMeta.cardImages.main, collectionMeta.cardImages.hover)).mainImage
         : heroImageUrl;
 
     return (

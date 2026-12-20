@@ -1,6 +1,6 @@
 import type {MetadataRoute} from 'next';
 import {execSync} from 'child_process';
-import {getAllProducts} from '@/utils/products';
+import {getAllProducts} from '@/lib/firebase/admin-products';
 import {getAllTreatments} from '@/utils/treatments';
 import {getAllBlogPosts} from '@/lib/firebase/blog';
 import {getAllAuthorSlugs} from '@/lib/authors/authors';
@@ -106,7 +106,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Note: Products are organized by collection-specific routes, not under /collections/
     // Each collection has its own route structure (e.g., /hybrid-wood/[pattern]/[slug])
     try {
-        const allProducts = getAllProducts();
+        const allProducts = await getAllProducts();
         const collectionLastModCache = new Map<string, Date>();
 
         allProducts.forEach((product) => {

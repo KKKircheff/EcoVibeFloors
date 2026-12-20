@@ -4,7 +4,7 @@
  */
 
 import { CollectionType } from '@/types/products';
-import { getProductsByCollection } from '@/utils/products/getProducts';
+import { getProductBySku } from '@/lib/firebase/admin-products';
 import { getStorageUrl } from './getStorageUrl';
 
 interface CollectionCardImages {
@@ -21,12 +21,11 @@ interface ImageConfig {
 /**
  * Gets a single image URL from product data
  */
-function getImageUrl(
+async function getImageUrl(
     collection: CollectionType,
     config: ImageConfig
-): string {
-    const products = getProductsByCollection(collection);
-    const product = products.find((p) => p.sku === config.sku);
+): Promise<string> {
+    const product = await getProductBySku(collection, config.sku);
 
     if (!product) {
         throw new Error(`Product with SKU ${config.sku} not found in collection: ${collection}`);
@@ -58,13 +57,14 @@ function getImageUrl(
  * @param hoverConfig - Configuration for hover image (sku, imageIndex, full)
  * @returns Object with mainImage and hoverImage Firebase Storage URLs
  */
-export function getCollectionCardImages(
+export async function getCollectionCardImages(
     collection: CollectionType,
     mainConfig: ImageConfig,
     hoverConfig: ImageConfig
-): CollectionCardImages {
-    return {
-        mainImage: getImageUrl(collection, mainConfig),
-        hoverImage: getImageUrl(collection, hoverConfig),
-    };
+): Promise<CollectionCardImages> {
+    const [mainImage, hoverImage] = await Promise.all([
+        getImageUrl(collection, mainConfig),
+        getImageUrl(collection, hoverConfig),
+    ]);
+    return { mainImage, hoverImage };
 }

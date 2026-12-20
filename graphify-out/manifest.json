@@ -1,313 +1,1597 @@
 {
-  "C:\\myProjects\\EcoVibeFloors\\eslint.config.mjs": 1756726582.3160553,
-  "C:\\myProjects\\EcoVibeFloors\\global.d.ts": 1758461982.5329938,
-  "C:\\myProjects\\EcoVibeFloors\\next.config.ts": 1775988362.363176,
-  "C:\\myProjects\\EcoVibeFloors\\not-found.tsx": 1775297256.8987932,
-  "C:\\myProjects\\EcoVibeFloors\\playwright.config.ts": 1776582502.8978448,
-  "C:\\myProjects\\EcoVibeFloors\\proxy.ts": 1775987955.9321592,
-  "C:\\myProjects\\EcoVibeFloors\\app\\page.tsx": 1775297844.256217,
-  "C:\\myProjects\\EcoVibeFloors\\app\\robots.ts": 1776718836.108876,
-  "C:\\myProjects\\EcoVibeFloors\\app\\sitemap.ts": 1776718854.9557512,
-  "C:\\myProjects\\EcoVibeFloors\\app\\api\\chat\\route.ts": 1775297844.246168,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\layout.tsx": 1776586113.8273046,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\not-found-layout.tsx": 1775297844.8403983,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\not-found.tsx": 1775297844.848396,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\page.tsx": 1776525328.279374,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\accessibility\\page.tsx": 1775297844.2817369,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\admin\\layout.tsx": 1775420805.5723817,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\admin\\(protected)\\actions.ts": 1776407256.006274,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\admin\\(protected)\\layout.tsx": 1775464626.235997,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\admin\\(protected)\\page.tsx": 1775421127.8232589,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\admin\\(protected)\\blog\\page.tsx": 1776407256.01379,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\admin\\(protected)\\products\\page.tsx": 1776004636.5748005,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\admin\\(protected)\\products\\new\\page.tsx": 1775423581.2013755,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\admin\\(protected)\\products\\[slug]\\edit\\page.tsx": 1776001567.250025,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\admin\\login\\page.tsx": 1775422800.7347808,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\auth\\layout.tsx": 1775297844.2897384,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\auth\\page.tsx": 1775297844.2967372,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\author\\[slug]\\page.tsx": 1776718737.5553768,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\actions.ts": 1776625387.392723,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\BlogHero.section.tsx": 1775297844.3069801,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\layout.tsx": 1776583250.7964976,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\page.tsx": 1776583262.8190005,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\(sections)\\BlogIndexHero.section.tsx": 1776537437.5113053,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\(sections)\\BlogPostGrid.section.tsx": 1776520313.8974419,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\[slug]\\page.tsx": 1776718662.8201208,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\[slug]\\(sections)\\BlogArticleBody.section.tsx": 1776718646.771549,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\[slug]\\(sections)\\BlogHeroImage.section.tsx": 1776536950.6939497,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\[slug]\\(sections)\\BlogPostCTA.section.tsx": 1776188882.2349746,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\[slug]\\(sections)\\BlogPostHeader.section.tsx": 1776718522.09364,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\[slug]\\(sections)\\BlogPostTags.section.tsx": 1776522916.007496,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\[slug]\\(sections)\\BlogShareCard.section.tsx": 1776627270.4580421,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\[slug]\\(sections)\\BlogSidebar.section.tsx": 1776627228.3630614,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\[slug]\\(sections)\\BlogTocCard.section.tsx": 1776521987.2416918,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\blog\\[slug]\\(sections)\\NewsletterCard.section.tsx": 1776625488.1717873,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\chat\\page.tsx": 1775297844.31998,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\page.tsx": 1775912609.2556987,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\(sections)\\ClickTechnology.section.tsx": 1775297844.3269787,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\(sections)\\ClickVinylCollections.section.tsx": 1775297844.334979,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\(sections)\\ClickVinylCTA.section.tsx": 1775297844.3429797,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\(sections)\\ClickVinylFeatures.section.tsx": 1775297844.3500204,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\(sections)\\ClickVinylHero.section.tsx": 1775297844.3590207,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\(sections)\\ClickVinylOverview.section.tsx": 1775299226.0719209,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\(sections)\\Collections.section.tsx": 1775297844.3735392,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\(sections)\\Features.section.tsx": 1775297844.3815422,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\(sections)\\Installation.section.tsx": 1775297844.3895702,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\(sections)\\Introduction.section.tsx": 1775297844.396579,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\what-is-click-vinyl\\page.tsx": 1775912979.154587,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\what-is-click-vinyl\\WhatIsClickVinylHero.section.tsx": 1775297844.4185426,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\[pattern]\\page.tsx": 1775990080.504141,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\click-vinyl\\[pattern]\\[slug]\\page.tsx": 1775989778.7362752,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\collections\\CollectionsGrid.section.tsx": 1775297844.44554,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\collections\\CollectionsHero.section.tsx": 1775297844.45258,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\collections\\page.tsx": 1775912768.5318935,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\contact\\ContactForm.section.tsx": 1775299400.5686262,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\contact\\ContactHero.section.tsx": 1775297844.4792004,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\contact\\page.tsx": 1775912794.6048746,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\custom-oak\\CustomOakHero.section.tsx": 1775297844.495168,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\custom-oak\\page.tsx": 1775912713.3955536,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\gdpr\\page.tsx": 1775297844.5121639,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\page.tsx": 1775912662.0054233,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\(sections)\\Collections.section.tsx": 1775297844.5211644,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\(sections)\\DrybackTechnology.section.tsx": 1775297844.530163,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\(sections)\\Features.section.tsx": 1775297844.5391667,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\(sections)\\GlueDownVinylCollections.section.tsx": 1775297844.5461676,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\(sections)\\GlueDownVinylCTA.section.tsx": 1775297844.5551784,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\(sections)\\GlueDownVinylFeatures.section.tsx": 1775297844.5631835,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\(sections)\\GlueDownVinylHero.section.tsx": 1775297844.570737,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\(sections)\\GlueDownVinylOverview.section.tsx": 1775299234.0125287,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\(sections)\\Installation.section.tsx": 1775297844.5877366,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\(sections)\\Introduction.section.tsx": 1775297844.5957382,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\what-is-glue-down-vinyl\\page.tsx": 1775913030.0615304,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\what-is-glue-down-vinyl\\WhatIsGlueDownVinylHero.section.tsx": 1775297844.6197357,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\[pattern]\\page.tsx": 1775990097.403913,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\glue-down-vinyl\\[pattern]\\[slug]\\page.tsx": 1775989860.7144876,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\home\\Homecards.section.tsx": 1775297844.648769,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\home\\HomeFAQ.section.tsx": 1776522362.7287283,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\home\\HomeFeatures.section.tsx": 1775297844.6660817,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\home\\HomeHero.section.tsx": 1775297844.6738083,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\home\\Quotes.section.tsx": 1775297844.6818056,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\page.tsx": 1775912636.7260456,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\(sections)\\Features.section.tsx": 1775297844.6908078,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\(sections)\\HybridWoodCTA.section.tsx": 1775297844.6998065,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\(sections)\\HybridWoodFeatures.section.tsx": 1775297844.7078097,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\(sections)\\HybridWoodHero.section.tsx": 1775297844.7168055,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\(sections)\\HybridWoodSpecs.section.tsx": 1775299217.0235562,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\(sections)\\HybridWoodStyles.section.tsx": 1775297844.7338047,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\(sections)\\Installation.section.tsx": 1775297844.7428071,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\(sections)\\Introduction.section.tsx": 1775297844.7518146,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\(sections)\\KeyInnovation.section.tsx": 1775297844.761845,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\(sections)\\Maintenance.section.tsx": 1775297844.7703989,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\(sections)\\Sustainability.section.tsx": 1775297844.778396,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\what-is-hybrid-wood\\page.tsx": 1775913004.5401862,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\what-is-hybrid-wood\\WhatIsHybridWoodHero.section.tsx": 1775297844.8044028,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\[pattern]\\page.tsx": 1775990907.870297,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\hybrid-wood\\[pattern]\\[slug]\\page.tsx": 1775990895.4356437,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\OakHero.section.tsx": 1775297844.9499185,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\page.tsx": 1775912743.1689372,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\(sections)\\OakConstruction.section.tsx": 1775297844.8584082,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\(sections)\\OakCTA.section.tsx": 1775297844.866917,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\(sections)\\OakFeatures.section.tsx": 1775297844.8779223,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\(sections)\\OakHero.section.tsx": 1775297844.885919,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\(sections)\\OakOilTreatment.section.tsx": 1775297844.8949192,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\(sections)\\OakOverview.section.tsx": 1775297844.903923,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\(sections)\\OakPatterns.section.tsx": 1775297844.913919,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\(sections)\\OakSpecs.section.tsx": 1775299207.3201742,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\(sections)\\OakStyles.section.tsx": 1775297844.9309192,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\(sections)\\OakSustainability.section.tsx": 1775297844.9409206,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\treatments\\page.tsx": 1775912925.8300164,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\treatments\\[slug]\\page.tsx": 1775989874.256502,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\what-is-oak-flooring\\page.tsx": 1775912951.659028,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\[pattern]\\page.tsx": 1775989997.2927785,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\oak\\[pattern]\\[sku]\\page.tsx": 1775989729.120338,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\privacy-policy\\page.tsx": 1775297845.0204403,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\sample-basket\\page.tsx": 1775297845.0304384,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\sample-basket\\SampleBasketContent.section.tsx": 1775299391.2217693,
-  "C:\\myProjects\\EcoVibeFloors\\app\\[locale]\\terms-of-service\\page.tsx": 1775297845.0504549,
-  "C:\\myProjects\\EcoVibeFloors\\collections\\click-vinyl.ts": 1763125677.274492,
-  "C:\\myProjects\\EcoVibeFloors\\collections\\glue-down-vinyl.ts": 1763125487.5238724,
-  "C:\\myProjects\\EcoVibeFloors\\collections\\hy-wood.ts": 1763125764.259887,
-  "C:\\myProjects\\EcoVibeFloors\\collections\\oak.ts": 1763998139.212697,
-  "C:\\myProjects\\EcoVibeFloors\\collections\\json-backup\\hybrid-wood.ts": 1762128621.9501252,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\blog\\BlogMarkdownEditor.tsx": 1776407256.0207913,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\blog\\BlogPostForm.tsx": 1776407256.022302,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\blog\\BlogPostFormBasicSection.tsx": 1776407256.0293229,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\blog\\BlogPostFormLocalizedSection.tsx": 1776407256.0358434,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\blog\\BlogPostsTable.tsx": 1776407256.0433717,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\blog\\StorageImagePicker.tsx": 1776407256.0503745,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\layout\\AdminAuthProvider.tsx": 1775420937.9581864,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\layout\\AdminGuard.tsx": 1775422694.289531,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\layout\\AdminHeader.tsx": 1776004447.7268786,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\layout\\AdminSidebar.tsx": 1776407256.0559046,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\products\\ProductForm.tsx": 1776004562.532834,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\products\\ProductFormBasicSection.tsx": 1776007505.4563217,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\products\\ProductFormLocalizedSection.tsx": 1775464505.5456042,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\products\\ProductFormSpecsSection.tsx": 1775423394.434163,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\products\\ProductImageManager.tsx": 1776003511.5381339,
-  "C:\\myProjects\\EcoVibeFloors\\components\\admin\\products\\ProductsTable.tsx": 1776007685.2329822,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\blog\\BlogCardExcerpt.tsx": 1776183371.619273,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\blog\\BlogCardTitle.tsx": 1776183362.0768635,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\blog\\BlogCategoryBadge.tsx": 1776249076.9454305,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\blog\\BlogMeta.tsx": 1776188792.211576,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\blog\\BlogTag.tsx": 1776266351.1406765,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\buttons\\GrayActionButton.tsx": 1775297769.0891256,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\buttons\\HeroButton.tsx": 1775297769.0991359,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\buttons\\PrimaryActionButton.tsx": 1775297769.1081264,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\feedback\\CollectionCardSkeleton.tsx": 1775297769.1161354,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\feedback\\ProductCardSkeleton.tsx": 1775297769.1241255,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\feedback\\ProductCollectionCardSkeleton.tsx": 1775297769.133127,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\feedback\\TreatmentCardSkeleton.tsx": 1775297769.141145,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\icons\\ClickIcon.tsx": 1775297769.149142,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\icons\\HeatingIcon.tsx": 1775297769.1575837,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\icons\\ScratchIcon.tsx": 1775297769.1666381,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\icons\\TreeIcon.tsx": 1775297769.1755836,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\icons\\WaterResistantIcon.tsx": 1775297769.1855836,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\seo\\BlogJsonLd.tsx": 1776718070.1860085,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\seo\\PersonJsonLd.tsx": 1776718074.1060064,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\seo\\ProductJsonLd.tsx": 1775297769.2226186,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\typography\\BlogContent.tsx": 1776278695.8515594,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\typography\\BlogSubtitle.tsx": 1775297769.2396016,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\typography\\BlogTitle.tsx": 1775297769.2456317,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\typography\\HeroSubtitle.tsx": 1775297769.2531524,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\typography\\HeroTitle.tsx": 1775297769.2611523,
-  "C:\\myProjects\\EcoVibeFloors\\components\\atoms\\typography\\Quote.tsx": 1775297769.27019,
-  "C:\\myProjects\\EcoVibeFloors\\components\\layout\\PageLayoutContainer.tsx": 1775297822.9618337,
-  "C:\\myProjects\\EcoVibeFloors\\components\\layout\\PublicChrome.tsx": 1775464477.8728125,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\blog\\AuthorByline.tsx": 1776719347.9300408,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\blog\\BlogSources.tsx": 1776718655.636707,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\breadcrumb\\Breadcrumb.tsx": 1775297769.475281,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\footer\\FooterLinkGroup.tsx": 1775297769.4842806,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\footer\\FooterSocialGroup.tsx": 1775297769.4922814,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\hero\\HeroButtonGroup.tsx": 1775297769.501281,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\inputs\\ContactFormTextField.tsx": 1775299286.4810405,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\links\\LearnMoreLink.tsx": 1775297769.510314,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\nav\\AuthMenu.tsx": 1775336342.429739,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\nav\\BurgerButton.tsx": 1775297769.5292807,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\nav\\IconLink.tsx": 1775297769.5382955,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\nav\\LanguageSelector.tsx": 1775297769.5473287,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\nav\\MobileNavItem.tsx": 1775297769.5578928,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\nav\\NavItem.tsx": 1776003516.972528,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\price\\AuthenticatedPrice.tsx": 1775299268.5638268,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\price\\OakDualPrice.tsx": 1775299278.0497186,
-  "C:\\myProjects\\EcoVibeFloors\\components\\molecules\\samples\\SampleBasketItem.tsx": 1775297769.5768585,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\basket\\EmptyBasket.tsx": 1775297534.7450418,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\blog\\BlogPostCard.tsx": 1776520243.5108588,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\blog\\BlogSectionRenderer.tsx": 1776718617.0308344,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\cards\\CollectionCard.tsx": 1775297659.4346967,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\cards\\FeatureIconCard.tsx": 1775297533.418513,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\cards\\FeatureImageCard.tsx": 1775297533.4685583,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\cards\\ProductCard.tsx": 1776002768.2388558,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\cards\\ProductCollectionCard.tsx": 1775297659.5407734,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\cards\\TreatmentCard.tsx": 1775297659.596283,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\chat\\ChatAssistant.tsx": 1775297534.7995665,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\chat\\FloatingChatButton.tsx": 1775297534.8497312,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\chat\\MarkdownRenderer.tsx": 1775297534.907302,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\footer\\footer.data.ts": 1775297534.6890376,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\footer\\Footer.tsx": 1775297659.9373827,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\grids\\ImageTextGrid.tsx": 1775297533.7247725,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\grids\\ProductCollectionGrid.tsx": 1775297659.6482344,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\grids\\ProductGrid.tsx": 1775297659.7023113,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\grids\\TreatmentGrid.tsx": 1775297659.7580283,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\grids\\TreatmentSwatchGallery.tsx": 1775297533.6722589,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\hero\\CollectionHero.tsx": 1775297533.877039,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\hero\\HeroContent.tsx": 1775297659.8131719,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\hero\\HeroWrapper.tsx": 1775297533.7788167,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\navbar\\Navbar.tsx": 1776006854.3981926,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\navbar\\SideDrawer.tsx": 1775421286.9911444,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\navbar\\UnderNavBar.tsx": 1775297534.583477,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\product-detail\\ImageModal.tsx": 1775297534.2850337,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\product-detail\\ProductActions.tsx": 1775297534.2355046,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\product-detail\\ProductImageGallery.tsx": 1775297534.186314,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\product-detail\\ProductSection.tsx": 1775297534.3350313,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\product-feature\\PatternNavigationButton.tsx": 1775297534.4355426,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\product-feature\\ProductFeature.tsx": 1775297534.3855467,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\product-sections\\ProductCollections.tsx": 1775297534.0310693,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\product-sections\\ProductCta.tsx": 1775297534.1360738,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\product-sections\\ProductFeatures.tsx": 1775299241.9973783,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\product-sections\\ProductOverview.tsx": 1775297533.9275362,
-  "C:\\myProjects\\EcoVibeFloors\\components\\organisms\\product-sections\\ProductSpecs.tsx": 1775297534.08208,
-  "C:\\myProjects\\EcoVibeFloors\\components\\products\\image-modal\\ImageModal.component.tsx": 1775297769.5868595,
-  "C:\\myProjects\\EcoVibeFloors\\components\\providers\\theme-provider.tsx": 1776269334.171172,
-  "C:\\myProjects\\EcoVibeFloors\\functions\\lib\\index.js": 1776628741.4136372,
-  "C:\\myProjects\\EcoVibeFloors\\functions\\src\\index.ts": 1756729224.3933656,
-  "C:\\myProjects\\EcoVibeFloors\\hooks\\index.ts": 1761810024.2579424,
-  "C:\\myProjects\\EcoVibeFloors\\hooks\\useAuth.ts": 1761810014.9928386,
-  "C:\\myProjects\\EcoVibeFloors\\hooks\\useScreenWidth.ts": 1757339036.6951292,
-  "C:\\myProjects\\EcoVibeFloors\\hooks\\useScrollPosition.ts": 1757339036.6961284,
-  "C:\\myProjects\\EcoVibeFloors\\i18n\\navigation.ts": 1756646221.359815,
-  "C:\\myProjects\\EcoVibeFloors\\i18n\\request.ts": 1758461802.7938955,
-  "C:\\myProjects\\EcoVibeFloors\\i18n\\routing.ts": 1775397678.7304964,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\admin-config.ts": 1775319977.2237628,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\firebase-admin.ts": 1775989472.913979,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\firebase.ts": 1761929118.799169,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\seo.ts": 1775912469.4659083,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\authors\\authors.ts": 1776717632.2549467,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\azure\\azure-ai.ts": 1762682382.2021232,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\chat-ai-assistant\\azure-embeddings-client.ts": 1762630979.9935427,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\chat-ai-assistant\\types.ts": 1763105742.7298756,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\contexts\\AuthContext.tsx": 1761920488.0685575,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\contexts\\SampleBasketContext.tsx": 1760598722.5026994,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\contexts\\ToastContext.tsx": 1762534198.9831932,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\firebase\\admin-products.ts": 1775990294.6837323,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\firebase\\auth.ts": 1761933355.4706562,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\firebase\\blog.ts": 1776718681.7904627,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\firebase\\collections.ts": 1776625093.6225946,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\firebase\\db.ts": 1776623808.6325192,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\firebase\\errors.ts": 1756728439.4192677,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\firebase\\firebase-admin.ts": 1762687978.5179079,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\firebase\\index.ts": 1776407256.0995467,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\firebase\\storage.ts": 1756727899.2635245,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\firebase\\types.ts": 1756720061.1760361,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\firebase\\validation.ts": 1761856059.8852775,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\markdown\\parse-blocks.ts": 1776531033.999615,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\security\\input-validator.test.ts": 1762783812.7156856,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\security\\input-validator.ts": 1762783812.7156856,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\styles\\borderRadius.ts": 1756724083.7004583,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\styles\\breakpoints.ts": 1730538585.2691643,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\styles\\colors.ts": 1775295917.2452772,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\styles\\layoutPaddings.ts": 1756720774.6222775,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\styles\\navbarHeight.ts": 1758455001.3653812,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\styles\\pallete.ts": 1761637324.7169335,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\styles\\shadows.ts": 1755945576.2981668,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\styles\\theme.ts": 1762267984.3428445,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\types\\blog.ts": 1776717667.2314346,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\utils\\getCollectionCardImages.ts": 1759664869.9905953,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\utils\\getStorageUrl.ts": 1776407256.112597,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\utils\\getStyleCardImages.ts": 1762150499.42611,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\utils\\scrollToEndOfElement.ts": 1758798847.862131,
-  "C:\\myProjects\\EcoVibeFloors\\lib\\utils\\toCamelCase.ts": 1759957708.3181148,
-  "C:\\myProjects\\EcoVibeFloors\\modules\\index.ts": 1756718713.027956,
-  "C:\\myProjects\\EcoVibeFloors\\modules\\product-catalog\\index.ts": 1756718717.8052962,
-  "C:\\myProjects\\EcoVibeFloors\\scripts\\publish-blog-post.js": 1776154888.714858,
-  "C:\\myProjects\\EcoVibeFloors\\scripts\\seed-products-to-firestore.ts": 1776585618.8316674,
-  "C:\\myProjects\\EcoVibeFloors\\scripts\\upload-vinyl-images-to-firebase.js": 1759925102.2052069,
-  "C:\\myProjects\\EcoVibeFloors\\types\\database.ts": 1776623790.6636033,
-  "C:\\myProjects\\EcoVibeFloors\\types\\index.ts": 1759385837.555941,
-  "C:\\myProjects\\EcoVibeFloors\\types\\order.ts": 1758461843.5829468,
-  "C:\\myProjects\\EcoVibeFloors\\types\\product-form-agent-os.ts": 1756719975.109093,
-  "C:\\myProjects\\EcoVibeFloors\\types\\product.schema.ts": 1762510652.9473577,
-  "C:\\myProjects\\EcoVibeFloors\\types\\products.ts": 1762150290.7396064,
-  "C:\\myProjects\\EcoVibeFloors\\types\\treatments.ts": 1761053522.5659428,
-  "C:\\myProjects\\EcoVibeFloors\\types\\user.ts": 1761818656.4931118,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\refine-and-translate-json.ts": 1763124282.2353177,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\seed-firestore.ts": 1776000438.6235535,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\update-collection-prices.ts": 1763037319.2029986,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\constants\\index.ts": 1762124313.635208,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\embedding-scripts\\delete-all-knowledge.ts": 1763111299.2646122,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\embedding-scripts\\embed-documents.ts": 1763105778.6461518,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\embedding-scripts\\embed-pages.ts": 1763046971.8351436,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\embedding-scripts\\embed-products.ts": 1776000438.7367496,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\embedding-scripts\\pages-to-scrape.ts": 1762614025.1052878,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\embedding-scripts\\shared\\embedding-utils.ts": 1763105803.2124648,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\products\\click-vinyl.ts": 1776000438.6691623,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\products\\getCollections.ts": 1762125149.2351475,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\products\\getProductBySlug.ts": 1762124307.2539797,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\products\\getProducts.ts": 1776000438.6769202,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\products\\glue-down-vinyl.ts": 1776000438.6691623,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\products\\hy-wood.ts": 1776000438.8084836,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\products\\hybrid-wood.ts": 1776000438.6691623,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\products\\index.ts": 1762124300.8176663,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\products\\oak.ts": 1776000438.6691623,
-  "C:\\myProjects\\EcoVibeFloors\\utils\\treatments\\index.ts": 1776000438.6769202,
-  "C:\\myProjects\\EcoVibeFloors\\todo.txt": 1759767374.190093
+  "eslint.config.mjs": {
+    "mtime": 1756726582.3160553,
+    "ast_hash": "239e12274a3a1e2db64788e7a57005f5",
+    "semantic_hash": ""
+  },
+  "global.d.ts": {
+    "mtime": 1758461982.5329938,
+    "ast_hash": "75d740a27b3a43a0354736aec017ba75",
+    "semantic_hash": ""
+  },
+  "next.config.ts": {
+    "mtime": 1775988362.363176,
+    "ast_hash": "f9cc90e5e87e667ee4b3342353409e6e",
+    "semantic_hash": ""
+  },
+  "not-found.tsx": {
+    "mtime": 1775297256.8987932,
+    "ast_hash": "8b31c9eb6733a34d41c706578e0ca07b",
+    "semantic_hash": ""
+  },
+  "playwright.config.ts": {
+    "mtime": 1776582502.8978448,
+    "ast_hash": "b8bb720abb2d998859f02106022bc363",
+    "semantic_hash": ""
+  },
+  "proxy.ts": {
+    "mtime": 1775987955.9321592,
+    "ast_hash": "62e49a3a8452555e459bcfd010b95f2c",
+    "semantic_hash": ""
+  },
+  "app/page.tsx": {
+    "mtime": 1775297844.256217,
+    "ast_hash": "c371a0fcc8db410b783b5f7b89b1eef0",
+    "semantic_hash": ""
+  },
+  "app/robots.ts": {
+    "mtime": 1776718836.108876,
+    "ast_hash": "2393a18d97ae10d579cc92e89cf17eea",
+    "semantic_hash": ""
+  },
+  "app/sitemap.ts": {
+    "mtime": 1797759628.7305162,
+    "ast_hash": "7917eba389d73f795b801cb0b8aeb7f2",
+    "semantic_hash": ""
+  },
+  "app/api/chat/route.ts": {
+    "mtime": 1780137230.9946861,
+    "ast_hash": "8bfa5e66554692ada194636fe5b0f204",
+    "semantic_hash": ""
+  },
+  "app/[locale]/layout.tsx": {
+    "mtime": 1776586113.8273046,
+    "ast_hash": "c767a4557a90fbd4cdcaddeee7b91287",
+    "semantic_hash": ""
+  },
+  "app/[locale]/not-found-layout.tsx": {
+    "mtime": 1775297844.8403983,
+    "ast_hash": "3ff14ec2cb205451c5afb8e74ad866bf",
+    "semantic_hash": ""
+  },
+  "app/[locale]/not-found.tsx": {
+    "mtime": 1775297844.848396,
+    "ast_hash": "9579a4b269518a3467a66aef7994e65f",
+    "semantic_hash": ""
+  },
+  "app/[locale]/page.tsx": {
+    "mtime": 1776867418.4352272,
+    "ast_hash": "a23fac5403de03a90ea4cc1aa2202a05",
+    "semantic_hash": ""
+  },
+  "app/[locale]/accessibility/page.tsx": {
+    "mtime": 1775297844.2817369,
+    "ast_hash": "46a17736c4e17cfca4f5646092dd189b",
+    "semantic_hash": ""
+  },
+  "app/[locale]/admin/layout.tsx": {
+    "mtime": 1775420805.5723817,
+    "ast_hash": "9d41714dbd5ceedde001815ca62b9108",
+    "semantic_hash": ""
+  },
+  "app/[locale]/admin/(protected)/actions.ts": {
+    "mtime": 1776407256.006274,
+    "ast_hash": "530ed3a27cbd23e4284b18383f5177a0",
+    "semantic_hash": ""
+  },
+  "app/[locale]/admin/(protected)/layout.tsx": {
+    "mtime": 1775464626.235997,
+    "ast_hash": "a183bb10fe024d08672990f48a3e6857",
+    "semantic_hash": ""
+  },
+  "app/[locale]/admin/(protected)/page.tsx": {
+    "mtime": 1775421127.8232589,
+    "ast_hash": "abba948144bf15fb4e02b09df270b267",
+    "semantic_hash": ""
+  },
+  "app/[locale]/admin/(protected)/blog/page.tsx": {
+    "mtime": 1776407256.01379,
+    "ast_hash": "1f9a24f5593ab9cee23aa40cec29f0f0",
+    "semantic_hash": ""
+  },
+  "app/[locale]/admin/(protected)/products/page.tsx": {
+    "mtime": 1776004636.5748005,
+    "ast_hash": "8f229211b146d93ea474afd24f3bacc8",
+    "semantic_hash": ""
+  },
+  "app/[locale]/admin/(protected)/products/new/page.tsx": {
+    "mtime": 1775423581.2013755,
+    "ast_hash": "71b59258d47ed7293effef5e99615e42",
+    "semantic_hash": ""
+  },
+  "app/[locale]/admin/(protected)/products/[slug]/edit/page.tsx": {
+    "mtime": 1776001567.250025,
+    "ast_hash": "2126772a5e9ad9bf52bf1d80d838dafc",
+    "semantic_hash": ""
+  },
+  "app/[locale]/admin/login/page.tsx": {
+    "mtime": 1775422800.7347808,
+    "ast_hash": "086e42d054d4994c5b4e3421ccc3e97b",
+    "semantic_hash": ""
+  },
+  "app/[locale]/auth/layout.tsx": {
+    "mtime": 1775297844.2897384,
+    "ast_hash": "49b52bf7e3712001d5abeccefa39506e",
+    "semantic_hash": ""
+  },
+  "app/[locale]/auth/page.tsx": {
+    "mtime": 1775297844.2967372,
+    "ast_hash": "0a75d89901c88a226bdf7803c20218ac",
+    "semantic_hash": ""
+  },
+  "app/[locale]/author/[slug]/page.tsx": {
+    "mtime": 1776941203.6632593,
+    "ast_hash": "648e39d254d60ecada40e086a061f4bd",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/actions.ts": {
+    "mtime": 1776625387.392723,
+    "ast_hash": "ea89f35dc2888e98b13b8c706d40c660",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/BlogHero.section.tsx": {
+    "mtime": 1775297844.3069801,
+    "ast_hash": "4c39b9c6808d5c72edad70a3198f5320",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/layout.tsx": {
+    "mtime": 1776583250.7964976,
+    "ast_hash": "439783068b7eef18bf793674a3cd308a",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/page.tsx": {
+    "mtime": 1776867479.7858138,
+    "ast_hash": "a13d411c20772c58a1133fca34bc8376",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/(sections)/BlogIndexHero.section.tsx": {
+    "mtime": 1776537437.5113053,
+    "ast_hash": "9d7e85b1a7337358534c032fe8b9bdfe",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/(sections)/BlogPostGrid.section.tsx": {
+    "mtime": 1776945736.8412664,
+    "ast_hash": "e2d1b0b2427a926573800fd02be421ae",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/[slug]/page.tsx": {
+    "mtime": 1776859749.434519,
+    "ast_hash": "ecef188f8473eab0e62dbe0abc5c0c91",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/[slug]/(sections)/BlogArticleBody.section.tsx": {
+    "mtime": 1776718646.771549,
+    "ast_hash": "b659c3dc86f2987deb2c5e65ceb1ecb5",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/[slug]/(sections)/BlogHeroImage.section.tsx": {
+    "mtime": 1776536950.6939497,
+    "ast_hash": "9584e05122d3910a09858dde7daadb3c",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/[slug]/(sections)/BlogPostCTA.section.tsx": {
+    "mtime": 1776188882.2349746,
+    "ast_hash": "a4f7ab9532f361d6007c862e2620b34a",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/[slug]/(sections)/BlogPostHeader.section.tsx": {
+    "mtime": 1776860385.437557,
+    "ast_hash": "6e60f5e1b2d8dc606f8b8cd56f4e03d8",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/[slug]/(sections)/BlogPostTags.section.tsx": {
+    "mtime": 1776522916.007496,
+    "ast_hash": "dfaa5a5ac7e744330f399cf6168fe992",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/[slug]/(sections)/BlogShareCard.section.tsx": {
+    "mtime": 1776627270.4580421,
+    "ast_hash": "d7a1a64fb075e3b1803aa681f48876d9",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/[slug]/(sections)/BlogSidebar.section.tsx": {
+    "mtime": 1797759603.714743,
+    "ast_hash": "40ce2d949c18e51323ca8dacaf5e5ac4",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/[slug]/(sections)/BlogTocCard.section.tsx": {
+    "mtime": 1776521987.2416918,
+    "ast_hash": "40d8c659d4573ddeb96c35e07fc87e76",
+    "semantic_hash": ""
+  },
+  "app/[locale]/blog/[slug]/(sections)/NewsletterCard.section.tsx": {
+    "mtime": 1776625488.1717873,
+    "ast_hash": "4aa938d77409f7961992f969925ee756",
+    "semantic_hash": ""
+  },
+  "app/[locale]/chat/page.tsx": {
+    "mtime": 1775297844.31998,
+    "ast_hash": "23b0a30c57f70f391e19de6a974dd9f4",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/page.tsx": {
+    "mtime": 1775912609.2556987,
+    "ast_hash": "53617987dfe312a3781cd52c45f7cb8e",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/(sections)/ClickTechnology.section.tsx": {
+    "mtime": 1775297844.3269787,
+    "ast_hash": "2c9e008f6a78fc78079e2e6861b62364",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/(sections)/ClickVinylCollections.section.tsx": {
+    "mtime": 1797759546.7415357,
+    "ast_hash": "695030a9ff5880790db41f1a296966e9",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/(sections)/ClickVinylCTA.section.tsx": {
+    "mtime": 1775297844.3429797,
+    "ast_hash": "edf0d1256262653874e71e78140de395",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/(sections)/ClickVinylFeatures.section.tsx": {
+    "mtime": 1775297844.3500204,
+    "ast_hash": "57cb9bb8b3a5d52d6b7b35e6574b5629",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/(sections)/ClickVinylHero.section.tsx": {
+    "mtime": 1775297844.3590207,
+    "ast_hash": "311112106b5aec58a0b8b90b78181104",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/(sections)/ClickVinylOverview.section.tsx": {
+    "mtime": 1775299226.0719209,
+    "ast_hash": "51ea72579853d02e85f38cf5819f595f",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/(sections)/Collections.section.tsx": {
+    "mtime": 1775297844.3735392,
+    "ast_hash": "2080d81e2799622a04adea2dd78bb467",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/(sections)/Features.section.tsx": {
+    "mtime": 1775297844.3815422,
+    "ast_hash": "a723754133386393b37271fd994ca83f",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/(sections)/Installation.section.tsx": {
+    "mtime": 1775297844.3895702,
+    "ast_hash": "195cacbeef298bad7d4fec1e323dc9f3",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/(sections)/Introduction.section.tsx": {
+    "mtime": 1775297844.396579,
+    "ast_hash": "572c68f72e468e9e7a2061a627751b0f",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/what-is-click-vinyl/page.tsx": {
+    "mtime": 1775912979.154587,
+    "ast_hash": "4fba5f6375b6d71be9e6ed3f60f205ee",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/what-is-click-vinyl/WhatIsClickVinylHero.section.tsx": {
+    "mtime": 1775297844.4185426,
+    "ast_hash": "e981ffb7683a0bc9cea34f3186a6b35d",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/[pattern]/page.tsx": {
+    "mtime": 1775990080.504141,
+    "ast_hash": "6c1eaed27c13eeaf1236dc3be155ced0",
+    "semantic_hash": ""
+  },
+  "app/[locale]/click-vinyl/[pattern]/[slug]/page.tsx": {
+    "mtime": 1775989778.7362752,
+    "ast_hash": "20ce4fc450ad45771d9c29c4b2ed2e98",
+    "semantic_hash": ""
+  },
+  "app/[locale]/collections/CollectionsGrid.section.tsx": {
+    "mtime": 1797759581.179846,
+    "ast_hash": "74d43bd3a95041e0a5cf100bd262c5cc",
+    "semantic_hash": ""
+  },
+  "app/[locale]/collections/CollectionsHero.section.tsx": {
+    "mtime": 1775297844.45258,
+    "ast_hash": "d357219aea0aec63047b0723d9076b25",
+    "semantic_hash": ""
+  },
+  "app/[locale]/collections/page.tsx": {
+    "mtime": 1775912768.5318935,
+    "ast_hash": "8012e5f9ba0fdf56f50ae8b476ca206b",
+    "semantic_hash": ""
+  },
+  "app/[locale]/contact/ContactForm.section.tsx": {
+    "mtime": 1775299400.5686262,
+    "ast_hash": "048545f6fafa7715d1936fc4c33b70de",
+    "semantic_hash": ""
+  },
+  "app/[locale]/contact/ContactHero.section.tsx": {
+    "mtime": 1775297844.4792004,
+    "ast_hash": "7d6c6820f59cc1b9a0a64a2fa3c2334d",
+    "semantic_hash": ""
+  },
+  "app/[locale]/contact/page.tsx": {
+    "mtime": 1775912794.6048746,
+    "ast_hash": "f280eaa1bfe0e11b24f9cd9de7e57f13",
+    "semantic_hash": ""
+  },
+  "app/[locale]/custom-oak/CustomOakHero.section.tsx": {
+    "mtime": 1775297844.495168,
+    "ast_hash": "a45810e1d885d78a9643701b7e3c6362",
+    "semantic_hash": ""
+  },
+  "app/[locale]/custom-oak/page.tsx": {
+    "mtime": 1775912713.3955536,
+    "ast_hash": "4f9c1ea15e2e277bb85f762020463a35",
+    "semantic_hash": ""
+  },
+  "app/[locale]/gdpr/page.tsx": {
+    "mtime": 1775297844.5121639,
+    "ast_hash": "fb2f653065b4309b225a16bb8e1a610e",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/page.tsx": {
+    "mtime": 1775912662.0054233,
+    "ast_hash": "268c266d0b224b7231f12548918c669d",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/(sections)/Collections.section.tsx": {
+    "mtime": 1775297844.5211644,
+    "ast_hash": "335ac44086011658a1072bebbc8a7eae",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/(sections)/DrybackTechnology.section.tsx": {
+    "mtime": 1775297844.530163,
+    "ast_hash": "b7f18bf63f68e71e59c1c22a643277d1",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/(sections)/Features.section.tsx": {
+    "mtime": 1775297844.5391667,
+    "ast_hash": "834caa4ecda53c51fc50b2771f556df6",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/(sections)/GlueDownVinylCollections.section.tsx": {
+    "mtime": 1797759546.7430434,
+    "ast_hash": "6d89ecdd7343449b7ef6bb649b35cabf",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/(sections)/GlueDownVinylCTA.section.tsx": {
+    "mtime": 1775297844.5551784,
+    "ast_hash": "b1efd5a8796b40843e37ac7a332cfed8",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/(sections)/GlueDownVinylFeatures.section.tsx": {
+    "mtime": 1775297844.5631835,
+    "ast_hash": "51d99a6e9c27eaded2f8c41f7d10fba7",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/(sections)/GlueDownVinylHero.section.tsx": {
+    "mtime": 1775297844.570737,
+    "ast_hash": "2924d7f56531d76319ef953d152acc81",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/(sections)/GlueDownVinylOverview.section.tsx": {
+    "mtime": 1775299234.0125287,
+    "ast_hash": "c895718039e498b4fc4a2095dfeaa6bf",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/(sections)/Installation.section.tsx": {
+    "mtime": 1775297844.5877366,
+    "ast_hash": "841740ef5b91132ee479c2fe0a804425",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/(sections)/Introduction.section.tsx": {
+    "mtime": 1775297844.5957382,
+    "ast_hash": "25b759bd8eae47168afea554af66dbfc",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/what-is-glue-down-vinyl/page.tsx": {
+    "mtime": 1775913030.0615304,
+    "ast_hash": "9ba65b45ac1dc9dff853cdf112a191cd",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/what-is-glue-down-vinyl/WhatIsGlueDownVinylHero.section.tsx": {
+    "mtime": 1775297844.6197357,
+    "ast_hash": "498ceac8cf0b2b421252f886a8930077",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/[pattern]/page.tsx": {
+    "mtime": 1775990097.403913,
+    "ast_hash": "7c175c5273780c77ff8f58a5b78898bb",
+    "semantic_hash": ""
+  },
+  "app/[locale]/glue-down-vinyl/[pattern]/[slug]/page.tsx": {
+    "mtime": 1775989860.7144876,
+    "ast_hash": "240fca63ad818df82cc2695961812e06",
+    "semantic_hash": ""
+  },
+  "app/[locale]/home/Homecards.section.tsx": {
+    "mtime": 1775297844.648769,
+    "ast_hash": "2b754550d47334ab61e5593613166279",
+    "semantic_hash": ""
+  },
+  "app/[locale]/home/HomeFAQ.section.tsx": {
+    "mtime": 1776862563.4213927,
+    "ast_hash": "0277e1db3ed6d93d98ede3e348d0f4fc",
+    "semantic_hash": ""
+  },
+  "app/[locale]/home/HomeFeatures.section.tsx": {
+    "mtime": 1775297844.6660817,
+    "ast_hash": "12d1f47888e696c9ea4171ad2e598e15",
+    "semantic_hash": ""
+  },
+  "app/[locale]/home/HomeHero.section.tsx": {
+    "mtime": 1775297844.6738083,
+    "ast_hash": "34167fe04b318666ce8168b08c51cdeb",
+    "semantic_hash": ""
+  },
+  "app/[locale]/home/Quotes.section.tsx": {
+    "mtime": 1775297844.6818056,
+    "ast_hash": "e8c5148d23b6e26943e74f17a2f36005",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/page.tsx": {
+    "mtime": 1775912636.7260456,
+    "ast_hash": "a6404727beb79d101cd484a2532c8db9",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/(sections)/Features.section.tsx": {
+    "mtime": 1775297844.6908078,
+    "ast_hash": "513c1a9feb1fc8046121b778eab13e17",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/(sections)/HybridWoodCTA.section.tsx": {
+    "mtime": 1775297844.6998065,
+    "ast_hash": "7f5fd0cd91fe1136b42c2f74d8ffd731",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/(sections)/HybridWoodFeatures.section.tsx": {
+    "mtime": 1775297844.7078097,
+    "ast_hash": "0131f774086c1fae868049a3f8de838e",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/(sections)/HybridWoodHero.section.tsx": {
+    "mtime": 1775297844.7168055,
+    "ast_hash": "61a63dc2a0dd74fd93df06edc93aa8d6",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/(sections)/HybridWoodSpecs.section.tsx": {
+    "mtime": 1775299217.0235562,
+    "ast_hash": "a7db0a8749e60df0f22d09ea6f63112f",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/(sections)/HybridWoodStyles.section.tsx": {
+    "mtime": 1797759546.7395253,
+    "ast_hash": "088a9554662c8ebd24c98765a5bfc613",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/(sections)/Installation.section.tsx": {
+    "mtime": 1775297844.7428071,
+    "ast_hash": "c0cb3da1788f3ec1ccb369544a506c60",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/(sections)/Introduction.section.tsx": {
+    "mtime": 1775297844.7518146,
+    "ast_hash": "15d1f78406cdcdb45de045fed8a4b74f",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/(sections)/KeyInnovation.section.tsx": {
+    "mtime": 1775297844.761845,
+    "ast_hash": "403a83d7668876a4671f3eaa1a669bc5",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/(sections)/Maintenance.section.tsx": {
+    "mtime": 1775297844.7703989,
+    "ast_hash": "391808ec008d039893b4e3a602065ed5",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/(sections)/Sustainability.section.tsx": {
+    "mtime": 1775297844.778396,
+    "ast_hash": "66b34201733629376920ee382bbbf5a9",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/what-is-hybrid-wood/page.tsx": {
+    "mtime": 1775913004.5401862,
+    "ast_hash": "c9b2c83eec582140e7e5c59cb578927a",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/what-is-hybrid-wood/WhatIsHybridWoodHero.section.tsx": {
+    "mtime": 1775297844.8044028,
+    "ast_hash": "81d00863e596a2de68e52e85fff658cb",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/[pattern]/page.tsx": {
+    "mtime": 1775990907.870297,
+    "ast_hash": "de44f28a2b8a23d7323f70391c68e752",
+    "semantic_hash": ""
+  },
+  "app/[locale]/hybrid-wood/[pattern]/[slug]/page.tsx": {
+    "mtime": 1775990895.4356437,
+    "ast_hash": "917478c171cce01570727a53206a5e8b",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/OakHero.section.tsx": {
+    "mtime": 1775297844.9499185,
+    "ast_hash": "ac683332c1a3e456fa3f50b6768ff986",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/page.tsx": {
+    "mtime": 1775912743.1689372,
+    "ast_hash": "0f8b5df71b3612fe29f48a4b7191eab8",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/(sections)/OakConstruction.section.tsx": {
+    "mtime": 1775297844.8584082,
+    "ast_hash": "009e4d47575726ff88e6fbd95dcf61fd",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/(sections)/OakCTA.section.tsx": {
+    "mtime": 1775297844.866917,
+    "ast_hash": "f88ec1130ef0c2fbe14c940e5b239d32",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/(sections)/OakFeatures.section.tsx": {
+    "mtime": 1775297844.8779223,
+    "ast_hash": "0b1321539a4fcba4a1902f094a10af9a",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/(sections)/OakHero.section.tsx": {
+    "mtime": 1775297844.885919,
+    "ast_hash": "07d7c6133ebcff9d7865a8cd75cac891",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/(sections)/OakOilTreatment.section.tsx": {
+    "mtime": 1775297844.8949192,
+    "ast_hash": "e7ea90995471de1fd3d798976c371a2e",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/(sections)/OakOverview.section.tsx": {
+    "mtime": 1775297844.903923,
+    "ast_hash": "68a018d5c5ea18f3c58d343cd0868545",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/(sections)/OakPatterns.section.tsx": {
+    "mtime": 1797759546.7405355,
+    "ast_hash": "e691975d055ba1e157707173db47f381",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/(sections)/OakSpecs.section.tsx": {
+    "mtime": 1775299207.3201742,
+    "ast_hash": "fb95c720e208f7d9d8362dbe86b6a53f",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/(sections)/OakStyles.section.tsx": {
+    "mtime": 1775297844.9309192,
+    "ast_hash": "1858ccbdf7f172d4185e17cafbcfde58",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/(sections)/OakSustainability.section.tsx": {
+    "mtime": 1775297844.9409206,
+    "ast_hash": "8ecb2861eb191dec613ed71961f26f78",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/treatments/page.tsx": {
+    "mtime": 1775912925.8300164,
+    "ast_hash": "b89647a882f6c65ed8959a983c59bbad",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/treatments/[slug]/page.tsx": {
+    "mtime": 1775989874.256502,
+    "ast_hash": "f5d572b6cef94aeb107358b7b769ae09",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/what-is-oak-flooring/page.tsx": {
+    "mtime": 1775912951.659028,
+    "ast_hash": "b49b1e22a012801315c806cfe5cdd519",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/[pattern]/page.tsx": {
+    "mtime": 1775989997.2927785,
+    "ast_hash": "3c97b6bbbada51d40d49b32d7cb14dfb",
+    "semantic_hash": ""
+  },
+  "app/[locale]/oak/[pattern]/[sku]/page.tsx": {
+    "mtime": 1775989729.120338,
+    "ast_hash": "8241ebe493584ec8807283ca1ec768d5",
+    "semantic_hash": ""
+  },
+  "app/[locale]/privacy-policy/page.tsx": {
+    "mtime": 1775297845.0204403,
+    "ast_hash": "68e98656dc05d067ca5ef19c9c818bca",
+    "semantic_hash": ""
+  },
+  "app/[locale]/sample-basket/page.tsx": {
+    "mtime": 1775297845.0304384,
+    "ast_hash": "6053e74d1a3587ed2bc545a33c0f7508",
+    "semantic_hash": ""
+  },
+  "app/[locale]/sample-basket/SampleBasketContent.section.tsx": {
+    "mtime": 1775299391.2217693,
+    "ast_hash": "d58adf4bf0eebc63893f88cfe2cffed5",
+    "semantic_hash": ""
+  },
+  "app/[locale]/terms-of-service/page.tsx": {
+    "mtime": 1775297845.0504549,
+    "ast_hash": "ad57541203cd6a29ac5b6b5a0a0cbd3e",
+    "semantic_hash": ""
+  },
+  "collections/click-vinyl.ts": {
+    "mtime": 1763125677.274492,
+    "ast_hash": "f53d9b818225dcf62e0738ccff3992f6",
+    "semantic_hash": ""
+  },
+  "collections/glue-down-vinyl.ts": {
+    "mtime": 1763125487.5238724,
+    "ast_hash": "a24cc59f36499a9ad2d5058d49263243",
+    "semantic_hash": ""
+  },
+  "collections/hy-wood.ts": {
+    "mtime": 1763125764.259887,
+    "ast_hash": "38c340ae91ccd60f37eba1a4003def4b",
+    "semantic_hash": ""
+  },
+  "collections/oak.ts": {
+    "mtime": 1763998139.212697,
+    "ast_hash": "8d9bd0c092738d57e19d8fab17b09ee2",
+    "semantic_hash": ""
+  },
+  "collections/json-backup/hybrid-wood.ts": {
+    "mtime": 1762128621.9501252,
+    "ast_hash": "c32a3ac657164a7ef7aedfc466f8a31b",
+    "semantic_hash": ""
+  },
+  "components/admin/blog/BlogMarkdownEditor.tsx": {
+    "mtime": 1776407256.0207913,
+    "ast_hash": "98719b2f53ce37f8ff0334d18db27e0f",
+    "semantic_hash": ""
+  },
+  "components/admin/blog/BlogPostForm.tsx": {
+    "mtime": 1776945518.1882706,
+    "ast_hash": "b664eef509b9a3db578128fa10f8f4bf",
+    "semantic_hash": ""
+  },
+  "components/admin/blog/BlogPostFormBasicSection.tsx": {
+    "mtime": 1776868178.4306016,
+    "ast_hash": "7b1eba4592f78e95f38987e017a12107",
+    "semantic_hash": ""
+  },
+  "components/admin/blog/BlogPostFormLocalizedSection.tsx": {
+    "mtime": 1776945532.0392234,
+    "ast_hash": "5122e522f3c08bde625d5006aca36d56",
+    "semantic_hash": ""
+  },
+  "components/admin/blog/BlogPostsTable.tsx": {
+    "mtime": 1776407256.0433717,
+    "ast_hash": "c28c353cfc5687fc9b0e9e164cbada95",
+    "semantic_hash": ""
+  },
+  "components/admin/blog/StorageImagePicker.tsx": {
+    "mtime": 1776407256.0503745,
+    "ast_hash": "ae2329dadef3754e49382ad5b5dbf90f",
+    "semantic_hash": ""
+  },
+  "components/admin/layout/AdminAuthProvider.tsx": {
+    "mtime": 1775420937.9581864,
+    "ast_hash": "3a949e44a01b13244dab4a10e165ad17",
+    "semantic_hash": ""
+  },
+  "components/admin/layout/AdminGuard.tsx": {
+    "mtime": 1775422694.289531,
+    "ast_hash": "505c4de94ee2f41b72bf7eaeb53d5cc6",
+    "semantic_hash": ""
+  },
+  "components/admin/layout/AdminHeader.tsx": {
+    "mtime": 1776004447.7268786,
+    "ast_hash": "a6611bec60850d07b32b595c99f8a996",
+    "semantic_hash": ""
+  },
+  "components/admin/layout/AdminSidebar.tsx": {
+    "mtime": 1776407256.0559046,
+    "ast_hash": "4a1e2f7ba2b90d749d738fe3c34839be",
+    "semantic_hash": ""
+  },
+  "components/admin/products/ProductForm.tsx": {
+    "mtime": 1776004562.532834,
+    "ast_hash": "e828b995eb5c445bf710565ccf770f3a",
+    "semantic_hash": ""
+  },
+  "components/admin/products/ProductFormBasicSection.tsx": {
+    "mtime": 1776007505.4563217,
+    "ast_hash": "96f93422f0b99ecdd980666785fb1bed",
+    "semantic_hash": ""
+  },
+  "components/admin/products/ProductFormLocalizedSection.tsx": {
+    "mtime": 1775464505.5456042,
+    "ast_hash": "6f9830841b88d3bca7a53b59d5519e09",
+    "semantic_hash": ""
+  },
+  "components/admin/products/ProductFormSpecsSection.tsx": {
+    "mtime": 1775423394.434163,
+    "ast_hash": "acce95d9282c1c4000dfd776ed3a2a6b",
+    "semantic_hash": ""
+  },
+  "components/admin/products/ProductImageManager.tsx": {
+    "mtime": 1776003511.5381339,
+    "ast_hash": "2f3a01bd74688484916bf45405483b4b",
+    "semantic_hash": ""
+  },
+  "components/admin/products/ProductsTable.tsx": {
+    "mtime": 1776007685.2329822,
+    "ast_hash": "5834846a7c1fcace272e9c87c026973b",
+    "semantic_hash": ""
+  },
+  "components/atoms/blog/BlogCardExcerpt.tsx": {
+    "mtime": 1776183371.619273,
+    "ast_hash": "d3386913ae225f82a580e8d0f4878983",
+    "semantic_hash": ""
+  },
+  "components/atoms/blog/BlogCardTitle.tsx": {
+    "mtime": 1776183362.0768635,
+    "ast_hash": "6631d2a61257af626dc146a58d6960a9",
+    "semantic_hash": ""
+  },
+  "components/atoms/blog/BlogCategoryBadge.tsx": {
+    "mtime": 1776249076.9454305,
+    "ast_hash": "6a15eb73577cd7706595b5728dee59a6",
+    "semantic_hash": ""
+  },
+  "components/atoms/blog/BlogMeta.tsx": {
+    "mtime": 1776188792.211576,
+    "ast_hash": "6352f96cf8be3804eb7d00bc5ea2fd85",
+    "semantic_hash": ""
+  },
+  "components/atoms/blog/BlogTag.tsx": {
+    "mtime": 1776266351.1406765,
+    "ast_hash": "97a0f59c0ad183aefdc6b4fd15326866",
+    "semantic_hash": ""
+  },
+  "components/atoms/buttons/GrayActionButton.tsx": {
+    "mtime": 1775297769.0891256,
+    "ast_hash": "2095842e2b5e09023ad78df8000dee89",
+    "semantic_hash": ""
+  },
+  "components/atoms/buttons/HeroButton.tsx": {
+    "mtime": 1775297769.0991359,
+    "ast_hash": "55a14aae5910d5517858f45f1371cad4",
+    "semantic_hash": ""
+  },
+  "components/atoms/buttons/PrimaryActionButton.tsx": {
+    "mtime": 1775297769.1081264,
+    "ast_hash": "243ede3c3d6ab831f6dfacbb3e2e7d75",
+    "semantic_hash": ""
+  },
+  "components/atoms/feedback/CollectionCardSkeleton.tsx": {
+    "mtime": 1775297769.1161354,
+    "ast_hash": "28b8407ef19f927fe64c21e2defda90c",
+    "semantic_hash": ""
+  },
+  "components/atoms/feedback/ProductCardSkeleton.tsx": {
+    "mtime": 1775297769.1241255,
+    "ast_hash": "cb56417402269287403dd92b7d68d6b7",
+    "semantic_hash": ""
+  },
+  "components/atoms/feedback/ProductCollectionCardSkeleton.tsx": {
+    "mtime": 1775297769.133127,
+    "ast_hash": "e3d473a0c5ce9d1d91030ccb67fddd6b",
+    "semantic_hash": ""
+  },
+  "components/atoms/feedback/TreatmentCardSkeleton.tsx": {
+    "mtime": 1775297769.141145,
+    "ast_hash": "4b4c2ea96986957d03dfa1f42a214c97",
+    "semantic_hash": ""
+  },
+  "components/atoms/icons/ClickIcon.tsx": {
+    "mtime": 1775297769.149142,
+    "ast_hash": "09deb0f4ff06e9bebbb2db37e10c8e0e",
+    "semantic_hash": ""
+  },
+  "components/atoms/icons/HeatingIcon.tsx": {
+    "mtime": 1775297769.1575837,
+    "ast_hash": "54a940f6cabf165f655206d91d0ec044",
+    "semantic_hash": ""
+  },
+  "components/atoms/icons/ScratchIcon.tsx": {
+    "mtime": 1775297769.1666381,
+    "ast_hash": "44a77ae28cb22bffb2fcc6660e867124",
+    "semantic_hash": ""
+  },
+  "components/atoms/icons/TreeIcon.tsx": {
+    "mtime": 1775297769.1755836,
+    "ast_hash": "7cc931a3d27315b46619aeadc1128d95",
+    "semantic_hash": ""
+  },
+  "components/atoms/icons/WaterResistantIcon.tsx": {
+    "mtime": 1775297769.1855836,
+    "ast_hash": "2880d0d79017b0a7f7b7c42501a9b708",
+    "semantic_hash": ""
+  },
+  "components/atoms/seo/BlogJsonLd.tsx": {
+    "mtime": 1776718070.1860085,
+    "ast_hash": "9bc51a22aaad0dbf2c4d28a29a0e8cbc",
+    "semantic_hash": ""
+  },
+  "components/atoms/seo/PersonJsonLd.tsx": {
+    "mtime": 1776718074.1060064,
+    "ast_hash": "4beb718b936ce82737dbdbd9582050eb",
+    "semantic_hash": ""
+  },
+  "components/atoms/seo/ProductJsonLd.tsx": {
+    "mtime": 1775297769.2226186,
+    "ast_hash": "ab7c8786690f0e33b149978ea9e581f7",
+    "semantic_hash": ""
+  },
+  "components/atoms/typography/BlogContent.tsx": {
+    "mtime": 1776278695.8515594,
+    "ast_hash": "2843b9ed29daa15ddf947de228f5a6fc",
+    "semantic_hash": ""
+  },
+  "components/atoms/typography/BlogSubtitle.tsx": {
+    "mtime": 1775297769.2396016,
+    "ast_hash": "e559558324a7cc57e68d89060fee6276",
+    "semantic_hash": ""
+  },
+  "components/atoms/typography/BlogTitle.tsx": {
+    "mtime": 1775297769.2456317,
+    "ast_hash": "f0841af74d65fcb7c30a417fcaa8d73f",
+    "semantic_hash": ""
+  },
+  "components/atoms/typography/HeroSubtitle.tsx": {
+    "mtime": 1775297769.2531524,
+    "ast_hash": "3d9ebf8e90914a2d1ecc4849b4b25461",
+    "semantic_hash": ""
+  },
+  "components/atoms/typography/HeroTitle.tsx": {
+    "mtime": 1775297769.2611523,
+    "ast_hash": "a927afc8aa971f7e74659023d8003a3c",
+    "semantic_hash": ""
+  },
+  "components/atoms/typography/Quote.tsx": {
+    "mtime": 1775297769.27019,
+    "ast_hash": "2fa4ede3a2bb6f33260402e389e4598a",
+    "semantic_hash": ""
+  },
+  "components/layout/PageLayoutContainer.tsx": {
+    "mtime": 1775297822.9618337,
+    "ast_hash": "272861faa4053aaa04f4c565eb6fe631",
+    "semantic_hash": ""
+  },
+  "components/layout/PublicChrome.tsx": {
+    "mtime": 1775464477.8728125,
+    "ast_hash": "9ec6df08b266aa317d12b75fb8b8071e",
+    "semantic_hash": ""
+  },
+  "components/molecules/blog/AuthorByline.tsx": {
+    "mtime": 1776859654.4238923,
+    "ast_hash": "1ee46d4dc52acce9d797ea5914faa08e",
+    "semantic_hash": ""
+  },
+  "components/molecules/blog/BlogSources.tsx": {
+    "mtime": 1776718655.636707,
+    "ast_hash": "f9b14b0b8c1d8ca0470d0e71f183ed71",
+    "semantic_hash": ""
+  },
+  "components/molecules/breadcrumb/Breadcrumb.tsx": {
+    "mtime": 1775297769.475281,
+    "ast_hash": "91268378e651a9e684e615244a09befd",
+    "semantic_hash": ""
+  },
+  "components/molecules/footer/FooterLinkGroup.tsx": {
+    "mtime": 1775297769.4842806,
+    "ast_hash": "d6038376f49b72f173b1c21d3df0ea7b",
+    "semantic_hash": ""
+  },
+  "components/molecules/footer/FooterSocialGroup.tsx": {
+    "mtime": 1775297769.4922814,
+    "ast_hash": "c1871deb9ef1caf26c3352c51a971a30",
+    "semantic_hash": ""
+  },
+  "components/molecules/hero/HeroButtonGroup.tsx": {
+    "mtime": 1775297769.501281,
+    "ast_hash": "81b4bc2d62e2bfc6c97e4854e9724aa5",
+    "semantic_hash": ""
+  },
+  "components/molecules/inputs/ContactFormTextField.tsx": {
+    "mtime": 1775299286.4810405,
+    "ast_hash": "58e18d421c60e9441f0bc203306db097",
+    "semantic_hash": ""
+  },
+  "components/molecules/links/LearnMoreLink.tsx": {
+    "mtime": 1775297769.510314,
+    "ast_hash": "2996770c2223561c706ed42e86c1d3e5",
+    "semantic_hash": ""
+  },
+  "components/molecules/nav/AuthMenu.tsx": {
+    "mtime": 1775336342.429739,
+    "ast_hash": "f43a509a3e0eb3e032163ad81756f0ed",
+    "semantic_hash": ""
+  },
+  "components/molecules/nav/BurgerButton.tsx": {
+    "mtime": 1775297769.5292807,
+    "ast_hash": "b786adcfc5a3d5f130a571b6c6ceb47a",
+    "semantic_hash": ""
+  },
+  "components/molecules/nav/IconLink.tsx": {
+    "mtime": 1775297769.5382955,
+    "ast_hash": "470c7e426d9b289be49c6b9aa15c6278",
+    "semantic_hash": ""
+  },
+  "components/molecules/nav/LanguageSelector.tsx": {
+    "mtime": 1775297769.5473287,
+    "ast_hash": "da6291649339c2046781e036c2e46e60",
+    "semantic_hash": ""
+  },
+  "components/molecules/nav/MobileNavItem.tsx": {
+    "mtime": 1775297769.5578928,
+    "ast_hash": "d9a947c145d787490e805e06c6c2ca33",
+    "semantic_hash": ""
+  },
+  "components/molecules/nav/NavItem.tsx": {
+    "mtime": 1776003516.972528,
+    "ast_hash": "ca6a840705d6dc9e060037ad7b020f56",
+    "semantic_hash": ""
+  },
+  "components/molecules/price/AuthenticatedPrice.tsx": {
+    "mtime": 1775299268.5638268,
+    "ast_hash": "61e9bb9c0e05509a3ed8de5cdd363cef",
+    "semantic_hash": ""
+  },
+  "components/molecules/price/OakDualPrice.tsx": {
+    "mtime": 1775299278.0497186,
+    "ast_hash": "0af3e763e9043df7bb705dfc88c21e59",
+    "semantic_hash": ""
+  },
+  "components/molecules/samples/SampleBasketItem.tsx": {
+    "mtime": 1775297769.5768585,
+    "ast_hash": "f82a254530d3556ca5dcf2fcae462f80",
+    "semantic_hash": ""
+  },
+  "components/organisms/basket/EmptyBasket.tsx": {
+    "mtime": 1775297534.7450418,
+    "ast_hash": "e9486054f64befb13d01ab0330d802fd",
+    "semantic_hash": ""
+  },
+  "components/organisms/blog/BlogPostCard.tsx": {
+    "mtime": 1776945300.4921403,
+    "ast_hash": "f5131f33814732c80f583108778b00ca",
+    "semantic_hash": ""
+  },
+  "components/organisms/blog/BlogSectionRenderer.tsx": {
+    "mtime": 1776718617.0308344,
+    "ast_hash": "4e9eb5edc6b15b149644b5c2fa3b7764",
+    "semantic_hash": ""
+  },
+  "components/organisms/cards/CollectionCard.tsx": {
+    "mtime": 1775297659.4346967,
+    "ast_hash": "5a8782d84dd9a71c65a8b7736a4c482a",
+    "semantic_hash": ""
+  },
+  "components/organisms/cards/FeatureIconCard.tsx": {
+    "mtime": 1775297533.418513,
+    "ast_hash": "1b1d21cc7f3be8dabcfed9ca5d32754f",
+    "semantic_hash": ""
+  },
+  "components/organisms/cards/FeatureImageCard.tsx": {
+    "mtime": 1775297533.4685583,
+    "ast_hash": "fcf43b34e43d1f211e3a13d17a7dfa28",
+    "semantic_hash": ""
+  },
+  "components/organisms/cards/ProductCard.tsx": {
+    "mtime": 1776002768.2388558,
+    "ast_hash": "9c186cac3c2d0bfce24c772b69ca4b93",
+    "semantic_hash": ""
+  },
+  "components/organisms/cards/ProductCollectionCard.tsx": {
+    "mtime": 1775297659.5407734,
+    "ast_hash": "a0039346bfe806d70dfabf4c5a5d57d2",
+    "semantic_hash": ""
+  },
+  "components/organisms/cards/TreatmentCard.tsx": {
+    "mtime": 1775297659.596283,
+    "ast_hash": "968f35daf55cbb84c36f0be4af1ce780",
+    "semantic_hash": ""
+  },
+  "components/organisms/chat/ChatAssistant.tsx": {
+    "mtime": 1775297534.7995665,
+    "ast_hash": "e972f7f125cb26b8cfee9ea3143edd24",
+    "semantic_hash": ""
+  },
+  "components/organisms/chat/FloatingChatButton.tsx": {
+    "mtime": 1775297534.8497312,
+    "ast_hash": "a5a00ccf87d937846ccbeb6e723a4e8a",
+    "semantic_hash": ""
+  },
+  "components/organisms/chat/MarkdownRenderer.tsx": {
+    "mtime": 1775297534.907302,
+    "ast_hash": "60959aa580ff99146a724bee169aa14a",
+    "semantic_hash": ""
+  },
+  "components/organisms/footer/footer.data.ts": {
+    "mtime": 1775297534.6890376,
+    "ast_hash": "89044dc8138e8b2bf6fec5c67e6744e9",
+    "semantic_hash": ""
+  },
+  "components/organisms/footer/Footer.tsx": {
+    "mtime": 1777312200.8363318,
+    "ast_hash": "b2f538e839f717da0f1b62dad9e8752c",
+    "semantic_hash": ""
+  },
+  "components/organisms/grids/ImageTextGrid.tsx": {
+    "mtime": 1775297533.7247725,
+    "ast_hash": "ba8ccdf62ca3a44c69b728f7a10625dd",
+    "semantic_hash": ""
+  },
+  "components/organisms/grids/ProductCollectionGrid.tsx": {
+    "mtime": 1775297659.6482344,
+    "ast_hash": "93a8147101818b034e020f93e8940ae8",
+    "semantic_hash": ""
+  },
+  "components/organisms/grids/ProductGrid.tsx": {
+    "mtime": 1775297659.7023113,
+    "ast_hash": "f23255947e86911669be25b4a6f4b87d",
+    "semantic_hash": ""
+  },
+  "components/organisms/grids/TreatmentGrid.tsx": {
+    "mtime": 1775297659.7580283,
+    "ast_hash": "58b84a050ff2f7e0e76ba83235602133",
+    "semantic_hash": ""
+  },
+  "components/organisms/grids/TreatmentSwatchGallery.tsx": {
+    "mtime": 1775297533.6722589,
+    "ast_hash": "67798592beb0d963da4ecb394a643b5c",
+    "semantic_hash": ""
+  },
+  "components/organisms/hero/CollectionHero.tsx": {
+    "mtime": 1775297533.877039,
+    "ast_hash": "90e554952a84438dc909ca35946c7df4",
+    "semantic_hash": ""
+  },
+  "components/organisms/hero/HeroContent.tsx": {
+    "mtime": 1775297659.8131719,
+    "ast_hash": "cafb5dca7ae27a877ebbe2cf9273878c",
+    "semantic_hash": ""
+  },
+  "components/organisms/hero/HeroWrapper.tsx": {
+    "mtime": 1775297533.7788167,
+    "ast_hash": "35330ca399866cf52b4e749d3b3a3357",
+    "semantic_hash": ""
+  },
+  "components/organisms/navbar/Navbar.tsx": {
+    "mtime": 1776006854.3981926,
+    "ast_hash": "ff16b6811e2b6d1a4a81a4c11229a18b",
+    "semantic_hash": ""
+  },
+  "components/organisms/navbar/SideDrawer.tsx": {
+    "mtime": 1775421286.9911444,
+    "ast_hash": "b7ce17729ff540170900f6a56e7c7729",
+    "semantic_hash": ""
+  },
+  "components/organisms/navbar/UnderNavBar.tsx": {
+    "mtime": 1775297534.583477,
+    "ast_hash": "f2b090d536ac7bbaad4591be122d37c0",
+    "semantic_hash": ""
+  },
+  "components/organisms/product-detail/ImageModal.tsx": {
+    "mtime": 1775297534.2850337,
+    "ast_hash": "f572c454d646aa046e827cb6fc645559",
+    "semantic_hash": ""
+  },
+  "components/organisms/product-detail/ProductActions.tsx": {
+    "mtime": 1775297534.2355046,
+    "ast_hash": "8f85e130e08633f30a97316e1d7d298d",
+    "semantic_hash": ""
+  },
+  "components/organisms/product-detail/ProductImageGallery.tsx": {
+    "mtime": 1775297534.186314,
+    "ast_hash": "dc8063fea1ffb6557686a1f5231f4c68",
+    "semantic_hash": ""
+  },
+  "components/organisms/product-detail/ProductSection.tsx": {
+    "mtime": 1775297534.3350313,
+    "ast_hash": "713c0c05d94a3988170acc76b954a15c",
+    "semantic_hash": ""
+  },
+  "components/organisms/product-feature/PatternNavigationButton.tsx": {
+    "mtime": 1775297534.4355426,
+    "ast_hash": "d34d410126699ce1c86ec233e227c4f1",
+    "semantic_hash": ""
+  },
+  "components/organisms/product-feature/ProductFeature.tsx": {
+    "mtime": 1775297534.3855467,
+    "ast_hash": "85aedbac10b6b83ed30b826717c0492d",
+    "semantic_hash": ""
+  },
+  "components/organisms/product-sections/ProductCollections.tsx": {
+    "mtime": 1775297534.0310693,
+    "ast_hash": "af307414330788d5c5d77d8a20bf46dd",
+    "semantic_hash": ""
+  },
+  "components/organisms/product-sections/ProductCta.tsx": {
+    "mtime": 1775297534.1360738,
+    "ast_hash": "e84c4847edffe7defae9e4a4172a7625",
+    "semantic_hash": ""
+  },
+  "components/organisms/product-sections/ProductFeatures.tsx": {
+    "mtime": 1775299241.9973783,
+    "ast_hash": "94ae14c4f78bd04b7ed6bcf746180467",
+    "semantic_hash": ""
+  },
+  "components/organisms/product-sections/ProductOverview.tsx": {
+    "mtime": 1775297533.9275362,
+    "ast_hash": "ab70601af6ed315800bd0bc18e78aa4a",
+    "semantic_hash": ""
+  },
+  "components/organisms/product-sections/ProductSpecs.tsx": {
+    "mtime": 1775297534.08208,
+    "ast_hash": "6ca256d7fab0a36ee25c997c71f54067",
+    "semantic_hash": ""
+  },
+  "components/products/image-modal/ImageModal.component.tsx": {
+    "mtime": 1775297769.5868595,
+    "ast_hash": "f572c454d646aa046e827cb6fc645559",
+    "semantic_hash": ""
+  },
+  "components/providers/theme-provider.tsx": {
+    "mtime": 1776269334.171172,
+    "ast_hash": "9ebc1ff854bcacac5e4f463b0466b73f",
+    "semantic_hash": ""
+  },
+  "functions/lib/index.js": {
+    "mtime": 1780144677.4830456,
+    "ast_hash": "83f8b9d36a545f755d5e69decfa55be1",
+    "semantic_hash": ""
+  },
+  "functions/src/index.ts": {
+    "mtime": 1756729224.3933656,
+    "ast_hash": "a8dc713923bfbcf3213fd58fabd7d63b",
+    "semantic_hash": ""
+  },
+  "hooks/index.ts": {
+    "mtime": 1761810024.2579424,
+    "ast_hash": "dee78ddb4453962a87fb929c681cc36c",
+    "semantic_hash": ""
+  },
+  "hooks/useAuth.ts": {
+    "mtime": 1761810014.9928386,
+    "ast_hash": "5ca24af2ac5593b9996b8b8915c8d8c7",
+    "semantic_hash": ""
+  },
+  "hooks/useScreenWidth.ts": {
+    "mtime": 1757339036.6951292,
+    "ast_hash": "a5ade4844afca0deb7b65082609c01fe",
+    "semantic_hash": ""
+  },
+  "hooks/useScrollPosition.ts": {
+    "mtime": 1757339036.6961284,
+    "ast_hash": "dfc31eb616beb237645d9862b0836e4a",
+    "semantic_hash": ""
+  },
+  "i18n/navigation.ts": {
+    "mtime": 1756646221.359815,
+    "ast_hash": "5f97ad38ecce4f02ae41fda0638dab23",
+    "semantic_hash": ""
+  },
+  "i18n/request.ts": {
+    "mtime": 1758461802.7938955,
+    "ast_hash": "bd2b38d8e5c7d3cadd6bef83aa90a247",
+    "semantic_hash": ""
+  },
+  "i18n/routing.ts": {
+    "mtime": 1775397678.7304964,
+    "ast_hash": "45453cea3d0901df7ec78696a7de8a7e",
+    "semantic_hash": ""
+  },
+  "lib/admin-config.ts": {
+    "mtime": 1776868600.4577615,
+    "ast_hash": "83814d474beee5ef6afdb9c128000109",
+    "semantic_hash": ""
+  },
+  "lib/firebase-admin.ts": {
+    "mtime": 1775989472.913979,
+    "ast_hash": "198c6c82dc895d7ee2a501d6c4eaf243",
+    "semantic_hash": ""
+  },
+  "lib/firebase.ts": {
+    "mtime": 1761929118.799169,
+    "ast_hash": "3bd86ef582557329166caa53051d4d4c",
+    "semantic_hash": ""
+  },
+  "lib/seo.ts": {
+    "mtime": 1775912469.4659083,
+    "ast_hash": "7c6ff219a9a8ade0f5222af7df2b5ce2",
+    "semantic_hash": ""
+  },
+  "lib/authors/authors.ts": {
+    "mtime": 1776941913.4817207,
+    "ast_hash": "88fc70cfb015a98818309d7748d88f58",
+    "semantic_hash": ""
+  },
+  "lib/chat-ai-assistant/types.ts": {
+    "mtime": 1780135053.1238012,
+    "ast_hash": "4f33033309a6c9544814d84b7e548308",
+    "semantic_hash": ""
+  },
+  "lib/contexts/AuthContext.tsx": {
+    "mtime": 1761920488.0685575,
+    "ast_hash": "f63bf36a8e67dae3c2b6b98a33c8a77c",
+    "semantic_hash": ""
+  },
+  "lib/contexts/SampleBasketContext.tsx": {
+    "mtime": 1760598722.5026994,
+    "ast_hash": "075d31c627fa28df8c52ef3642aa0777",
+    "semantic_hash": ""
+  },
+  "lib/contexts/ToastContext.tsx": {
+    "mtime": 1762534198.9831932,
+    "ast_hash": "9c16b807d69b29dea5ff914ad9c6635d",
+    "semantic_hash": ""
+  },
+  "lib/firebase/admin-products.ts": {
+    "mtime": 1797759467.5124357,
+    "ast_hash": "c2f4a2c20ff51fb259aa629d6000b4e0",
+    "semantic_hash": ""
+  },
+  "lib/firebase/auth.ts": {
+    "mtime": 1761933355.4706562,
+    "ast_hash": "4524b5a553e518a86cbdeccf2ae5877b",
+    "semantic_hash": ""
+  },
+  "lib/firebase/blog.ts": {
+    "mtime": 1776718681.7904627,
+    "ast_hash": "b182a22865b18b13c8ac2f1658798797",
+    "semantic_hash": ""
+  },
+  "lib/firebase/collections.ts": {
+    "mtime": 1776625093.6225946,
+    "ast_hash": "30009688cdc48b0e8d4cf987800706e2",
+    "semantic_hash": ""
+  },
+  "lib/firebase/db.ts": {
+    "mtime": 1776623808.6325192,
+    "ast_hash": "d6df989cd19f49a618c6a269b69c2522",
+    "semantic_hash": ""
+  },
+  "lib/firebase/errors.ts": {
+    "mtime": 1756728439.4192677,
+    "ast_hash": "1014e3b393f8e31c921d0ad7392acb16",
+    "semantic_hash": ""
+  },
+  "lib/firebase/firebase-admin.ts": {
+    "mtime": 1762687978.5179079,
+    "ast_hash": "0aeeef7eaaf9a9e170d9a6a0be60de63",
+    "semantic_hash": ""
+  },
+  "lib/firebase/index.ts": {
+    "mtime": 1776407256.0995467,
+    "ast_hash": "723a2e80fe58703b684d46c9375851cb",
+    "semantic_hash": ""
+  },
+  "lib/firebase/storage.ts": {
+    "mtime": 1756727899.2635245,
+    "ast_hash": "905af409e621965fa84687d27115c329",
+    "semantic_hash": ""
+  },
+  "lib/firebase/types.ts": {
+    "mtime": 1756720061.1760361,
+    "ast_hash": "28091eb5f832f1c3c0effef6aad7da37",
+    "semantic_hash": ""
+  },
+  "lib/firebase/validation.ts": {
+    "mtime": 1761856059.8852775,
+    "ast_hash": "f25b202c09b6ceb0706c70a5a60899d9",
+    "semantic_hash": ""
+  },
+  "lib/markdown/parse-blocks.ts": {
+    "mtime": 1776531033.999615,
+    "ast_hash": "e4310488795125f09f5b8024ddfa19d7",
+    "semantic_hash": ""
+  },
+  "lib/security/input-validator.test.ts": {
+    "mtime": 1762783812.7156856,
+    "ast_hash": "195af55f7acbf92f3a532b45c8782a85",
+    "semantic_hash": ""
+  },
+  "lib/security/input-validator.ts": {
+    "mtime": 1762783812.7156856,
+    "ast_hash": "ae03003cebb72fea674a0632a94a71fb",
+    "semantic_hash": ""
+  },
+  "lib/styles/borderRadius.ts": {
+    "mtime": 1756724083.7004583,
+    "ast_hash": "2a2415e0db9479c9835592d677e61a52",
+    "semantic_hash": ""
+  },
+  "lib/styles/breakpoints.ts": {
+    "mtime": 1730538585.2691643,
+    "ast_hash": "1063544b43a02c9d85db05da93bc01bb",
+    "semantic_hash": ""
+  },
+  "lib/styles/colors.ts": {
+    "mtime": 1775295917.2452772,
+    "ast_hash": "0e06849da910f7328297400e8fe1f07f",
+    "semantic_hash": ""
+  },
+  "lib/styles/layoutPaddings.ts": {
+    "mtime": 1756720774.6222775,
+    "ast_hash": "576ee93f2aa31df783fba7f2eacfb510",
+    "semantic_hash": ""
+  },
+  "lib/styles/navbarHeight.ts": {
+    "mtime": 1758455001.3653812,
+    "ast_hash": "c6ee8fa56b1eff69f0779693fb66ad3a",
+    "semantic_hash": ""
+  },
+  "lib/styles/pallete.ts": {
+    "mtime": 1761637324.7169335,
+    "ast_hash": "a30de8c52eb4f296a8097c35ecbd32e1",
+    "semantic_hash": ""
+  },
+  "lib/styles/shadows.ts": {
+    "mtime": 1755945576.2981668,
+    "ast_hash": "28e603b0c4a6501f5bab31d68e34cb67",
+    "semantic_hash": ""
+  },
+  "lib/styles/theme.ts": {
+    "mtime": 1762267984.3428445,
+    "ast_hash": "817522716f7eaadfd66fb9b96710030e",
+    "semantic_hash": ""
+  },
+  "lib/types/blog.ts": {
+    "mtime": 1776868005.001235,
+    "ast_hash": "f8254bc7d7476c36991dd08b99eacf14",
+    "semantic_hash": ""
+  },
+  "lib/utils/getCollectionCardImages.ts": {
+    "mtime": 1797759509.4450407,
+    "ast_hash": "1cf78054b776c39648326cf9532f822d",
+    "semantic_hash": ""
+  },
+  "lib/utils/getStorageUrl.ts": {
+    "mtime": 1776407256.112597,
+    "ast_hash": "b408fcbd0605568badd923656d177012",
+    "semantic_hash": ""
+  },
+  "lib/utils/getStyleCardImages.ts": {
+    "mtime": 1797759531.5617526,
+    "ast_hash": "6608401cdf8cccdbe6e034eb5cfdf87a",
+    "semantic_hash": ""
+  },
+  "lib/utils/scrollToEndOfElement.ts": {
+    "mtime": 1758798847.862131,
+    "ast_hash": "660d89bd50605169d678fb623eb8d519",
+    "semantic_hash": ""
+  },
+  "lib/utils/toCamelCase.ts": {
+    "mtime": 1759957708.3181148,
+    "ast_hash": "7dbc083883242eb9ef54c49c3dd7dcab",
+    "semantic_hash": ""
+  },
+  "modules/index.ts": {
+    "mtime": 1756718713.027956,
+    "ast_hash": "d0436b7ddca03dfd5ec51e0faedcf2eb",
+    "semantic_hash": ""
+  },
+  "modules/product-catalog/index.ts": {
+    "mtime": 1756718717.8052962,
+    "ast_hash": "75b4a9e94899bafd150ae47f959497cc",
+    "semantic_hash": ""
+  },
+  "scripts/publish-blog-post.js": {
+    "mtime": 1776154888.714858,
+    "ast_hash": "0441ee3909cd7d0806d2b9e31e6b4724",
+    "semantic_hash": ""
+  },
+  "scripts/upload-vinyl-images-to-firebase.js": {
+    "mtime": 1759925102.2052069,
+    "ast_hash": "a65aa75bbd2f9b125170f33c7c8e5c18",
+    "semantic_hash": ""
+  },
+  "types/database.ts": {
+    "mtime": 1776623790.6636033,
+    "ast_hash": "5a65cebf3953f3b8590324d752c14fbb",
+    "semantic_hash": ""
+  },
+  "types/index.ts": {
+    "mtime": 1759385837.555941,
+    "ast_hash": "d4a78b1b9c7ca0380b8562260a1b0e7b",
+    "semantic_hash": ""
+  },
+  "types/order.ts": {
+    "mtime": 1758461843.5829468,
+    "ast_hash": "4b2d426b437b90502ed27653cdd0e871",
+    "semantic_hash": ""
+  },
+  "types/product-form-agent-os.ts": {
+    "mtime": 1756719975.109093,
+    "ast_hash": "12a94d55399f70c995135039b23a0f0e",
+    "semantic_hash": ""
+  },
+  "types/product.schema.ts": {
+    "mtime": 1762510652.9473577,
+    "ast_hash": "97d477a1024ecb5fdee6b2e06fd6b7af",
+    "semantic_hash": ""
+  },
+  "types/products.ts": {
+    "mtime": 1762150290.7396064,
+    "ast_hash": "4fff6983dcf46d6326a30cf0b0b0cea5",
+    "semantic_hash": ""
+  },
+  "types/treatments.ts": {
+    "mtime": 1761053522.5659428,
+    "ast_hash": "9818bc2f94469b436b897862b1fa1394",
+    "semantic_hash": ""
+  },
+  "types/user.ts": {
+    "mtime": 1761818656.4931118,
+    "ast_hash": "d059bbc9c94fe28ba1398d5f095def74",
+    "semantic_hash": ""
+  },
+  "utils/refine-and-translate-json.ts": {
+    "mtime": 1763124282.2353177,
+    "ast_hash": "68f020ec3a1b2cb209058617142f619b",
+    "semantic_hash": ""
+  },
+  "utils/seed-firestore.ts": {
+    "mtime": 1776000438.6235535,
+    "ast_hash": "cae5b01d272196bba2f2d0ec848ec51b",
+    "semantic_hash": ""
+  },
+  "utils/update-collection-prices.ts": {
+    "mtime": 1763037319.2029986,
+    "ast_hash": "5b2e25c366cbb38d9e513169e159e81a",
+    "semantic_hash": ""
+  },
+  "utils/constants/index.ts": {
+    "mtime": 1762124313.635208,
+    "ast_hash": "7baf8e5d8f59a5a8411dbf01ee6af6e7",
+    "semantic_hash": ""
+  },
+  "utils/embedding-scripts/delete-all-knowledge.ts": {
+    "mtime": 1763111299.2646122,
+    "ast_hash": "9099d7609e586ae7ca0c2b3603d87349",
+    "semantic_hash": ""
+  },
+  "utils/embedding-scripts/embed-documents.ts": {
+    "mtime": 1780136264.4878733,
+    "ast_hash": "06c59507d6338311e773909ab6138496",
+    "semantic_hash": ""
+  },
+  "utils/embedding-scripts/embed-pages.ts": {
+    "mtime": 1780136255.8921444,
+    "ast_hash": "50180a3be564b313b77e887c71e3bb95",
+    "semantic_hash": ""
+  },
+  "utils/embedding-scripts/embed-products.ts": {
+    "mtime": 1797759660.3497844,
+    "ast_hash": "eab8628b9714bcad7490412d31f29ab3",
+    "semantic_hash": ""
+  },
+  "utils/embedding-scripts/pages-to-scrape.ts": {
+    "mtime": 1762614025.1052878,
+    "ast_hash": "c385b3877b1d023806daa87b0caaedbd",
+    "semantic_hash": ""
+  },
+  "utils/embedding-scripts/shared/embedding-utils.ts": {
+    "mtime": 1780136115.650375,
+    "ast_hash": "e590a4b38aa33db35acd9e60759cf2b0",
+    "semantic_hash": ""
+  },
+  "utils/products/getCollections.ts": {
+    "mtime": 1762125149.2351475,
+    "ast_hash": "f3830e46a4e63ae8468dccaa6cf65a3d",
+    "semantic_hash": ""
+  },
+  "utils/products/index.ts": {
+    "mtime": 1797759639.0436924,
+    "ast_hash": "95780afaeb42f3cbbd668e1ab762ebbb",
+    "semantic_hash": ""
+  },
+  "utils/treatments/index.ts": {
+    "mtime": 1776000438.6769202,
+    "ast_hash": "5014e319ede99ea9fb3dc2853521dbd7",
+    "semantic_hash": ""
+  },
+  "todo.txt": {
+    "mtime": 1759767374.190093,
+    "ast_hash": "fbbbfac791524fb26b3e6509b3db059a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/polish-text/scripts/polish-bulgarian.js": {
+    "mtime": 1780137781.8758626,
+    "ast_hash": "9a2c142751a82d5804840fae160f2e4a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/shared/ai-translate.js": {
+    "mtime": 1780137720.3103266,
+    "ast_hash": "9a86e9118aa5b99e478d79762c957faf",
+    "semantic_hash": ""
+  },
+  ".claude/skills/translate-text/scripts/translate-to-bulgarian.js": {
+    "mtime": 1780137774.8042803,
+    "ast_hash": "461eef3e83271d7d5d82045445e86b24",
+    "semantic_hash": ""
+  },
+  "lib/ai/config.ts": {
+    "mtime": 1780134968.650262,
+    "ast_hash": "f2d88c0ec4e485b7fb8904b8b7d912f2",
+    "semantic_hash": ""
+  },
+  "tmp/scripts/extract-bg-texts.ts": {
+    "mtime": 1797758659.2936175,
+    "ast_hash": "82bfbeeb5d3bee56f3e8d17d98d62356",
+    "semantic_hash": ""
+  },
+  "tmp/vibe/single-source/scratch/check-sitemap.mjs": {
+    "mtime": 1797759666.4173145,
+    "ast_hash": "8dc05718f2de8ccdb913aa3674e94385",
+    "semantic_hash": ""
+  },
+  "utils/embedding-scripts/create-firestore-index.sh": {
+    "mtime": 1762624543.6048315,
+    "ast_hash": "781293f01f3722ca8fb939ff954e190d",
+    "semantic_hash": ""
+  },
+  "apphosting.yaml": {
+    "mtime": 1780141128.461588,
+    "ast_hash": "bf6e734601d09984d8a6d596b908c725",
+    "semantic_hash": ""
+  },
+  "tmp/sitemap.txt": {
+    "mtime": 1777404413.7902234,
+    "ast_hash": "da18eae4246f681e0050f82e48ed731a",
+    "semantic_hash": ""
+  },
+  "tmp/products-ter-heurne/Images-patterns/02_User-agreement_GB_02-2021_web.pdf": {
+    "mtime": 1781851125.768,
+    "ast_hash": "79340949c2a591a5ad7cee851f924c65",
+    "semantic_hash": ""
+  },
+  "tmp/products-ter-heurne/general-pricelist-floors.pdf": {
+    "mtime": 1797752961.2958312,
+    "ast_hash": "4a9476c1bbd27359af79a3657dde6efa",
+    "semantic_hash": ""
+  },
+  "tmp/products-ter-heurne/general-pricelist-walls.pdf": {
+    "mtime": 1797752994.8292665,
+    "ast_hash": "d7fb323179827ac0559bdefafc662c1d",
+    "semantic_hash": ""
+  },
+  "tmp/products-ter-heurne/images-1/01_tH_Nutzungsrechtsvereinbarung_Medienmaterial_DE_02-2021_web.pdf": {
+    "mtime": 1709561785.796,
+    "ast_hash": "4ac7cde47c845e5a7ffe7022ebc1e642",
+    "semantic_hash": ""
+  },
+  "tmp/products-ter-heurne/images-1/02_User-agreement_GB_02-2021_web.pdf": {
+    "mtime": 1709561785.844,
+    "ast_hash": "79340949c2a591a5ad7cee851f924c65",
+    "semantic_hash": ""
+  },
+  "tmp/products-ter-heurne/images-1/03_Accord-d-utilisation_FR_02-2021_web.pdf": {
+    "mtime": 1709561785.887,
+    "ast_hash": "1e4c5347181a93ed3a33713e21e00493",
+    "semantic_hash": ""
+  },
+  "tmp/products-ter-heurne/images-1/04_Gebruiksovereenkomst_NL_02-2021_web.pdf": {
+    "mtime": 1709561785.926,
+    "ast_hash": "f55652be1dc732b22f40ab93e727ad54",
+    "semantic_hash": ""
+  },
+  "tmp/products-ter-heurne/images-1/05_Acuerdo-de-uso_ES_02-2021_web.pdf": {
+    "mtime": 1709561785.971,
+    "ast_hash": "30fbd6c3c3ab1434729d5d424dcc6cd9",
+    "semantic_hash": ""
+  },
+  "tmp/products-ter-heurne/images-1/06_Umowa-dotyczca-praw-do-uytkowania_PL-_02-2021_web.pdf": {
+    "mtime": 1709561786.003,
+    "ast_hash": "2f974a1db6f589ac5d90fb65d8bbe0db",
+    "semantic_hash": ""
+  }
 }

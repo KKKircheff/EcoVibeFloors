@@ -2,7 +2,7 @@
  * Product Embedding Generation Script
  *
  * This script:
- * 1. Loads product collections from TypeScript files
+ * 1. Reads products from Firestore (the single runtime source)
  * 2. Converts products to natural language descriptions (single chunk per product)
  * 3. Generates 1536-dim embeddings with Azure OpenAI (text-embedding-3-small model)
  * 4. Uploads to Firestore with native vector fields
@@ -22,22 +22,33 @@ import type {ChunkMetadata} from '@/lib/chat-ai-assistant/types';
 import {parseCommonArgs, printScriptHeader, printSummary, uploadChunk, sleep} from './shared/embedding-utils';
 import {getStorageUrl} from '@/lib/utils/getStorageUrl';
 
-// Import product collections
-import {hyWoodCollection} from '@/collections/hy-wood';
-import {clickVinylCollection} from '@/collections/click-vinyl';
-import {glueDownVinylCollection} from '@/collections/glue-down-vinyl';
-import {oakCollection} from '@/collections/oak';
+import {Timestamp} from 'firebase-admin/firestore';
 
 // Parse command line arguments
 const args = process.argv.slice(2);
 const commonArgs = parseCommonArgs(args);
 const collectionFilter = args.find((arg) => arg.startsWith('--collection='))?.split('=')[1];
 
-// Initialize Firebase Admin SDK (only if not dry run)
-let db: ReturnType<typeof getFirestoreAdmin> | null = null;
-if (!commonArgs.isDryRun) {
-    initializeFirebaseAdmin();
-    db = getFirestoreAdmin();
+// Admin SDK is always needed: products are read from Firestore, even in a dry run.
+// Writes are still skipped in dry run (uploadChunk gets a null db then).
+initializeFirebaseAdmin();
+const readDb = getFirestoreAdmin();
+const db: ReturnType<typeof getFirestoreAdmin> | null = commonArgs.isDryRun ? null : readDb;
+
+/**
+ * Read every product from Firestore, grouped by collection.
+ * `lib/firebase/admin-products.ts` is `server-only` and cannot run under tsx,
+ * so the Timestamp strip (seededAt) is repeated here: Timestamps would break JSON.stringify(product).
+ */
+async function loadProductsByCollection(): Promise<Record<string, any[]>> {
+    const snap = await readDb.collection('products').get();
+    const grouped: Record<string, any[]> = {};
+    for (const d of snap.docs) {
+        const data = Object.fromEntries(Object.entries(d.data()).filter(([, v]) => !(v instanceof Timestamp)));
+        const product = {...data, slug: d.id};
+        (grouped[(product as any).collection] ??= []).push(product);
+    }
+    return grouped;
 }
 
 
@@ -146,12 +157,11 @@ async function main() {
 
     console.log('📦 Processing Product Collections...\n');
 
-    const allCollections = [
-        {name: 'hybrid-wood', products: hyWoodCollection.products},
-        {name: 'click-vinyl', products: clickVinylCollection.products},
-        {name: 'glue-down-vinyl', products: glueDownVinylCollection.products},
-        {name: 'oak', products: oakCollection.products},
-    ];
+    const grouped = await loadProductsByCollection();
+    const allCollections = ['hybrid-wood', 'click-vinyl', 'glue-down-vinyl', 'oak'].map((name) => ({
+        name,
+        products: grouped[name] ?? [],
+    }));
 
     for (const collection of allCollections) {
         // Skip if collection filter is set and doesn't match

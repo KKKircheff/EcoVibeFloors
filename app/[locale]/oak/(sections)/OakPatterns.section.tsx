@@ -7,9 +7,9 @@ export async function OakPatterns() {
     const t = await getTranslations('oak.patterns');
 
     // Get images from product data by SKU
-    const plankImages = getStyleCardImages('oak', 'DIG-A0002269', 1, 5);
-    const herringboneImages = getStyleCardImages('oak', 'DIG-A0002129', 1, 3);
-    const chevronImages = getStyleCardImages('oak', 'DIG-A0002143', 0, 1);
+    const plankImages = await getStyleCardImages('oak', 'DIG-A0002269', 1, 5);
+    const herringboneImages = await getStyleCardImages('oak', 'DIG-A0002129', 1, 3);
+    const chevronImages = await getStyleCardImages('oak', 'DIG-A0002143', 0, 1);
 
     const stylesConfig = [
         {

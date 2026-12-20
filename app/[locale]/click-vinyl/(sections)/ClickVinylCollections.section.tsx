@@ -8,11 +8,11 @@ export async function ClickVinylCollections() {
     const tPatterns = await getTranslations('patterns');
 
     // Get images from product data by SKU for each pattern
-    const walvisgraatImages = getStyleCardImages('click-vinyl', 'FLR-3911', 7, 30);
-    const natuurImages = getStyleCardImages('click-vinyl', 'FLR-3726', 7, 0);
-    const landhuisImages = getStyleCardImages('click-vinyl', 'FLR-3753', 15, 1);
-    const tegelImages = getStyleCardImages('click-vinyl', 'FLR-3805', 12, 0);
-    const visgraatImages = getStyleCardImages('click-vinyl', 'FLR-3930', 11, 0);
+    const walvisgraatImages = await getStyleCardImages('click-vinyl', 'FLR-3911', 7, 30);
+    const natuurImages = await getStyleCardImages('click-vinyl', 'FLR-3726', 7, 0);
+    const landhuisImages = await getStyleCardImages('click-vinyl', 'FLR-3753', 15, 1);
+    const tegelImages = await getStyleCardImages('click-vinyl', 'FLR-3805', 12, 0);
+    const visgraatImages = await getStyleCardImages('click-vinyl', 'FLR-3930', 11, 0);
 
     const stylesConfig = [
         {

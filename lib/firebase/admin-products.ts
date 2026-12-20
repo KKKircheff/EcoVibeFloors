@@ -6,6 +6,7 @@
  * This enables O(1) lookups by slug on public product pages.
  */
 import 'server-only';
+import { cache } from 'react';
 import { Timestamp } from 'firebase-admin/firestore';
 import { adminDb } from '@/lib/firebase-admin';
 import { Product } from '@/types/products';
@@ -34,10 +35,12 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
  * Fetch all products — used in generateStaticParams to enumerate every page.
  * Filtering in JS avoids requiring composite Firestore indexes at build time.
  */
-export async function getAllProducts(): Promise<Product[]> {
+// React `cache` dedupes within one render, so sections that each need products
+// (counts, card images, sitemap) share a single Firestore read.
+export const getAllProducts = cache(async (): Promise<Product[]> => {
     const snap = await adminDb.collection(COLLECTION).get();
     return snap.docs.map((d) => ({ ...serialize(d.data()), slug: d.id })) as Product[];
-}
+});
 
 /**
  * Fetch products for a specific collection + pattern combo.
@@ -57,11 +60,21 @@ export async function getProductsByCollectionAndPattern(
     return snap.docs.map((d) => ({ ...serialize(d.data()), slug: d.id })) as Product[];
 }
 
-/** Fetch all products in a collection (for collection landing pages). */
+// Some callers use the Storage folder name 'hy-wood'; Firestore stores 'hybrid-wood'.
+const COLLECTION_ALIASES: Record<string, string> = { 'hy-wood': 'hybrid-wood' };
+
+/**
+ * Fetch all products in a collection. Filters the cached full read in JS,
+ * so it needs no extra query and no composite index.
+ */
 export async function getProductsByCollection(collection: string): Promise<Product[]> {
-    const snap = await adminDb
-        .collection(COLLECTION)
-        .where('collection', '==', collection)
-        .get();
-    return snap.docs.map((d) => ({ ...serialize(d.data()), slug: d.id })) as Product[];
+    const name = COLLECTION_ALIASES[collection] ?? collection;
+    const all = await getAllProducts();
+    return all.filter((p) => p.collection === name);
+}
+
+/** Find one product by SKU inside a collection (used for card images). */
+export async function getProductBySku(collection: string, sku: string): Promise<Product | null> {
+    const products = await getProductsByCollection(collection);
+    return products.find((p) => p.sku === sku) ?? null;
 }

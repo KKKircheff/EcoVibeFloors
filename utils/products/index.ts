@@ -1,8 +1,7 @@
 /**
- * Product utilities index
- * Central export point for all product-related utilities
+ * Product utilities index.
+ * Only static collection config lives here. Product data itself is read from
+ * Firestore via `@/lib/firebase/admin-products`.
  */
 
-export * from './getProducts';
-export * from './getProductBySlug';
 export * from './getCollections';
