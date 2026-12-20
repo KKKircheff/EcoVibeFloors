@@ -1,10 +1,10 @@
 import React from 'react';
 import { Grid, Typography, Stack } from '@mui/material';
-import { Product } from '@/types/products';
+import { CardProduct } from '@/types/products';
 import { ProductCard } from '@/components/organisms/cards/ProductCard';
 
 export interface ProductGridProps {
-    products: Product[];
+    products: CardProduct[];
     emptyMessage?: string;
     // Shown under the empty message, e.g. the mobile-showroom call to action.
     emptyAction?: React.ReactNode;

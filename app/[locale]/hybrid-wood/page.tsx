@@ -11,6 +11,8 @@ import { HybridWoodFeatures } from './(sections)/HybridWoodFeatures.section';
 import { HybridWoodSpecs } from './(sections)/HybridWoodSpecs.section';
 import { HybridWoodStyles } from './(sections)/HybridWoodStyles.section';
 import Footer from '@/components/organisms/footer/Footer';
+import { CategoryProducts } from '@/components/organisms/filters/CategoryProducts';
+import { getProductsByCollection } from '@/lib/firebase/admin-products';
 import { Sustainability } from './(sections)/Sustainability.section';
 import { HybridWoodCTA } from './(sections)/HybridWoodCTA.section';
 
@@ -37,6 +39,11 @@ export default async function HybridWoodPage({ params }: HybridWoodPageProps) {
     const t = await getTranslations({ locale, namespace: 'breadcrumb' });
     const tCollections = await getTranslations({ locale, namespace: 'collections.names' });
 
+    const found = await getProductsByCollection('hybrid-wood');
+    const products = [...found].sort((a, b) =>
+        a.i18n[locale as 'bg' | 'en'].name.localeCompare(b.i18n[locale as 'bg' | 'en'].name)
+    );
+
     const breadcrumbItems = [
         { label: t('home'), href: '/' },
         { label: t('collections'), href: '/collections' },
@@ -53,6 +60,12 @@ export default async function HybridWoodPage({ params }: HybridWoodPageProps) {
             <PageLayoutContainer bgcolor='grey.50' py={{ xs: 6, md: 10 }} id='hybrid-wood-learn-more'>
                 <HybridWoodStyles />
             </PageLayoutContainer>
+
+            {products.length > 0 && (
+                <PageLayoutContainer bgcolor='white' py={{ xs: 6, md: 10 }} id='hybrid-wood-products'>
+                    <CategoryProducts category='hybrid-wood' products={products} />
+                </PageLayoutContainer>
+            )}
 
             <PageLayoutContainer bgcolor='grey.50' py={{ xs: 6, md: 10 }}>
                 <HybridWoodFeatures />

@@ -1,0 +1,325 @@
+/**
+ * Category filters. Pure on purpose (no Firebase, no React): the pages, the browser grid and the
+ * read-only facet script all use the same rules, so what the script prints is what the buyer sees.
+ *
+ * Why derive values here and not store them: supplier data is raw English text
+ * (specifications.general). One mapping function turns it into short codes; messages turn codes into BG/EN words.
+ */
+import type { CardProduct, Product } from '@/types/products';
+
+export type FilterCategory =
+    | 'parquet'
+    | 'spc'
+    | 'lvt'
+    | 'hybrid-wood'
+    | 'dureco'
+    | 'wall-panels'
+    | 'room-divider';
+
+export type FilterKey =
+    | 'origin'
+    | 'wood'
+    | 'finish'
+    | 'grade'
+    | 'system'
+    | 'thickness'
+    | 'length'
+    | 'width'
+    | 'brand'
+    | 'series'
+    | 'look'
+    | 'collection'
+    | 'version'
+    | 'type'
+    | 'colour'
+    | 'format'
+    | 'decor';
+
+/** Codes per filter. A product has no value (empty array) when the data has none: it never matches an active filter. */
+export type FilterValues = Partial<Record<FilterKey, string[]>>;
+export type FilterSelection = Partial<Record<FilterKey, string[]>>;
+
+export type FilterItem = { product: CardProduct; values: FilterValues };
+export type FacetOption = { code: string; count: number };
+export type Facet = { key: FilterKey; options: FacetOption[]; visible: boolean };
+
+export const CATEGORY_FILTERS: Record<FilterCategory, readonly FilterKey[]> = {
+    parquet: ['origin', 'wood', 'finish', 'grade', 'system', 'thickness', 'length', 'width'],
+    spc: ['brand', 'series', 'look', 'system', 'thickness'],
+    lvt: ['brand', 'series', 'look', 'system', 'thickness'],
+    'hybrid-wood': ['collection', 'finish', 'look'],
+    dureco: ['version', 'look', 'collection'],
+    'wall-panels': ['type', 'wood', 'colour', 'format'],
+    'room-divider': ['decor', 'type'],
+};
+
+const general = (p: Product): Record<string, string> => p.specifications?.general ?? {};
+const lower = (v: unknown): string => (typeof v === 'string' ? v.trim().toLowerCase() : '');
+// Supplier name wins (the import keeps the raw name); the EN name is the fallback for older docs.
+const nameOf = (p: Product): string => lower(general(p)['Product name'] || p.i18n?.en?.name);
+
+const WOODS = ['oak', 'ash', 'beech', 'walnut'];
+const GRADES = ['even', 'balanced', 'expressive', 'impulsive', 'rustic', 'select', 'light-rustic', 'natural'];
+const SERIES = ['pro', 'comfort', 'perform', 'solid'];
+
+function dimension(p: Product, k: 'length' | 'width' | 'thickness'): number | undefined {
+    const n = Number(p.specifications?.dimensions?.[k] ?? p.dimensions?.[k]);
+    return Number.isFinite(n) && n > 0 ? n : undefined;
+}
+
+function finishOf(p: Product): string | undefined {
+    const supplier = lower(general(p)['Surface finish']);
+    if (supplier.includes('evo')) return 'lacquered';
+    if (supplier.includes('olio')) return 'oiled';
+    if (p.collection === 'hybrid-wood') {
+        const s = lower(p.series ?? p.surfaceTreatment);
+        if (s === 'evo') return 'lacquered';
+        if (s === 'olio') return 'oiled';
+    }
+    return p.finishType; // DIG: unfinished | oiled | lacquered | stained
+}
+
+function valueOf(p: Product, key: FilterKey): string | undefined {
+    const g = general(p);
+    switch (key) {
+        case 'origin': {
+            if (p.origin) return p.origin;
+            const c = lower(p.specifications?.certifications?.countryCode);
+            return c === 'netherlands' ? 'nl' : c === 'germany' ? 'de' : undefined;
+        }
+        case 'wood': {
+            // Decor wall panels are prints, not wood: only the veneer (SilentDesign) panels carry a species.
+            if (p.collection === 'wall-panels' && p.productLine !== 'silentdesign') return undefined;
+            const w = p.woodSpecies ?? nameOf(p).split(/\s+/)[0];
+            return WOODS.includes(w) ? w : undefined;
+        }
+        case 'finish':
+            return finishOf(p);
+        case 'grade': {
+            const grade = lower(g.Grade) || lower(p.woodGrade) || lower(p.specifications?.appearance?.gradeCode);
+            return GRADES.includes(grade) ? grade : undefined;
+        }
+        case 'system':
+            // Tongue & groove is glued too, so both glue values share one word for the buyer.
+            return p.installationSystem === 'click'
+                ? 'click'
+                : p.installationSystem === 'glue' || p.installationSystem === 'glue-down'
+                  ? 'glue'
+                  : undefined;
+        case 'thickness': {
+            const n = dimension(p, 'thickness');
+            return n === undefined ? undefined : String(n);
+        }
+        case 'length': {
+            const n = dimension(p, 'length');
+            return n === undefined ? undefined : n < 1000 ? 'lt1000' : n < 2000 ? '1000-1999' : 'gte2000';
+        }
+        case 'width': {
+            const n = dimension(p, 'width');
+            return n === undefined ? undefined : n < 150 ? 'lt150' : n < 200 ? '150-199' : 'gte200';
+        }
+        case 'brand':
+            return lower(p.productLine).startsWith('soya') ? 'soya' : lower(p.productLine) === 'avatara' ? 'avatara' : undefined;
+        case 'series': {
+            const s = lower(p.series);
+            return SERIES.includes(s) ? s : undefined;
+        }
+        case 'look': {
+            if (p.collection === 'spc' || p.collection === 'lvt') return p.pattern;
+            if (p.collection === 'hybrid-wood') return p.specifications?.appearance?.colorCode;
+            if (p.collection === 'dureco') {
+                return lower(g.Collection).includes('stone') || p.pattern === 'tile' ? 'stone' : 'wood';
+            }
+            return undefined;
+        }
+        case 'collection': {
+            if (p.collection === 'hybrid-wood') {
+                const pat = String(p.pattern);
+                return pat.startsWith('classic')
+                    ? 'classic'
+                    : pat.startsWith('nobless')
+                      ? 'noblesse'
+                      : pat.startsWith('herringbone')
+                        ? 'herringbone'
+                        : undefined;
+            }
+            const c = lower(g.Collection).replace(/\s+/g, '-');
+            return ['classic-edition', 'grand-edition', 'stone-edition'].includes(c) ? c : undefined;
+        }
+        case 'version': {
+            const s = lower(p.series);
+            return s === 'strong' || s === 'silent' ? s : undefined;
+        }
+        case 'type': {
+            if (p.collection === 'wall-panels') {
+                return ({ silentdesign: 'acoustic', uniquedesign: 'decor', livingwall: 'livingwall' } as Record<string, string>)[
+                    lower(p.productLine)
+                ];
+            }
+            const d = lower(g.Design);
+            return d === 'oval slat'
+                ? 'oval'
+                : d === 'square slat'
+                  ? 'square'
+                  : d.startsWith('mounting')
+                    ? 'profile'
+                    : d.startsWith('connection')
+                      ? 'set'
+                      : undefined;
+        }
+        case 'colour': {
+            if (p.productLine !== 'silentdesign') return undefined;
+            return lower(g['Surface-Colour name']) || undefined;
+        }
+        case 'format': {
+            if (p.productLine !== 'silentdesign') return undefined;
+            const d = lower(g.Design);
+            return d === 'panel' ? 'panel' : d === 'long panel' ? 'long-panel' : d === 'square' ? 'square' : undefined;
+        }
+        case 'decor': {
+            const n = nameOf(p);
+            return n.startsWith('oak new york') ? 'oak-new-york' : n.startsWith('uni white') ? 'uni-white' : n.startsWith('uni black') ? 'uni-black' : undefined;
+        }
+    }
+}
+
+export function productFilterValues(p: Product, key: FilterKey): string[] {
+    const v = valueOf(p, key);
+    return v ? [v] : [];
+}
+
+/** Strips descriptions, SEO and raw specs: this list is sent to the browser, so it must stay small. */
+export function toCardProduct(p: Product): CardProduct {
+    return {
+        sku: p.sku,
+        slug: p.slug,
+        collection: p.collection,
+        pattern: p.pattern,
+        images: p.images,
+        displayImages: p.displayImages,
+        imageAlt: p.imageAlt,
+        price: p.price,
+        priceUnit: p.priceUnit,
+        constructionType: p.constructionType,
+        i18n: { bg: { name: p.i18n.bg.name }, en: { name: p.i18n.en.name } },
+        specifications: {
+            appearance: { gradeCode: p.specifications?.appearance?.gradeCode },
+            dimensions: p.specifications?.dimensions,
+        },
+    };
+}
+
+export function buildFilterItems(products: Product[], category: FilterCategory): FilterItem[] {
+    const keys = CATEGORY_FILTERS[category];
+    return products.map((product) => {
+        const values: FilterValues = {};
+        for (const key of keys) values[key] = productFilterValues(product, key);
+        return { product: toCardProduct(product), values };
+    });
+}
+
+/** OR inside one filter, AND across filters. */
+export function matchesFilters(values: FilterValues, selected: FilterSelection): boolean {
+    return (Object.entries(selected) as [FilterKey, string[]][]).every(
+        ([key, codes]) => codes.length === 0 || (values[key] ?? []).some((v) => codes.includes(v))
+    );
+}
+
+// Fixed order where the values have a natural one. Everything else: most products first.
+const VALUE_ORDER: Partial<Record<FilterKey, string[]>> = {
+    origin: ['de', 'nl'],
+    finish: ['lacquered', 'oiled', 'unfinished', 'stained'],
+    grade: ['even', 'balanced', 'expressive', 'impulsive', 'select', 'rustic', 'light-rustic', 'natural'],
+    system: ['click', 'glue'],
+    length: ['lt1000', '1000-1999', 'gte2000'],
+    width: ['lt150', '150-199', 'gte200'],
+    series: SERIES,
+    version: ['strong', 'silent'],
+    look: ['plank', 'tile', 'herringbone', 'chevron', 'wood', 'stone'],
+};
+
+function sortCodes(key: FilterKey, totals: Map<string, number>): string[] {
+    const codes = [...totals.keys()];
+    const fixed = VALUE_ORDER[key];
+    if (key === 'thickness') return codes.sort((a, b) => Number(a) - Number(b));
+    return codes.sort((a, b) => {
+        if (fixed) {
+            const ia = fixed.indexOf(a);
+            const ib = fixed.indexOf(b);
+            if (ia !== ib) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+        }
+        return (totals.get(b) ?? 0) - (totals.get(a) ?? 0) || a.localeCompare(b);
+    });
+}
+
+/**
+ * Option list comes from ALL items (so it never jumps while the buyer clicks).
+ * Counts come from the items that still match the OTHER active filters, so a "0" is a real dead end.
+ * A facet is `visible` only with at least `minValues` different values: one value filters nothing.
+ */
+export function buildFacets(
+    items: FilterItem[],
+    keys: readonly FilterKey[],
+    selected: FilterSelection = {},
+    minValues = 2
+): Facet[] {
+    return keys.map((key) => {
+        const totals = new Map<string, number>();
+        for (const it of items) for (const v of it.values[key] ?? []) totals.set(v, (totals.get(v) ?? 0) + 1);
+
+        const others = { ...selected };
+        delete others[key];
+        const live = new Map<string, number>();
+        for (const it of items) {
+            if (!matchesFilters(it.values, others)) continue;
+            for (const v of it.values[key] ?? []) live.set(v, (live.get(v) ?? 0) + 1);
+        }
+
+        return {
+            key,
+            options: sortCodes(key, totals).map((code) => ({ code, count: live.get(code) ?? 0 })),
+            visible: totals.size >= minValues,
+        };
+    });
+}
+
+/** Unknown filter names and unknown values in the URL are dropped, so a stale link never breaks the page. */
+export function parseFilterQuery(params: { get(name: string): string | null }, facets: Facet[]): FilterSelection {
+    const selected: FilterSelection = {};
+    for (const facet of facets) {
+        const raw = params.get(facet.key);
+        if (!raw) continue;
+        const known = new Set(facet.options.map((o) => o.code));
+        const codes = raw.split(',').filter((c) => known.has(c));
+        if (codes.length) selected[facet.key] = codes;
+    }
+    return selected;
+}
+
+export function toFilterQuery(selected: FilterSelection): string {
+    return (Object.entries(selected) as [FilterKey, string[]][])
+        .filter(([, codes]) => codes.length > 0)
+        .map(([key, codes]) => `${key}=${codes.map(encodeURIComponent).join(',')}`)
+        .join('&');
+}
+
+export function filterLabelPath(key: FilterKey): string {
+    return `filters.labels.${key}`;
+}
+
+/** Where the word for a value lives in messages. Reuses existing labels (patterns, colours) instead of copying them. */
+export function describeFilterValue(
+    category: FilterCategory,
+    key: FilterKey,
+    code: string,
+    locale: string
+): { path: string; values?: Record<string, string> } {
+    if (key === 'thickness') {
+        return { path: 'filters.mm', values: { value: locale === 'bg' ? code.replace('.', ',') : code } };
+    }
+    if (key === 'look') {
+        if (category === 'spc' || category === 'lvt') return { path: `patterns.${code}` };
+        if (category === 'hybrid-wood') return { path: `products.specValues.appearance.color.${code}` };
+    }
+    return { path: `filters.values.${key}.${code}` };
+}

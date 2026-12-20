@@ -12,6 +12,8 @@ import { OakFeatures } from './(sections)/OakFeatures.section';
 import { OakPatterns } from './(sections)/OakPatterns.section';
 import { OakCTA } from './(sections)/OakCTA.section';
 import Footer from '@/components/organisms/footer/Footer';
+import { CategoryProducts } from '@/components/organisms/filters/CategoryProducts';
+import { getProductsByCollection } from '@/lib/firebase/admin-products';
 
 export const dynamic = 'error';
 
@@ -42,6 +44,15 @@ export default async function OakPage({ params }: OakPageProps) {
     const t = await getTranslations({ locale, namespace: 'breadcrumb' });
     const tNames = await getTranslations({ locale, namespace: 'collections.names' });
 
+    // DIG first (as every parquet list shows them), then Ter Hürne by name.
+    const found = await getProductsByCollection('parquet');
+    const byName = (a: (typeof found)[number], b: (typeof found)[number]) =>
+        a.i18n[locale as 'bg' | 'en'].name.localeCompare(b.i18n[locale as 'bg' | 'en'].name);
+    const products = [
+        ...found.filter((p) => p.brand !== 'ter-hurne'),
+        ...found.filter((p) => p.brand === 'ter-hurne').sort(byName),
+    ];
+
     const breadcrumbItems = [
         { label: t('home'), href: '/' },
         { label: t('collections'), href: '/collections' },
@@ -58,6 +69,12 @@ export default async function OakPage({ params }: OakPageProps) {
             <PageLayoutContainer bgcolor='grey.50' py={{ xs: 6, md: 10 }} id='oak-learn-more'>
                 <OakPatterns />
             </PageLayoutContainer>
+
+            {products.length > 0 && (
+                <PageLayoutContainer bgcolor='white' py={{ xs: 6, md: 10 }} id='parquet-products'>
+                    <CategoryProducts category='parquet' products={products} />
+                </PageLayoutContainer>
+            )}
 
             <PageLayoutContainer bgcolor='grey.50' py={{ xs: 6, md: 10 }}>
                 <OakFeatures />

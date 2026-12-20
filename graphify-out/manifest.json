@@ -440,8 +440,8 @@
     "semantic_hash": ""
   },
   "app/[locale]/hybrid-wood/page.tsx": {
-    "mtime": 1775912636.7260456,
-    "ast_hash": "a6404727beb79d101cd484a2532c8db9",
+    "mtime": 1797784980.8007717,
+    "ast_hash": "039bd52ce2dd7a79d9b205fef31604f9",
     "semantic_hash": ""
   },
   "app/[locale]/hybrid-wood/(sections)/Features.section.tsx": {
@@ -900,8 +900,8 @@
     "semantic_hash": ""
   },
   "components/organisms/cards/ProductCard.tsx": {
-    "mtime": 1797783807.5379748,
-    "ast_hash": "c57b12fb75cf13b4477f1717ec144977",
+    "mtime": 1797784787.6496248,
+    "ast_hash": "92e9473fe447ff225d4a94f3a563e85c",
     "semantic_hash": ""
   },
   "components/organisms/cards/ProductCollectionCard.tsx": {
@@ -950,8 +950,8 @@
     "semantic_hash": ""
   },
   "components/organisms/grids/ProductGrid.tsx": {
-    "mtime": 1797782496.5420043,
-    "ast_hash": "ef9ce14c1d476c981503cd9116de53ec",
+    "mtime": 1797784787.65218,
+    "ast_hash": "82865a5c2bb13de59c50cabfd7c96d4f",
     "semantic_hash": ""
   },
   "components/organisms/grids/TreatmentGrid.tsx": {
@@ -1335,8 +1335,8 @@
     "semantic_hash": ""
   },
   "types/products.ts": {
-    "mtime": 1797782642.2006354,
-    "ast_hash": "b7ea267dc53a3cf5257cbb703cafe6a5",
+    "mtime": 1797784787.6496248,
+    "ast_hash": "6f3624d377b6c1f3a14161f383ac3149",
     "semantic_hash": ""
   },
   "types/treatments.ts": {
@@ -1670,8 +1670,8 @@
     "semantic_hash": ""
   },
   "app/[locale]/[collection]/page.tsx": {
-    "mtime": 1797782698.066162,
-    "ast_hash": "61ee4442234dc5bb1de9f6cfc1dc5e6b",
+    "mtime": 1797784980.7997453,
+    "ast_hash": "e3ed3d17e044daefb33b1319fe34974b",
     "semantic_hash": ""
   },
   "components/molecules/cta/MobileShowroomCta.tsx": {
@@ -1855,8 +1855,8 @@
     "semantic_hash": ""
   },
   "app/[locale]/parquet/page.tsx": {
-    "mtime": 1797783751.9825447,
-    "ast_hash": "08b08449c2b63b1823e8dad17dc3c4a6",
+    "mtime": 1797784980.8007717,
+    "ast_hash": "71481b0ad17976da093119e48c1ae457",
     "semantic_hash": ""
   },
   "app/[locale]/parquet/treatments/[slug]/page.tsx": {
@@ -1892,6 +1892,31 @@
   "scripts/ter-hurne/move-oak-to-parquet.ts": {
     "mtime": 1797783849.9878035,
     "ast_hash": "2126ed0cb4eeb1901ddfae873560f23e",
+    "semantic_hash": ""
+  },
+  "components/molecules/filters/FilterGroup.tsx": {
+    "mtime": 1797784969.4465241,
+    "ast_hash": "c8b258ecdb138e2dd720c430443cab3c",
+    "semantic_hash": ""
+  },
+  "components/organisms/filters/CategoryProducts.tsx": {
+    "mtime": 1797784969.586484,
+    "ast_hash": "f312c822cf2f914b6d66e2b3d54f040e",
+    "semantic_hash": ""
+  },
+  "components/organisms/filters/FilterableProductGrid.tsx": {
+    "mtime": 1797784969.5159068,
+    "ast_hash": "b4fc06fa5718a37b17faa70cf04e829e",
+    "semantic_hash": ""
+  },
+  "lib/products/filters.ts": {
+    "mtime": 1797784930.4256048,
+    "ast_hash": "826df5d239a6dcf39c88350e023a6231",
+    "semantic_hash": ""
+  },
+  "tmp/vibe/single-source/scratch/print-facets.ts": {
+    "mtime": 1797785004.8514547,
+    "ast_hash": "c651cfbb300cdc3a8374676ca65ae663",
     "semantic_hash": ""
   }
 }

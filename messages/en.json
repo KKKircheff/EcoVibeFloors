@@ -2288,5 +2288,130 @@
       "call": "Call us",
       "contact": "Write to us"
     }
+  },
+  "filters": {
+    "title": "Filters",
+    "allProducts": "All products",
+    "showResults": "Show {count} products",
+    "resultCount": "{count} of {total} products",
+    "clear": "Clear filters",
+    "empty": "No products match the selected filters.",
+    "openFilters": "Filters",
+    "mm": "{value} mm",
+    "labels": {
+      "origin": "Origin",
+      "wood": "Wood",
+      "finish": "Finish",
+      "grade": "Quality",
+      "system": "System",
+      "thickness": "Thickness",
+      "length": "Length",
+      "width": "Width",
+      "brand": "Brand",
+      "series": "Series",
+      "look": "Look",
+      "collection": "Collection",
+      "version": "Version",
+      "type": "Type",
+      "colour": "Colour",
+      "format": "Format",
+      "decor": "Decor"
+    },
+    "values": {
+      "origin": {
+        "de": "Germany",
+        "nl": "Netherlands"
+      },
+      "wood": {
+        "oak": "Oak",
+        "ash": "Ash",
+        "beech": "Beech",
+        "walnut": "Walnut"
+      },
+      "finish": {
+        "lacquered": "Lacquered",
+        "oiled": "Oiled",
+        "unfinished": "Unfinished",
+        "stained": "Stained"
+      },
+      "grade": {
+        "even": "Even",
+        "balanced": "Balanced",
+        "expressive": "Expressive",
+        "impulsive": "Impulsive",
+        "select": "Select",
+        "rustic": "Rustic",
+        "light-rustic": "Light rustic",
+        "natural": "Natural"
+      },
+      "system": {
+        "click": "Click system",
+        "glue": "Glue-down"
+      },
+      "length": {
+        "lt1000": "Under 1 m",
+        "1000-1999": "1–2 m",
+        "gte2000": "2 m and more"
+      },
+      "width": {
+        "lt150": "Under 15 cm",
+        "150-199": "15–20 cm",
+        "gte200": "20 cm and more"
+      },
+      "brand": {
+        "soya": "Sōya",
+        "avatara": "Avatara"
+      },
+      "series": {
+        "pro": "Pro",
+        "comfort": "Comfort",
+        "perform": "Perform",
+        "solid": "Solid"
+      },
+      "look": {
+        "wood": "Wood",
+        "stone": "Stone"
+      },
+      "collection": {
+        "classic": "Classic",
+        "noblesse": "Noblesse",
+        "herringbone": "Herringbone",
+        "classic-edition": "Classic Edition",
+        "grand-edition": "Grand Edition",
+        "stone-edition": "Stone Edition"
+      },
+      "version": {
+        "strong": "Strong 12 mm",
+        "silent": "Silent 7 mm with cork"
+      },
+      "type": {
+        "acoustic": "Acoustic",
+        "decor": "Decorative",
+        "livingwall": "LivingWall",
+        "oval": "Oval slat",
+        "square": "Square slat",
+        "profile": "Mounting profile",
+        "set": "Set"
+      },
+      "colour": {
+        "nature": "Natural",
+        "sand": "Sand",
+        "macchiato": "Macchiato",
+        "coffee": "Coffee",
+        "white": "White",
+        "graphite": "Graphite",
+        "carbon": "Carbon"
+      },
+      "format": {
+        "panel": "Panel",
+        "long-panel": "Long panel",
+        "square": "Square"
+      },
+      "decor": {
+        "oak-new-york": "Oak New York",
+        "uni-white": "Uni white",
+        "uni-black": "Uni black"
+      }
+    }
   }
 }

@@ -9,6 +9,7 @@ import Footer from '@/components/organisms/footer/Footer';
 import Breadcrumb from '@/components/molecules/breadcrumb/Breadcrumb';
 import { MobileShowroomCta } from '@/components/molecules/cta/MobileShowroomCta';
 import { ProductCollectionGrid } from '@/components/organisms/grids/ProductCollectionGrid';
+import { CategoryProducts } from '@/components/organisms/filters/CategoryProducts';
 import { routing } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo';
 import { getProductsByCollection } from '@/lib/firebase/admin-products';
@@ -58,6 +59,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     const tNames = await getTranslations('collections.names');
 
     const products = await getProductsByCollection(collection);
+    const sortedProducts = [...products].sort((a, b) =>
+        a.i18n[locale as 'bg' | 'en'].name.localeCompare(b.i18n[locale as 'bg' | 'en'].name)
+    );
 
     // One card per pattern that really has public products. Drafts are filtered out upstream.
     const cards = CATALOGUE_PATTERNS[collection].flatMap((pattern) => {
@@ -107,6 +111,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                     </Typography>
                 )}
             </PageLayoutContainer>
+
+            {products.length > 0 && (
+                <PageLayoutContainer bgcolor="white" py={{ xs: 6, md: 10 }} id="products">
+                    <CategoryProducts category={collection} products={sortedProducts} showPriceUnit />
+                </PageLayoutContainer>
+            )}
 
             <PageLayoutContainer bgcolor="grey.50" py={{ xs: 6, md: 10 }}>
                 <MobileShowroomCta />

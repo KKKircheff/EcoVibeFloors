@@ -2246,5 +2246,130 @@
       "call": "Обадете се",
       "contact": "Пишете ни"
     }
+  },
+  "filters": {
+    "title": "Филтри",
+    "allProducts": "Всички продукти",
+    "showResults": "Покажи {count} продукта",
+    "resultCount": "{count} от {total} продукта",
+    "clear": "Изчисти филтрите",
+    "empty": "Няма продукти с избраните филтри.",
+    "openFilters": "Филтри",
+    "mm": "{value} мм",
+    "labels": {
+      "origin": "Произход",
+      "wood": "Дървесина",
+      "finish": "Финиш",
+      "grade": "Качество",
+      "system": "Система",
+      "thickness": "Дебелина",
+      "length": "Дължина",
+      "width": "Ширина",
+      "brand": "Марка",
+      "series": "Серия",
+      "look": "Визия",
+      "collection": "Колекция",
+      "version": "Версия",
+      "type": "Тип",
+      "colour": "Цвят",
+      "format": "Формат",
+      "decor": "Декор"
+    },
+    "values": {
+      "origin": {
+        "de": "Германия",
+        "nl": "Нидерландия"
+      },
+      "wood": {
+        "oak": "Дъб",
+        "ash": "Ясен",
+        "beech": "Бук",
+        "walnut": "Орех"
+      },
+      "finish": {
+        "lacquered": "Лакирана",
+        "oiled": "Омаслена",
+        "unfinished": "Необработена",
+        "stained": "Оцветена"
+      },
+      "grade": {
+        "even": "Равномерен",
+        "balanced": "Балансиран",
+        "expressive": "Изразителен",
+        "impulsive": "Силно изразителен",
+        "select": "Селект",
+        "rustic": "Рустик",
+        "light-rustic": "Лек рустик",
+        "natural": "Натурален"
+      },
+      "system": {
+        "click": "Клик система",
+        "glue": "Лепене"
+      },
+      "length": {
+        "lt1000": "Под 1 м",
+        "1000-1999": "1–2 м",
+        "gte2000": "2 м и повече"
+      },
+      "width": {
+        "lt150": "Под 15 см",
+        "150-199": "15–20 см",
+        "gte200": "20 см и повече"
+      },
+      "brand": {
+        "soya": "Sōya",
+        "avatara": "Avatara"
+      },
+      "series": {
+        "pro": "Pro",
+        "comfort": "Comfort",
+        "perform": "Perform",
+        "solid": "Solid"
+      },
+      "look": {
+        "wood": "Дърво",
+        "stone": "Камък"
+      },
+      "collection": {
+        "classic": "Classic",
+        "noblesse": "Noblesse",
+        "herringbone": "Herringbone",
+        "classic-edition": "Classic Edition",
+        "grand-edition": "Grand Edition",
+        "stone-edition": "Stone Edition"
+      },
+      "version": {
+        "strong": "Strong 12 мм",
+        "silent": "Silent 7 мм с корк"
+      },
+      "type": {
+        "acoustic": "Акустични",
+        "decor": "Декоративни",
+        "livingwall": "LivingWall",
+        "oval": "Ламела овал",
+        "square": "Ламела квадрат",
+        "profile": "Монтажен профил",
+        "set": "Комплект"
+      },
+      "colour": {
+        "nature": "Натурален",
+        "sand": "Пясъчен",
+        "macchiato": "Макиато",
+        "coffee": "Кафе",
+        "white": "Бял",
+        "graphite": "Графит",
+        "carbon": "Карбон"
+      },
+      "format": {
+        "panel": "Панел",
+        "long-panel": "Дълъг панел",
+        "square": "Квадрат"
+      },
+      "decor": {
+        "oak-new-york": "Oak New York",
+        "uni-white": "Uni white",
+        "uni-black": "Uni black"
+      }
+    }
   }
 }

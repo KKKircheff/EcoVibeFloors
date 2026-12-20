@@ -197,6 +197,31 @@ export interface Product {
     sourceUrl?: string; // Original DIG webshop URL
 }
 
+/**
+ * The fields a product card reads. A full Product is assignable to it, so pages can pass either.
+ * Why it exists: filtered grids ship the list to the browser, and descriptions/SEO/raw specs
+ * would make that payload several times bigger for no reason.
+ */
+export type CardProduct = Pick<
+    Product,
+    | 'sku'
+    | 'slug'
+    | 'collection'
+    | 'pattern'
+    | 'images'
+    | 'displayImages'
+    | 'imageAlt'
+    | 'price'
+    | 'priceUnit'
+    | 'constructionType'
+> & {
+    i18n: Record<'bg' | 'en', { name: string }>;
+    specifications?: {
+        appearance?: Pick<Appearance, 'gradeCode'>;
+        dimensions?: Dimensions;
+    };
+};
+
 export interface ProductCollection {
     metadata: {
         generatedAt: string;
