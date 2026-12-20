@@ -10,8 +10,8 @@
     "semantic_hash": ""
   },
   "next.config.ts": {
-    "mtime": 1797770108.710288,
-    "ast_hash": "784cb8b7d6eb36263948030a103fd616",
+    "mtime": 1797783829.713082,
+    "ast_hash": "82235694639eff26d7b1a0be77a400fb",
     "semantic_hash": ""
   },
   "not-found.tsx": {
@@ -40,8 +40,8 @@
     "semantic_hash": ""
   },
   "app/sitemap.ts": {
-    "mtime": 1797782614.4888115,
-    "ast_hash": "3276831387edefafec91b73fb747021e",
+    "mtime": 1797783825.459785,
+    "ast_hash": "0d8804b0cfe113106a38ddf055ad5c3c",
     "semantic_hash": ""
   },
   "app/api/chat/route.ts": {
@@ -80,8 +80,8 @@
     "semantic_hash": ""
   },
   "app/[locale]/admin/(protected)/actions.ts": {
-    "mtime": 1797782625.43722,
-    "ast_hash": "25fd489a1bd5eb75e4c542b7c0fba206",
+    "mtime": 1797783825.459785,
+    "ast_hash": "9fd280c92259c02fac6c0d59a479e194",
     "semantic_hash": ""
   },
   "app/[locale]/admin/(protected)/layout.tsx": {
@@ -200,8 +200,8 @@
     "semantic_hash": ""
   },
   "app/[locale]/blog/[slug]/(sections)/BlogSidebar.section.tsx": {
-    "mtime": 1797759603.714743,
-    "ast_hash": "40ce2d949c18e51323ca8dacaf5e5ac4",
+    "mtime": 1797783807.7583456,
+    "ast_hash": "e6dc8107555581ec01db4a374fc9335b",
     "semantic_hash": ""
   },
   "app/[locale]/blog/[slug]/(sections)/BlogTocCard.section.tsx": {
@@ -415,8 +415,8 @@
     "semantic_hash": ""
   },
   "app/[locale]/home/Homecards.section.tsx": {
-    "mtime": 1775297844.648769,
-    "ast_hash": "2b754550d47334ab61e5593613166279",
+    "mtime": 1797783807.6814947,
+    "ast_hash": "bcc2799f6996124e06fed0e0560739fb",
     "semantic_hash": ""
   },
   "app/[locale]/home/HomeFAQ.section.tsx": {
@@ -519,91 +519,6 @@
     "ast_hash": "917478c171cce01570727a53206a5e8b",
     "semantic_hash": ""
   },
-  "app/[locale]/oak/OakHero.section.tsx": {
-    "mtime": 1775297844.9499185,
-    "ast_hash": "ac683332c1a3e456fa3f50b6768ff986",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/page.tsx": {
-    "mtime": 1775912743.1689372,
-    "ast_hash": "0f8b5df71b3612fe29f48a4b7191eab8",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/(sections)/OakConstruction.section.tsx": {
-    "mtime": 1775297844.8584082,
-    "ast_hash": "009e4d47575726ff88e6fbd95dcf61fd",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/(sections)/OakCTA.section.tsx": {
-    "mtime": 1775297844.866917,
-    "ast_hash": "f88ec1130ef0c2fbe14c940e5b239d32",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/(sections)/OakFeatures.section.tsx": {
-    "mtime": 1775297844.8779223,
-    "ast_hash": "0b1321539a4fcba4a1902f094a10af9a",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/(sections)/OakHero.section.tsx": {
-    "mtime": 1775297844.885919,
-    "ast_hash": "07d7c6133ebcff9d7865a8cd75cac891",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/(sections)/OakOilTreatment.section.tsx": {
-    "mtime": 1775297844.8949192,
-    "ast_hash": "e7ea90995471de1fd3d798976c371a2e",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/(sections)/OakOverview.section.tsx": {
-    "mtime": 1775297844.903923,
-    "ast_hash": "68a018d5c5ea18f3c58d343cd0868545",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/(sections)/OakPatterns.section.tsx": {
-    "mtime": 1797759546.7405355,
-    "ast_hash": "e691975d055ba1e157707173db47f381",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/(sections)/OakSpecs.section.tsx": {
-    "mtime": 1775299207.3201742,
-    "ast_hash": "fb95c720e208f7d9d8362dbe86b6a53f",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/(sections)/OakStyles.section.tsx": {
-    "mtime": 1775297844.9309192,
-    "ast_hash": "1858ccbdf7f172d4185e17cafbcfde58",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/(sections)/OakSustainability.section.tsx": {
-    "mtime": 1775297844.9409206,
-    "ast_hash": "8ecb2861eb191dec613ed71961f26f78",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/treatments/page.tsx": {
-    "mtime": 1775912925.8300164,
-    "ast_hash": "b89647a882f6c65ed8959a983c59bbad",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/treatments/[slug]/page.tsx": {
-    "mtime": 1775989874.256502,
-    "ast_hash": "f5d572b6cef94aeb107358b7b769ae09",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/what-is-oak-flooring/page.tsx": {
-    "mtime": 1775912951.659028,
-    "ast_hash": "b49b1e22a012801315c806cfe5cdd519",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/[pattern]/page.tsx": {
-    "mtime": 1775989997.2927785,
-    "ast_hash": "3c97b6bbbada51d40d49b32d7cb14dfb",
-    "semantic_hash": ""
-  },
-  "app/[locale]/oak/[pattern]/[sku]/page.tsx": {
-    "mtime": 1775989729.120338,
-    "ast_hash": "8241ebe493584ec8807283ca1ec768d5",
-    "semantic_hash": ""
-  },
   "app/[locale]/privacy-policy/page.tsx": {
     "mtime": 1775297845.0204403,
     "ast_hash": "68e98656dc05d067ca5ef19c9c818bca",
@@ -700,8 +615,8 @@
     "semantic_hash": ""
   },
   "components/admin/products/ProductForm.tsx": {
-    "mtime": 1797761148.5829792,
-    "ast_hash": "8a6bb42dcd913c29b49a6fa14bbd522b",
+    "mtime": 1797783825.459785,
+    "ast_hash": "9c064ef61c8a36b2d2f0b731cdcde484",
     "semantic_hash": ""
   },
   "components/admin/products/ProductFormBasicSection.tsx": {
@@ -985,8 +900,8 @@
     "semantic_hash": ""
   },
   "components/organisms/cards/ProductCard.tsx": {
-    "mtime": 1797782484.843402,
-    "ast_hash": "cc42bee22cabdb1c2af76b42d5d21e67",
+    "mtime": 1797783807.5379748,
+    "ast_hash": "c57b12fb75cf13b4477f1717ec144977",
     "semantic_hash": ""
   },
   "components/organisms/cards/ProductCollectionCard.tsx": {
@@ -995,8 +910,8 @@
     "semantic_hash": ""
   },
   "components/organisms/cards/TreatmentCard.tsx": {
-    "mtime": 1775297659.596283,
-    "ast_hash": "968f35daf55cbb84c36f0be4af1ce780",
+    "mtime": 1797783807.6037257,
+    "ast_hash": "0fef37c3d1c9ee43e526671e2d4b390f",
     "semantic_hash": ""
   },
   "components/organisms/chat/ChatAssistant.tsx": {
@@ -1045,8 +960,8 @@
     "semantic_hash": ""
   },
   "components/organisms/grids/TreatmentSwatchGallery.tsx": {
-    "mtime": 1775297533.6722589,
-    "ast_hash": "67798592beb0d963da4ecb394a643b5c",
+    "mtime": 1797783807.6148589,
+    "ast_hash": "9c051dd8655cdbab1cc03ceeee7b024a",
     "semantic_hash": ""
   },
   "components/organisms/hero/CollectionHero.tsx": {
@@ -1185,8 +1100,8 @@
     "semantic_hash": ""
   },
   "i18n/routing.ts": {
-    "mtime": 1797782590.0106235,
-    "ast_hash": "b918ea7ba5ea60b65d79f8540ad19616",
+    "mtime": 1797783814.4609113,
+    "ast_hash": "12b7d949d8a564bb8b1895d9cf7998b6",
     "semantic_hash": ""
   },
   "lib/admin-config.ts": {
@@ -1235,8 +1150,8 @@
     "semantic_hash": ""
   },
   "lib/firebase/admin-products.ts": {
-    "mtime": 1797782338.8565688,
-    "ast_hash": "a96753b06d142ed287503a5494cbb1f8",
+    "mtime": 1797783626.935248,
+    "ast_hash": "7e107c3ce032146e68e4fb94c6a39d40",
     "semantic_hash": ""
   },
   "lib/firebase/auth.ts": {
@@ -1350,8 +1265,8 @@
     "semantic_hash": ""
   },
   "lib/utils/getCollectionCardImages.ts": {
-    "mtime": 1797759509.4450407,
-    "ast_hash": "1cf78054b776c39648326cf9532f822d",
+    "mtime": 1797783650.620342,
+    "ast_hash": "a8db6e142093a433d1387755ad6013b2",
     "semantic_hash": ""
   },
   "lib/utils/getStorageUrl.ts": {
@@ -1360,8 +1275,8 @@
     "semantic_hash": ""
   },
   "lib/utils/getStyleCardImages.ts": {
-    "mtime": 1797759531.5617526,
-    "ast_hash": "6608401cdf8cccdbe6e034eb5cfdf87a",
+    "mtime": 1797783638.6480498,
+    "ast_hash": "7874ce3352e3d5d18b1d12b4302da05e",
     "semantic_hash": ""
   },
   "lib/utils/scrollToEndOfElement.ts": {
@@ -1485,8 +1400,8 @@
     "semantic_hash": ""
   },
   "utils/products/getCollections.ts": {
-    "mtime": 1762125149.2351475,
-    "ast_hash": "f3830e46a4e63ae8468dccaa6cf65a3d",
+    "mtime": 1797783814.4609113,
+    "ast_hash": "eb8fb6e3b5a33cbaeab569698b9e90bb",
     "semantic_hash": ""
   },
   "utils/products/index.ts": {
@@ -1745,13 +1660,8 @@
     "semantic_hash": ""
   },
   "app/[locale]/[collection]/[pattern]/[slug]/page.tsx": {
-    "mtime": 1797782838.6607392,
-    "ast_hash": "bf268b23f9b159d88a7b9ccde62fb622",
-    "semantic_hash": ""
-  },
-  "app/[locale]/[collection]/[pattern]/[slug]/specCategories.ts": {
-    "mtime": 1797782784.4714646,
-    "ast_hash": "b424a93b7bb0db92601819f10b955b20",
+    "mtime": 1797783714.4402635,
+    "ast_hash": "952391839d59fba0965d6d3bc18069f0",
     "semantic_hash": ""
   },
   "app/[locale]/[collection]/[pattern]/page.tsx": {
@@ -1770,8 +1680,8 @@
     "semantic_hash": ""
   },
   "lib/products/catalogue.ts": {
-    "mtime": 1797782303.4292314,
-    "ast_hash": "87a51926a794bbd15b4b44fe4280b4e0",
+    "mtime": 1797783572.627526,
+    "ast_hash": "c0d12375073d786db7140c03a74ebd21",
     "semantic_hash": ""
   },
   "lib/products/visibility.ts": {
@@ -1877,6 +1787,111 @@
   "tmp/texts/review.html": {
     "mtime": 1797781072.908167,
     "ast_hash": "f506e2072fdc5bc67e3320142a5ba6ee",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/(sections)/OakCTA.section.tsx": {
+    "mtime": 1775297844.866917,
+    "ast_hash": "f88ec1130ef0c2fbe14c940e5b239d32",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/(sections)/OakConstruction.section.tsx": {
+    "mtime": 1775297844.8584082,
+    "ast_hash": "009e4d47575726ff88e6fbd95dcf61fd",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/(sections)/OakFeatures.section.tsx": {
+    "mtime": 1775297844.8779223,
+    "ast_hash": "0b1321539a4fcba4a1902f094a10af9a",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/(sections)/OakHero.section.tsx": {
+    "mtime": 1775297844.885919,
+    "ast_hash": "07d7c6133ebcff9d7865a8cd75cac891",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/(sections)/OakOilTreatment.section.tsx": {
+    "mtime": 1775297844.8949192,
+    "ast_hash": "e7ea90995471de1fd3d798976c371a2e",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/(sections)/OakOverview.section.tsx": {
+    "mtime": 1775297844.903923,
+    "ast_hash": "68a018d5c5ea18f3c58d343cd0868545",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/(sections)/OakPatterns.section.tsx": {
+    "mtime": 1797783732.2707002,
+    "ast_hash": "d8bdd383934824b905bab27705696814",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/(sections)/OakSpecs.section.tsx": {
+    "mtime": 1775299207.3201742,
+    "ast_hash": "fb95c720e208f7d9d8362dbe86b6a53f",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/(sections)/OakStyles.section.tsx": {
+    "mtime": 1797783732.2814703,
+    "ast_hash": "cd92912eddf2ad585fe6e691739f7bc2",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/(sections)/OakSustainability.section.tsx": {
+    "mtime": 1775297844.9409206,
+    "ast_hash": "8ecb2861eb191dec613ed71961f26f78",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/OakHero.section.tsx": {
+    "mtime": 1775297844.9499185,
+    "ast_hash": "ac683332c1a3e456fa3f50b6768ff986",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/[pattern]/[sku]/page.tsx": {
+    "mtime": 1797783801.270435,
+    "ast_hash": "ec073c2495db2b672f80d78f602b3b07",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/[pattern]/page.tsx": {
+    "mtime": 1797783771.849592,
+    "ast_hash": "018d34992be333ea341a0b6ebcfc7434",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/page.tsx": {
+    "mtime": 1797783751.9825447,
+    "ast_hash": "08b08449c2b63b1823e8dad17dc3c4a6",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/treatments/[slug]/page.tsx": {
+    "mtime": 1797783732.4611063,
+    "ast_hash": "dd4d065025160d2536246be12ed4f5e2",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/treatments/page.tsx": {
+    "mtime": 1797783732.359323,
+    "ast_hash": "ff587c39298ef4f5ed6681fbb5c34e69",
+    "semantic_hash": ""
+  },
+  "app/[locale]/parquet/what-is-oak-flooring/page.tsx": {
+    "mtime": 1797783732.550156,
+    "ast_hash": "97c34bafc3294cbf137f13323355a46d",
+    "semantic_hash": ""
+  },
+  "components/organisms/product-detail/CatalogueProductDetail.tsx": {
+    "mtime": 1797783697.6800444,
+    "ast_hash": "8f50ccf9b6c0930bb5e99bc5098d2f37",
+    "semantic_hash": ""
+  },
+  "components/organisms/product-detail/catalogueSpecCategories.ts": {
+    "mtime": 1797782784.4714646,
+    "ast_hash": "b424a93b7bb0db92601819f10b955b20",
+    "semantic_hash": ""
+  },
+  "lib/products/catalogueProductMetadata.ts": {
+    "mtime": 1797783685.2299898,
+    "ast_hash": "05a5105b650e6f762859b2e2af1cb9d7",
+    "semantic_hash": ""
+  },
+  "scripts/ter-hurne/move-oak-to-parquet.ts": {
+    "mtime": 1797783849.9878035,
+    "ast_hash": "2126ed0cb4eeb1901ddfae873560f23e",
     "semantic_hash": ""
   }
 }

@@ -11,6 +11,7 @@ import { Timestamp } from 'firebase-admin/firestore';
 import { adminDb } from '@/lib/firebase-admin';
 import { Product } from '@/types/products';
 import { isPublicStatus } from '@/lib/products/visibility';
+import { PARQUET_SOURCE_COLLECTIONS } from '@/lib/products/catalogue';
 
 const COLLECTION = 'products';
 
@@ -66,14 +67,23 @@ export async function getProductsByCollectionAndPattern(
     collection: string,
     pattern: string
 ): Promise<Product[]> {
-    const snap = await adminDb
-        .collection(COLLECTION)
-        .where('collection', '==', collection)
-        .where('pattern', '==', pattern)
-        .get();
-    return snap.docs
-        .filter((d) => isPublic(d.data()))
-        .map((d) => ({ ...serialize(d.data()), slug: d.id })) as Product[];
+    // /parquet also reads the old 'oak' docs (DIG) until they are moved. DIG first, as the page showed them before.
+    const sources: readonly string[] =
+        collection === 'parquet' ? PARQUET_SOURCE_COLLECTIONS : [collection];
+    const results: Product[] = [];
+    for (const source of sources) {
+        const snap = await adminDb
+            .collection(COLLECTION)
+            .where('collection', '==', source)
+            .where('pattern', '==', pattern)
+            .get();
+        results.push(
+            ...(snap.docs
+                .filter((d) => isPublic(d.data()))
+                .map((d) => ({ ...serialize(d.data()), slug: d.id })) as Product[])
+        );
+    }
+    return results;
 }
 
 // Some callers use the Storage folder name 'hy-wood'; Firestore stores 'hybrid-wood'.
@@ -85,8 +95,9 @@ const COLLECTION_ALIASES: Record<string, string> = { 'hy-wood': 'hybrid-wood' };
  */
 export async function getProductsByCollection(collection: string): Promise<Product[]> {
     const name = COLLECTION_ALIASES[collection] ?? collection;
+    const names: readonly string[] = name === 'parquet' ? PARQUET_SOURCE_COLLECTIONS : [name];
     const all = await getAllProducts();
-    return all.filter((p) => p.collection === name);
+    return names.flatMap((n) => all.filter((p) => p.collection === n));
 }
 
 /** Find one product by SKU inside a collection (used for card images). */

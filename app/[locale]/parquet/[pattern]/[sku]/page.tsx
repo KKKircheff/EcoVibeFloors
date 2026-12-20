@@ -12,7 +12,9 @@ import ProductActions from '@/components/organisms/product-detail/ProductActions
 import { ProductSpecs, SpecCategory } from '@/components/organisms/product-sections/ProductSpecs';
 import { OakDualPrice } from '@/components/molecules/price/OakDualPrice';
 import { ProductJsonLd } from '@/components/atoms/seo/ProductJsonLd';
-import { isValidPattern } from '@/types/products';
+import { isParquetPattern, isParquetSource } from '@/lib/products/catalogue';
+import { CatalogueProductDetail } from '@/components/organisms/product-detail/CatalogueProductDetail';
+import { buildCatalogueProductMetadata } from '@/lib/products/catalogueProductMetadata';
 import { routing } from '@/i18n/routing';
 import { Messages } from '@/global';
 import { TreatmentSwatchGallery } from '@/components/organisms/grids/TreatmentSwatchGallery';
@@ -33,9 +35,10 @@ interface ProductPageProps {
 
 export async function generateStaticParams() {
     const products = await getAllProducts();
-    const oakProducts = products.filter((p) => p.collection === 'oak');
+    // DIG docs may still be stored as 'oak' until the move script has run.
+    const parquetProducts = products.filter((p) => isParquetSource(p.collection) && isParquetPattern(p.pattern));
 
-    return oakProducts.flatMap((product) =>
+    return parquetProducts.flatMap((product) =>
         routing.locales.map((locale) => ({
             locale,
             pattern: product.pattern,
@@ -44,23 +47,31 @@ export async function generateStaticParams() {
     );
 }
 
+// The URL must match the product's own pattern and be a parquet source, so one product has one URL only.
+async function loadProduct(pattern: string, sku: string) {
+    if (!isParquetPattern(pattern)) return null;
+    const product = await getProductBySlug(sku);
+    if (!product || !isParquetSource(product.collection) || product.pattern !== pattern) return null;
+    return product;
+}
+
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
     const { locale, pattern, sku } = await params;
 
-    if (!isValidPattern(pattern)) {
-        return {};
-    }
-
-    const product = await getProductBySlug(sku);
+    const product = await loadProduct(pattern, sku);
 
     if (!product) {
         return {};
     }
 
+    if (product.brand === 'ter-hurne') {
+        return buildCatalogueProductMetadata(product, locale, `/parquet/${pattern}/${sku}`);
+    }
+
     const localizedContent = product.i18n[locale as keyof typeof product.i18n];
 
     // Build canonical URL and hreflang alternates
-    const canonicalUrl = `https://ecovibefloors.com/${locale}/oak/${pattern}/${sku}`;
+    const canonicalUrl = `https://ecovibefloors.com/${locale}/parquet/${pattern}/${sku}`;
 
     return {
         title: `${localizedContent.name} | ${localizedContent.seo.title}`,
@@ -71,9 +82,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
         alternates: {
             canonical: canonicalUrl,
             languages: {
-                'bg':        `https://ecovibefloors.com/bg/oak/${pattern}/${sku}`,
-                'en':        `https://ecovibefloors.com/en/oak/${pattern}/${sku}`,
-                'x-default': `https://ecovibefloors.com/bg/oak/${pattern}/${sku}`,
+                'bg':        `https://ecovibefloors.com/bg/parquet/${pattern}/${sku}`,
+                'en':        `https://ecovibefloors.com/en/parquet/${pattern}/${sku}`,
+                'x-default': `https://ecovibefloors.com/bg/parquet/${pattern}/${sku}`,
             },
         },
     };
@@ -85,21 +96,29 @@ export default async function OakProductPage({ params }: ProductPageProps) {
     // Enable static rendering
     setRequestLocale(locale);
 
-    // Validate pattern
-    if (!isValidPattern(pattern)) {
-        notFound();
-    }
-
-    const product = await getProductBySlug(sku);
+    const product = await loadProduct(pattern, sku);
 
     if (!product) {
         notFound();
     }
 
+    // Ter Hürne parquet uses the shared catalogue layout; DIG keeps its own page below.
+    if (product.brand === 'ter-hurne') {
+        return (
+            <CatalogueProductDetail
+                product={product}
+                locale={locale}
+                routeCollection="parquet"
+                pattern={pattern}
+                slug={sku}
+            />
+        );
+    }
+
     const tOak = await getTranslations('oak');
     const tPatterns = await getTranslations('patterns');
     const tBreadcrumb = await getTranslations('breadcrumb');
-    const tNavigation = await getTranslations('navigation');
+    const tNames = await getTranslations('collections.names');
     const tProducts = await getTranslations('products');
 
     const localizedContent = product.i18n[locale as keyof typeof product.i18n];
@@ -116,8 +135,8 @@ export default async function OakProductPage({ params }: ProductPageProps) {
     const breadcrumbItems = [
         { label: tBreadcrumb('home'), href: '/' },
         { label: tBreadcrumb('collections'), href: '/collections' },
-        { label: tNavigation('oak'), href: '/oak' },
-        { label: tPatterns(patternKey), href: `/oak/${pattern}` },
+        { label: tNames('parquet'), href: '/parquet' },
+        { label: tPatterns(patternKey), href: `/parquet/${pattern}` },
         { label: localizedContent.name },
     ];
 
@@ -252,7 +271,7 @@ export default async function OakProductPage({ params }: ProductPageProps) {
         }
     }
 
-    const canonicalUrl = `https://ecovibefloors.com/${locale}/oak/${pattern}/${sku}`;
+    const canonicalUrl = `https://ecovibefloors.com/${locale}/parquet/${pattern}/${sku}`;
 
     return (
         <Stack>

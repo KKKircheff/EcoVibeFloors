@@ -9,6 +9,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { routing } from '@/i18n/routing';
+import { toRouteCollection } from '@/lib/products/catalogue';
 
 /**
  * Purge cached pages for a specific product across all locales.
@@ -19,6 +20,8 @@ export async function revalidateProduct(
     pattern: string,
     slug: string
 ): Promise<void> {
+    // Old 'oak' docs (DIG) are served under /parquet.
+    collection = toRouteCollection(collection);
     for (const locale of routing.locales) {
         // Category page (Ter Hürne range) shows one card per pattern, so it changes too.
         revalidatePath(`/${locale}/${collection}`);
@@ -29,11 +32,11 @@ export async function revalidateProduct(
 }
 
 /**
- * Purge cached pages for an oak treatment across all locales.
+ * Purge cached pages for a treatment (now under /parquet) across all locales.
  */
 export async function revalidateTreatment(slug: string): Promise<void> {
     for (const locale of routing.locales) {
-        revalidatePath(`/${locale}/oak/treatments/${slug}`);
+        revalidatePath(`/${locale}/parquet/treatments/${slug}`);
     }
 }
 

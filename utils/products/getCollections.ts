@@ -30,11 +30,11 @@ export interface CollectionMetadata {
 export function getAllCollections(): CollectionMetadata[] {
     return [
         {
-            id: 'oak',
-            slug: 'oak',
-            nameKey: 'collections.names.oak',
+            id: 'parquet',
+            slug: 'parquet',
+            nameKey: 'collections.names.parquet',
             descriptionKey: 'collections.naturalOak.description',
-            patterns: ['plank'],
+            patterns: ['plank', 'herringbone', 'chevron'],
             cardImages: {
                 main: {
                     sku: 'DIG-A0000197',

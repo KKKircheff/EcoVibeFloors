@@ -29,7 +29,7 @@ interface BlogSidebarProps {
 }
 
 const categoryRouteMap: Record<BlogCategory, string> = {
-    'engineered-parquet': '/oak',
+    'engineered-parquet': '/parquet',
     hybrid: '/hybrid-wood',
     'spc-lvt': '/click-vinyl',
     comparison: '/collections',
@@ -37,7 +37,7 @@ const categoryRouteMap: Record<BlogCategory, string> = {
 };
 
 const categoryCollectionMap: Partial<Record<BlogCategory, CollectionType>> = {
-    'engineered-parquet': 'oak',
+    'engineered-parquet': 'parquet',
     hybrid: 'hybrid-wood',
     'spc-lvt': 'click-vinyl',
 };

@@ -8,6 +8,7 @@ import { useRouter } from '@/i18n/navigation';
 import { borderRadius } from '@/lib/styles/borderRadius';
 import { ProductCardSkeleton } from '@/components/atoms/feedback/ProductCardSkeleton';
 import { getStorageUrl } from '@/lib/utils/getStorageUrl';
+import { toRouteCollection } from '@/lib/products/catalogue';
 import { AuthenticatedPrice } from '@/components/molecules/price/AuthenticatedPrice';
 
 export interface ProductCardProps {
@@ -51,7 +52,7 @@ export function ProductCard({ product, showPriceUnit = false }: ProductCardProps
     const hoverImageUrl = hoverImageUrls.full;
 
     const handleClick = () => {
-        router.push(`/${product.collection}/${product.pattern}/${product.slug}`);
+        router.push(`/${toRouteCollection(product.collection)}/${product.pattern}/${product.slug}`);
     };
 
     const handleMainImageLoad = () => {

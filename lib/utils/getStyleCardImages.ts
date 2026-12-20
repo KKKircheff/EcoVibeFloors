@@ -48,9 +48,11 @@ export async function getStyleCardImages(
     // Note: Use the collection parameter (file-level type like 'glue-down-vinyl', 'click-vinyl')
     // NOT product.collection (which contains sub-collection names like 'village-vinyl')
     // Firebase Storage structure uses the file-level collection type
-    const mainImageUrls = getStorageUrl(collection, product.pattern, product.sku, mainImageName);
+    // A DIG doc under /parquet may still be stored as 'oak' (images too) until the move script has run.
+    const folder = collection === 'parquet' ? product.collection : collection;
+    const mainImageUrls = getStorageUrl(folder, product.pattern, product.sku, mainImageName);
 
-    const hoverImageUrls = getStorageUrl(collection, product.pattern, product.sku, hoverImageName);
+    const hoverImageUrls = getStorageUrl(folder, product.pattern, product.sku, hoverImageName);
 
     return {
         mainImage: full ? mainImageUrls.full : mainImageUrls.thumbnail,

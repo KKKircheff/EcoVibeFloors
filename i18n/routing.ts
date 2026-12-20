@@ -6,6 +6,7 @@ export type PathNames =
     | '/contact'
     | '/blog'
     | '/oak'
+    | '/parquet'
     | '/custom-oak'
     | '/hybrid-wood'
     | '/vinyl'
@@ -40,8 +41,8 @@ export const navRoutes: NavRoute[] = [
         visible: true,
         submenu: [
             {
-                name: 'Premium Oak',
-                path: '/oak',
+                name: 'Parquet',
+                path: '/parquet',
                 icon: '',
                 visible: true,
             },

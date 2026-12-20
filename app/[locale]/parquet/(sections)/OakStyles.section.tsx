@@ -16,7 +16,7 @@ export async function OakStyles() {
             mainImage: '/images/oak/treatments/natural.webp',
             hoverImage: '/images/oak/treatments/medium-brown.webp',
             imageAlt: t('plank.title'),
-            navigationUrl: '/oak/plank'
+            navigationUrl: '/parquet/plank'
         },
         {
             title: t('herringbone.title'),
@@ -25,7 +25,7 @@ export async function OakStyles() {
             mainImage: '/images/oak/treatments/smokey.webp',
             hoverImage: '/images/oak/treatments/greywash.webp',
             imageAlt: t('herringbone.title'),
-            navigationUrl: '/oak/herringbone'
+            navigationUrl: '/parquet/herringbone'
         }
     ];
 

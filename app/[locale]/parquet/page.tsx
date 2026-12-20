@@ -24,14 +24,12 @@ interface OakPageProps {
 export async function generateMetadata({ params }: OakPageProps): Promise<Metadata> {
     const { locale } = await params;
 
+    const t = await getTranslations({ locale, namespace: 'oak' });
+
     return {
-        title: locale === 'en'
-            ? 'Natural Oak Parquet Collection | Premium Dutch Oak Flooring'
-            : 'Колекция натурален дъбов паркет | Премиум холандски дъб',
-        description: locale === 'en'
-            ? 'Discover our Natural Oak Parquet collection featuring premium engineered oak flooring with customizable finishing options. Dutch quality with 10-year warranty.'
-            : 'Открийте нашата колекция натурален дъбов паркет с премиум ламелен дъбов паркет и персонализируеми опции за довършителни работи. Холандско качество с 10-годишна гаранция.',
-        alternates: buildAlternates(locale, '/oak'),
+        title: t('metaTitle'),
+        description: t('metaDescription'),
+        alternates: buildAlternates(locale, '/parquet'),
     };
 }
 
@@ -42,12 +40,12 @@ export default async function OakPage({ params }: OakPageProps) {
     setRequestLocale(locale);
 
     const t = await getTranslations({ locale, namespace: 'breadcrumb' });
-    const tNavigation = await getTranslations({ locale, namespace: 'navigation' });
+    const tNames = await getTranslations({ locale, namespace: 'collections.names' });
 
     const breadcrumbItems = [
         { label: t('home'), href: '/' },
         { label: t('collections'), href: '/collections' },
-        { label: tNavigation('oak') }
+        { label: tNames('parquet') }
     ];
 
     return (

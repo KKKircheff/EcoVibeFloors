@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: TreatmentsPageProps): Promise
     return {
         title: t('pageTitle'),
         description: t('pageDescription'),
-        alternates: buildAlternates(locale, '/oak/treatments'),
+        alternates: buildAlternates(locale, '/parquet/treatments'),
     };
 }
 
@@ -58,7 +58,7 @@ export default async function OakTreatmentsPage({ params }: TreatmentsPageProps)
     const breadcrumbItems = [
         { label: tBreadcrumb('home'), href: '/' },
         { label: tBreadcrumb('collections'), href: '/collections' },
-        { label: t('oakCollection'), href: '/oak' },
+        { label: t('oakCollection'), href: '/parquet' },
         { label: t('pageTitle') },
     ];
 

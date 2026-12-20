@@ -54,8 +54,8 @@ const nextConfig: NextConfig = {
         },
         {
             source: '/:locale(en|bg)/collections/oak/:pattern/:slug',
-            destination: '/:locale/oak/:pattern/:slug',
-            permanent: true,
+            destination: '/:locale/parquet/:pattern/:slug',
+            statusCode: 301,
         },
         // Old pattern collection pages (without product slug)
         {
@@ -75,8 +75,19 @@ const nextConfig: NextConfig = {
         },
         {
             source: '/:locale(en|bg)/collections/oak/:pattern',
-            destination: '/:locale/oak/:pattern',
-            permanent: true,
+            destination: '/:locale/parquet/:pattern',
+            statusCode: 301,
+        },
+        // /oak became /parquet (DIG oak + Ter Hürne parquet). statusCode 301 on purpose: permanent: true sends 308.
+        {
+            source: '/:locale(en|bg)/oak',
+            destination: '/:locale/parquet',
+            statusCode: 301,
+        },
+        {
+            source: '/:locale(en|bg)/oak/:path*',
+            destination: '/:locale/parquet/:path*',
+            statusCode: 301,
         },
         // Old pattern names (fishbone, plank) -> collection landing page
         {

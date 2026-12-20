@@ -22,7 +22,7 @@ export function TreatmentSwatchGallery({ treatments, availableSlugs }: Treatment
         : treatments;
 
     const handleTreatmentClick = (slug: string) => {
-        router.push(`/oak/treatments/${slug}`);
+        router.push(`/parquet/treatments/${slug}`);
     };
 
     if (filteredTreatments.length === 0) {
@@ -132,7 +132,7 @@ export function TreatmentSwatchGallery({ treatments, availableSlugs }: Treatment
                             color: 'primary.dark',
                         }
                     }}
-                    onClick={() => router.push('/oak/treatments')}
+                    onClick={() => router.push('/parquet/treatments')}
                 >
                     {t('viewAllTreatments')}
                 </Typography>

@@ -40,8 +40,9 @@ async function getImageUrl(
         );
     }
 
+    // A DIG doc under /parquet may still be stored as 'oak' (images too) until the move script has run.
     const imageUrls = getStorageUrl(
-        collection,
+        collection === 'parquet' ? product.collection : collection,
         product.pattern,
         product.sku,
         imageName

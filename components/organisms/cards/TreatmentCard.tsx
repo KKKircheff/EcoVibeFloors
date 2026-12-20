@@ -26,7 +26,7 @@ export function TreatmentCard({ treatment }: TreatmentCardProps) {
     const imageUrl = treatment.images[0]; // Use first image from public folder
 
     const handleClick = () => {
-        router.push(`/oak/treatments/${treatment.slug}`);
+        router.push(`/parquet/treatments/${treatment.slug}`);
     };
 
     const handleMainImageLoad = () => {

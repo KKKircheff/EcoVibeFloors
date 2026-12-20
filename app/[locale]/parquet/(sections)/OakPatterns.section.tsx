@@ -7,9 +7,9 @@ export async function OakPatterns() {
     const t = await getTranslations('oak.patterns');
 
     // Get images from product data by SKU
-    const plankImages = await getStyleCardImages('oak', 'DIG-A0002269', 1, 5);
-    const herringboneImages = await getStyleCardImages('oak', 'DIG-A0002129', 1, 3);
-    const chevronImages = await getStyleCardImages('oak', 'DIG-A0002143', 0, 1);
+    const plankImages = await getStyleCardImages('parquet', 'DIG-A0002269', 1, 5);
+    const herringboneImages = await getStyleCardImages('parquet', 'DIG-A0002129', 1, 3);
+    const chevronImages = await getStyleCardImages('parquet', 'DIG-A0002143', 0, 1);
 
     const stylesConfig = [
         {
@@ -19,7 +19,7 @@ export async function OakPatterns() {
             mainImage: plankImages.mainImage,
             hoverImage: plankImages.hoverImage,
             imageAlt: t('plank.title'),
-            navigationUrl: '/oak/plank'
+            navigationUrl: '/parquet/plank'
         },
         {
             title: t('herringbone.title'),
@@ -28,7 +28,7 @@ export async function OakPatterns() {
             mainImage: herringboneImages.mainImage,
             hoverImage: herringboneImages.hoverImage,
             imageAlt: t('herringbone.title'),
-            navigationUrl: '/oak/herringbone'
+            navigationUrl: '/parquet/herringbone'
         },
         {
             title: t('chevron.title'),
@@ -37,7 +37,7 @@ export async function OakPatterns() {
             mainImage: chevronImages.mainImage,
             hoverImage: chevronImages.hoverImage,
             imageAlt: t('chevron.title'),
-            navigationUrl: '/oak/chevron'
+            navigationUrl: '/parquet/chevron'
         }
     ];
 

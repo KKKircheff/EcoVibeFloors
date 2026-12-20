@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: TreatmentDetailPageProps): Pr
     const ogImageUrl = treatment.images[0];
 
     // Build canonical URL
-    const canonicalUrl = `https://ecovibefloors.com/${locale}/oak/treatments/${treatment.slug}`;
+    const canonicalUrl = `https://ecovibefloors.com/${locale}/parquet/treatments/${treatment.slug}`;
 
     return {
         title: localizedContent.seo.title,
@@ -115,8 +115,8 @@ export default async function TreatmentDetailPage({ params }: TreatmentDetailPag
     const breadcrumbItems = [
         { label: tBreadcrumb('home'), href: '/' },
         { label: tBreadcrumb('collections'), href: '/collections' },
-        { label: t('oakCollection'), href: '/oak' },
-        { label: t('pageTitle'), href: '/oak/treatments' },
+        { label: t('oakCollection'), href: '/parquet' },
+        { label: t('pageTitle'), href: '/parquet/treatments' },
         { label: localizedContent.name },
     ];
 

@@ -147,7 +147,8 @@
     "LVT": "LVT floors",
     "Dureco": "Dureco",
     "Wall_Panels": "Wall panels",
-    "Divisio": "Divisio"
+    "Divisio": "Divisio",
+    "Parquet": "Parquet"
   },
   "breadcrumb": {
     "home": "Home",
@@ -1262,7 +1263,7 @@
   },
   "oak": {
     "pageTitle": "Natural Oak Parquet Sofia, Plovdiv, Varna, Burgas - Dutch Quality",
-    "title": "Natural Oak Parquet",
+    "title": "Natural wood parquet – German and Dutch",
     "collection": "Oak Collection",
     "finished": "Finished",
     "unfinished": "Unfinished",
@@ -1271,8 +1272,8 @@
     "treatmentsDescription": "Customize your oak flooring with professional color treatments. Each treatment enhances the natural beauty of the wood while providing durable protection.",
     "viewAllTreatments": "View All Treatments →",
     "hero": {
-      "title": "Natural Oak Parquet",
-      "subtitle": "Premium Dutch oak flooring with customizable finishing options for the Bulgarian market"
+      "title": "Natural wood parquet – German and Dutch",
+      "subtitle": "Oak, ash, beech and walnut. Natural wood parquet from Ter Hürne and Dutch Interior Group."
     },
     "overview": {
       "title": "Authentic Oak Flooring Excellence",
@@ -1349,7 +1350,9 @@
       "title": "Create Your Perfect Oak Floor",
       "content": "Discover the possibilities of natural oak flooring with customizable finishes. Our experts are ready to help you select the perfect combination.",
       "cta": "Contact us today for samples and consultation"
-    }
+    },
+    "metaTitle": "Natural wood parquet – German and Dutch | Eco Vibe Floors",
+    "metaDescription": "Natural wood parquet in oak, ash, beech and walnut. German Ter Hürne parquet and Dutch oak parquet from Dutch Interior Group, imported for Bulgaria."
   },
   "oakFlooring": {
     "pageTitle": "3-Layer Oak Flooring Sofia, Plovdiv, Varna, Burgas | Dutch Quality",
@@ -1768,7 +1771,7 @@
   "oakTreatments": {
     "pageTitle": "Oak Color Treatments",
     "pageDescription": "Explore our premium Dutch color treatments for oak parquet flooring. 11 professional finishes that enhance natural wood beauty with superior protection.",
-    "oakCollection": "Oak Parquet",
+    "oakCollection": "Parquet",
     "noTreatmentsFound": "No treatments found",
     "category": "Category",
     "categories": {

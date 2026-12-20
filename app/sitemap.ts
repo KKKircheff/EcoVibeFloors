@@ -5,7 +5,7 @@ import {getAllTreatments} from '@/utils/treatments';
 import {getAllBlogPosts} from '@/lib/firebase/blog';
 import {getAllAuthorSlugs} from '@/lib/authors/authors';
 import {routing} from '@/i18n/routing';
-import {CATALOGUE_COLLECTIONS} from '@/lib/products/catalogue';
+import {CATALOGUE_COLLECTIONS, isParquetPattern, isParquetSource, toRouteCollection} from '@/lib/products/catalogue';
 
 /**
  * Dynamic sitemap generator for EcoVibeFloors
@@ -34,7 +34,7 @@ function getCollectionLastModified(collection: string): Date {
     // Map collection route names to their source filenames in collections/
     const fileMap: Record<string, string> = {
         'hybrid-wood': 'hy-wood',
-        'oak': 'oak',
+        'parquet': 'oak',
         'click-vinyl': 'click-vinyl',
         'glue-down-vinyl': 'glue-down-vinyl',
         'dig-oak-treatments': 'dig-oak-treatments',
@@ -68,7 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const staticRoutes = [
         {path: '/'},
         {path: '/collections'},
-        {path: '/oak'},
+        {path: '/parquet'},
         {path: '/hybrid-wood'},
         {path: '/click-vinyl'},
         {path: '/glue-down-vinyl'},
@@ -77,8 +77,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         {path: '/hybrid-wood/what-is-hybrid-wood'},
         {path: '/click-vinyl/what-is-click-vinyl'},
         {path: '/glue-down-vinyl/what-is-glue-down-vinyl'},
-        {path: '/oak/what-is-oak-flooring'},
-        {path: '/oak/treatments'},
+        {path: '/parquet/what-is-oak-flooring'},
+        {path: '/parquet/treatments'},
         {path: '/terms-of-service'},
         {path: '/privacy-policy'},
         {path: '/gdpr'},
@@ -130,10 +130,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         const collectionLastModCache = new Map<string, Date>();
 
         allProducts.forEach((product) => {
+            // The parquet route is closed to its 3 patterns, so a stray pattern never reaches the sitemap.
+            if (isParquetSource(product.collection) && !isParquetPattern(product.pattern)) return;
             // Use collection-specific routes instead of /collections/
             // Note: Oak collection uses [sku] parameter name but slug values
-            const productPath = `/${product.collection}/${product.pattern}/${product.slug}`;
-            const patternPath = `/${product.collection}/${product.pattern}`;
+            // Old 'oak' docs (DIG) live under /parquet until the move script has run.
+            const routeCollection = toRouteCollection(product.collection);
+            const productPath = `/${routeCollection}/${product.pattern}/${product.slug}`;
+            const patternPath = `/${routeCollection}/${product.pattern}`;
 
             // Get or cache the collection's last modified date
             if (!collectionLastModCache.has(product.collection)) {
@@ -184,7 +188,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         const treatmentsLastMod = getCollectionLastModified('dig-oak-treatments');
 
         treatments.forEach((treatment) => {
-            const treatmentPath = `/oak/treatments/${treatment.slug}`;
+            const treatmentPath = `/parquet/treatments/${treatment.slug}`;
 
             locales.forEach((locale) => {
                 sitemapEntries.push({

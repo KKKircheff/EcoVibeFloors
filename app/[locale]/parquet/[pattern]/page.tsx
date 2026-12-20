@@ -7,14 +7,14 @@ import type { Metadata } from 'next';
 import PageLayoutContainer from '@/components/layout/PageLayoutContainer';
 import Footer from '@/components/organisms/footer/Footer';
 import Breadcrumb from '@/components/molecules/breadcrumb/Breadcrumb';
-import { isValidPattern, ProductPattern } from '@/types/products';
+import { isParquetPattern, PARQUET_PATTERNS } from '@/lib/products/catalogue';
 import { routing } from '@/i18n/routing';
 import { Messages } from '@/global';
 import { ProductGrid } from '@/components/organisms/grids/ProductGrid';
 import { buildAlternates } from '@/lib/seo';
 import { getProductsByCollectionAndPattern } from '@/lib/firebase/admin-products';
 
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 interface PatternPageProps {
     params: Promise<{
@@ -24,7 +24,7 @@ interface PatternPageProps {
 }
 
 export async function generateStaticParams() {
-    const patterns: ProductPattern[] = ['plank', 'herringbone'];
+    const patterns = PARQUET_PATTERNS;
 
     const params = [];
     for (const pattern of patterns) {
@@ -42,7 +42,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PatternPageProps): Promise<Metadata> {
     const { locale, pattern } = await params;
 
-    if (!isValidPattern(pattern)) {
+    if (!isParquetPattern(pattern)) {
         return {};
     }
 
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: PatternPageProps): Promise<Me
         description: tPatterns(patternDescKey, {
             defaultValue: `Browse our Oak collection in ${patternName} pattern.`
         }),
-        alternates: buildAlternates(locale, `/oak/${pattern}`),
+        alternates: buildAlternates(locale, `/parquet/${pattern}`),
     };
 }
 
@@ -69,7 +69,7 @@ export default async function OakPatternPage({ params }: PatternPageProps) {
     setRequestLocale(locale);
 
     // Validate pattern
-    if (!isValidPattern(pattern)) {
+    if (!isParquetPattern(pattern)) {
         notFound();
     }
 
@@ -77,9 +77,16 @@ export default async function OakPatternPage({ params }: PatternPageProps) {
     const tPatterns = await getTranslations('patterns');
     const tProducts = await getTranslations('products');
     const tBreadcrumb = await getTranslations('breadcrumb');
-    const tNavigation = await getTranslations('navigation');
+    const tNames = await getTranslations('collections.names');
 
-    const products = await getProductsByCollectionAndPattern('oak', pattern);
+    // DIG first in the order the page always had, then Ter Hürne sorted by name.
+    const found = await getProductsByCollectionAndPattern('parquet', pattern);
+    const products = [
+        ...found.filter((p) => p.brand !== 'ter-hurne'),
+        ...found
+            .filter((p) => p.brand === 'ter-hurne')
+            .sort((a, b) => a.i18n[locale as 'bg' | 'en'].name.localeCompare(b.i18n[locale as 'bg' | 'en'].name)),
+    ];
 
     const patternKey = pattern as keyof Messages['patterns'];
     const patternDescKey = `${pattern}Description` as keyof Messages['patterns'];
@@ -87,7 +94,7 @@ export default async function OakPatternPage({ params }: PatternPageProps) {
     const breadcrumbItems = [
         { label: tBreadcrumb('home'), href: '/' },
         { label: tBreadcrumb('collections'), href: '/collections' },
-        { label: tNavigation('oak'), href: '/oak' },
+        { label: tNames('parquet'), href: '/parquet' },
         { label: tPatterns(patternKey) },
     ];
 

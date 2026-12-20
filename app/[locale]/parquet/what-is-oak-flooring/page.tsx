@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: OakFlooringPageProps) {
     return {
         title: t('pageTitle'),
         description: t('hero.subtitle'),
-        alternates: buildAlternates(locale, '/oak/what-is-oak-flooring'),
+        alternates: buildAlternates(locale, '/parquet/what-is-oak-flooring'),
     };
 }
 
@@ -47,7 +47,7 @@ export default async function OakFlooringPage({ params }: OakFlooringPageProps) 
     const breadcrumbItems = [
         { label: t('home'), href: '/' },
         { label: t('collections'), href: '/collections' },
-        { label: tCollections('oak'), href: '/oak' },
+        { label: tCollections('parquet'), href: '/parquet' },
         { label: 'What is 3-Layer Oak Flooring?' }
     ];
 

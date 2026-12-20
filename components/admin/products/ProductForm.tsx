@@ -249,7 +249,7 @@ function formValuesToProduct(values: ProductFormValues, isEdit: boolean): Omit<P
 const defaultValues: ProductFormValues = {
     sku: '',
     slug: '',
-    collection: 'oak',
+    collection: 'parquet',
     pattern: 'plank',
     installationSystem: 'glue',
     price: 0,
