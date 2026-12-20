@@ -22,7 +22,7 @@ import { CloseOutlined as CloseIcon, ContentCopyOutlined as CopyIcon } from '@mu
 import { useTranslations } from 'next-intl';
 import { ProductsDB } from '@/lib/firebase/db';
 import { Product } from '@/types';
-import { getStorageUrl } from '@/lib/utils/getStorageUrl';
+import { getStorageUrl, toStorageCollection } from '@/lib/utils/getStorageUrl';
 
 interface StorageImagePickerProps {
     open: boolean;
@@ -34,16 +34,16 @@ const COLLECTIONS = [
     { id: 'hybrid-wood', label: 'Hybrid Wood' },
     { id: 'click-vinyl', label: 'Click Vinyl' },
     { id: 'glue-down-vinyl', label: 'Glue-Down Vinyl' },
+    { id: 'parquet', label: 'Parquet' },
+    { id: 'spc', label: 'SPC' },
+    { id: 'lvt', label: 'LVT' },
+    { id: 'dureco', label: 'Dureco' },
+    { id: 'wall-panels', label: 'Wall Panels' },
+    { id: 'room-divider', label: 'Room Dividers' },
 ] as const;
 
-// Mirror the mapping from getStorageUrl.ts
-const STORAGE_COLLECTION_MAP: Record<string, string> = {
-    'hybrid-wood': 'hy-wood',
-};
-
 function getStoragePath(collection: string, pattern: string, sku: string, imageName: string): string {
-    const storageCollection = STORAGE_COLLECTION_MAP[collection] || collection;
-    return `products/${storageCollection}/${pattern}/${sku}/full/${imageName}`;
+    return `products/${toStorageCollection(collection)}/${pattern}/${sku}/full/${imageName}`;
 }
 
 interface SelectedImage {

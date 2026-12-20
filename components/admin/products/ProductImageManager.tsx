@@ -25,15 +25,7 @@ import Tooltip from '@mui/material/Tooltip';
 import { ref, uploadBytesResumable, getDownloadURL, deleteObject } from 'firebase/storage';
 import { useTranslations } from 'next-intl';
 import { storage } from '@/lib/firebase';
-import { getStorageUrl } from '@/lib/utils/getStorageUrl';
-
-// Mirrors the mapping in getStorageUrl — keeps upload/delete paths consistent with public site
-const storageCollectionMap: Record<string, string> = {
-    'hybrid-wood': 'hy-wood',
-};
-function toStoragePath(collection: string) {
-    return storageCollectionMap[collection] ?? collection;
-}
+import { getStorageUrl, toStorageCollection } from '@/lib/utils/getStorageUrl';
 
 interface ProductImageManagerProps {
     collection: string;
@@ -86,7 +78,7 @@ export function ProductImageManager({
         for (let i = 0; i < files.length; i++) {
             const file = files[i];
             const filename = file.name;
-            const storagePath = `products/${toStoragePath(collection)}/${pattern}/${sku}/full/${filename}`;
+            const storagePath = `products/${toStorageCollection(collection)}/${pattern}/${sku}/full/${filename}`;
             const storageRef = ref(storage, storagePath);
 
             await new Promise<void>((resolve, reject) => {
@@ -119,7 +111,7 @@ export function ProductImageManager({
 
     const handleDelete = async (index: number) => {
         const filename = images[index];
-        const storagePath = `products/${toStoragePath(collection)}/${pattern}/${sku}/full/${filename}`;
+        const storagePath = `products/${toStorageCollection(collection)}/${pattern}/${sku}/full/${filename}`;
         try {
             await deleteObject(ref(storage, storagePath));
         } catch {

@@ -9,6 +9,16 @@ export function getFirebaseStorageUrl(path: string): string {
     return `https://firebasestorage.googleapis.com/v0/b/${FIREBASE_STORAGE_BUCKET}/o/${encodedPath}?alt=media`;
 }
 
+// Firestore stores 'hybrid-wood' but the Storage folder is 'hy-wood'. New collections map 1:1.
+// Pure on purpose: admin client components share it, so upload paths match the public site.
+const STORAGE_COLLECTION_MAP: Record<string, string> = {
+    'hybrid-wood': 'hy-wood',
+};
+
+export function toStorageCollection(collection: string): string {
+    return STORAGE_COLLECTION_MAP[collection] ?? collection;
+}
+
 /**
  * Generates Firebase Storage URLs for product images
  * @param collection - Product collection name
@@ -23,14 +33,7 @@ export function getStorageUrl(
     sku: string,
     imageName: string
 ): { full: string; thumbnail: string } {
-    // Map frontend collection names to Firebase Storage paths
-    // This handles cases where the collection identifier differs from the storage path
-    const storageCollectionMap: Record<string, string> = {
-        'hybrid-wood': 'hy-wood', // Frontend uses 'hybrid-wood', storage uses 'hy-wood'
-    };
-
-    // Use mapped path if exists, otherwise use collection name as-is
-    const storagePath = storageCollectionMap[collection] || collection;
+    const storagePath = toStorageCollection(collection);
 
     const fullPath = `products/${storagePath}/${pattern}/${sku}/full/${imageName}`;
     const thumbnailPath = `products/${storagePath}/${pattern}/${sku}/thumbnail/${imageName}`;

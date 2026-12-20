@@ -5,7 +5,9 @@ import { useForm, SubmitHandler } from 'react-hook-form';
 import { Stack, Button, Alert, CircularProgress, Divider } from '@mui/material';
 import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
+import { deleteField } from 'firebase/firestore';
 import { ProductFormBasicSection } from './ProductFormBasicSection';
+import { ProductFormCatalogueSection } from './ProductFormCatalogueSection';
 import { ProductFormLocalizedSection } from './ProductFormLocalizedSection';
 import { ProductFormSpecsSection } from './ProductFormSpecsSection';
 import { ProductImageManager } from './ProductImageManager';
@@ -20,9 +22,17 @@ export interface ProductFormValues {
     slug: string;
     collection: string;
     pattern: string;
-    installationSystem: 'click' | 'glue' | 'glue-down';
+    installationSystem: 'click' | 'glue' | 'glue-down' | 'mounted';
     price: number;
     status: 'draft' | 'published' | 'archived';
+
+    // Catalogue fields: '' = not set
+    brand: string;
+    productLine: string;
+    series: string;
+    designFamily: string;
+    origin: string;
+    priceUnit: string;
 
     // Localized content
     i18n: {
@@ -84,6 +94,12 @@ function productToFormValues(product: Product): ProductFormValues {
         installationSystem: product.installationSystem ?? 'click',
         price: product.price ?? 0,
         status: (product.metadata?.status as ProductFormValues['status']) ?? 'published',
+        brand: product.brand ?? '',
+        productLine: product.productLine ?? '',
+        series: product.series ?? '',
+        designFamily: product.designFamily ?? '',
+        origin: product.origin ?? '',
+        priceUnit: product.priceUnit ?? '',
         i18n: {
             bg: {
                 name: product.i18n?.bg?.name ?? '',
@@ -157,7 +173,20 @@ function productToFormValues(product: Product): ProductFormValues {
     };
 }
 
-function formValuesToProduct(values: ProductFormValues): Omit<Product, 'id' | 'createdAt' | 'updatedAt'> {
+const CATALOGUE_KEYS = ['brand', 'productLine', 'series', 'designFamily', 'origin', 'priceUnit'] as const;
+
+// Empty catalogue field: omit on create; on edit use deleteField(), because ProductsDB.update
+// uses updateDoc, which keeps omitted fields — "Not set" must really clear a stored value.
+function catalogueFields(values: ProductFormValues, isEdit: boolean): Partial<Product> {
+    const out: Record<string, unknown> = {};
+    for (const key of CATALOGUE_KEYS) {
+        if (values[key] !== '') out[key] = values[key];
+        else if (isEdit) out[key] = deleteField();
+    }
+    return out as Partial<Product>;
+}
+
+function formValuesToProduct(values: ProductFormValues, isEdit: boolean): Omit<Product, 'id' | 'createdAt' | 'updatedAt'> {
     const { specifications: s } = values;
 
     // Strip empty strings from spec objects so Firestore stays clean
@@ -171,6 +200,7 @@ function formValuesToProduct(values: ProductFormValues): Omit<Product, 'id' | 'c
         pattern: values.pattern as Product['pattern'],
         installationSystem: values.installationSystem,
         price: Number(values.price),
+        ...catalogueFields(values, isEdit),
         imageAlt: { en: '', bg: '' },
         i18n: {
             bg: {
@@ -224,6 +254,12 @@ const defaultValues: ProductFormValues = {
     installationSystem: 'glue',
     price: 0,
     status: 'draft',
+    brand: '',
+    productLine: '',
+    series: '',
+    designFamily: '',
+    origin: '',
+    priceUnit: '',
     i18n: {
         bg: { name: '', description: '', features: [], seo: { title: '', description: '', keywords: [] } },
         en: { name: '', description: '', features: [], seo: { title: '', description: '', keywords: [] } },
@@ -273,7 +309,7 @@ export function ProductForm({ initialProduct, onSaveSuccess }: ProductFormProps)
         setSaveError(null);
         setSaveSuccess(false);
 
-        const productData = formValuesToProduct(values);
+        const productData = formValuesToProduct(values, isEdit);
 
         // Document ID = slug for O(1) public page lookups
         let result;
@@ -310,6 +346,10 @@ export function ProductForm({ initialProduct, onSaveSuccess }: ProductFormProps)
             {saveError && <Alert severity="error">{saveError}</Alert>}
 
             <ProductFormBasicSection control={control} />
+
+            <Divider />
+
+            <ProductFormCatalogueSection control={control} />
 
             <Divider />
 

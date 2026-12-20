@@ -141,9 +141,18 @@ export interface Product {
     slug: string;
     collection: string; // Product collection/line (e.g., "hybrid-wood", "oak")
     pattern: ProductPattern; // Flooring pattern/style
-    installationSystem: 'click' | 'glue' | 'glue-down';
+    installationSystem: 'click' | 'glue' | 'glue-down' | 'mounted';
     price: number;
     gtin?: string | number;
+
+    // Catalogue fields (Ter Hürne range). All optional so existing products stay valid.
+    brand?: ProductBrand;
+    productLine?: string; // e.g. "soya-1", "silentdesign", "livingwall"
+    series?: string; // e.g. "pro", "comfort", "solid"
+    designFamily?: string; // Links LVT and SPC versions of the same design, e.g. "stone-tunis"
+    origin?: ProductOrigin;
+    priceUnit?: PriceUnit; // Missing means 'm2'
+    stock?: ProductStock; // Scraped later; display decided later
     productieId?: string; // DIG Productie number (e.g., "A0000449")
     categories?: string; // CSV categories field
 
@@ -203,7 +212,7 @@ export interface ProductCollection {
         imagePathPattern?: string;
         // Vinyl-specific metadata fields
         vinylType?: string;
-        installationSystem?: 'click' | 'glue' | 'glue-down';
+        installationSystem?: 'click' | 'glue' | 'glue-down' | 'mounted';
     };
     products: Product[]; // Array format for optimal performance
 }
@@ -234,9 +243,38 @@ export interface CollectionInfo {
 // Utility Types
 // ============================================================================
 
-export type CollectionType = 'hybrid-wood' | 'glue-down-vinyl' | 'click-vinyl' | 'oak' | 'hy-wood';
+export type CollectionType =
+    | 'hybrid-wood'
+    | 'glue-down-vinyl'
+    | 'click-vinyl'
+    | 'oak'
+    | 'hy-wood'
+    | 'parquet'
+    | 'spc'
+    | 'lvt'
+    | 'dureco'
+    | 'wall-panels'
+    | 'room-divider';
+
+export type ProductBrand = 'ter-hurne' | 'dig' | 'hywood' | 'floer';
+export type ProductOrigin = 'nl' | 'de';
+export type PriceUnit = 'm2' | 'piece' | 'pack';
+export interface ProductStock {
+    status: string;
+    units?: number;
+    checkedAt: string;
+}
+
+/** Products without a price unit are sold per m² (all products before the Ter Hürne range). */
+export function getPriceUnit(product: Pick<Product, 'priceUnit'>): PriceUnit {
+    return product.priceUnit ?? 'm2';
+}
 
 export type ProductPattern =
+    // Ter Hürne range patterns
+    | 'tile'
+    | 'panel'
+    | 'slat'
     // Hybrid Wood patterns (hy-wood collection)
     | 'classic-evo'
     | 'noblessse-evo'
@@ -271,6 +309,9 @@ export function isValidLocale(locale: string): locale is Locale {
     return locale === 'bg' || locale === 'en';
 }
 
+// Route guard for the live public pattern pages. The list is deliberately NOT widened with
+// tile/panel/slat: it would turn URLs like /oak/tile from 404 into empty pages.
+// New patterns join here when their routes exist (step 4).
 export function isValidPattern(pattern: string): pattern is ProductPattern {
     return [
         // Hy-Wood patterns
@@ -300,7 +341,18 @@ export function isValidPattern(pattern: string): pattern is ProductPattern {
 }
 
 export function isValidCollection(collection: string): collection is CollectionType {
-    return ['hybrid-wood', 'glue-down-vinyl', 'click-vinyl', 'oak'].includes(collection);
+    return [
+        'hybrid-wood',
+        'glue-down-vinyl',
+        'click-vinyl',
+        'oak',
+        'parquet',
+        'spc',
+        'lvt',
+        'dureco',
+        'wall-panels',
+        'room-divider',
+    ].includes(collection);
 }
 
 export function isValidImageSize(size: string): size is ImageSize {

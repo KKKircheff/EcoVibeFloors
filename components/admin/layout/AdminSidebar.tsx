@@ -17,6 +17,7 @@ import {
     PeopleOutlined as CrmIcon,
     DashboardOutlined as DashboardIcon,
     HomeOutlined as HomeIcon,
+    EuroOutlined as PricingIcon,
 } from '@mui/icons-material';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
@@ -34,6 +35,7 @@ export function AdminSidebar() {
         { label: t('sidebar.dashboard'), icon: <DashboardIcon />, href: '/admin' as const, exact: true },
         { label: t('sidebar.products'), icon: <ProductsIcon />, href: '/admin/products' },
         { label: t('sidebar.blog'), icon: <BlogIcon />, href: '/admin/blog' },
+        { label: t('sidebar.pricing'), icon: <PricingIcon />, href: '/admin/pricing' },
         { label: t('sidebar.crm'), icon: <CrmIcon />, href: '/admin/crm', disabled: true },
     ];
 

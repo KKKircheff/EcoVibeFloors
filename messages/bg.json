@@ -337,6 +337,12 @@
       "click-vinyl": "Клик винил",
       "glueDownVinyl": "Винил фиксиран монтаж",
       "glue-down-vinyl": "Винил фиксиран монтаж",
+      "parquet": "Паркети",
+      "spc": "SPC подове",
+      "lvt": "LVT подове",
+      "dureco": "Dureco",
+      "wall-panels": "Стенни панели",
+      "room-divider": "Divisio",
       "vinyl": "Винилови подови настилки",
       "customOak": "Премиум дъбов паркет по поръчка",
       "solid": "Масив",
@@ -404,12 +410,16 @@
     "hongaarse-punt": "Шеврон класически стил",
     "hongaarsePuntDescription": "Елегантна шарка Шеврон създаващ изискано визуално движение и вечна привлекателност.",
     "landhuis": "Прованс чар",
-    "landhuisDescription": "Търговски клас винилови подове с автентични дървесни текстури и превъзходна издръжливост за зони с висок трафик."
+    "landhuisDescription": "Търговски клас винилови подове с автентични дървесни текстури и превъзходна издръжливост за зони с висок трафик.",
+    "tile": "Плочи",
+    "panel": "Панели",
+    "slat": "Ламели"
   },
   "installationSystems": {
     "click": "Клик система",
     "glue": "Лепене",
-    "glue-down": "Лепене"
+    "glue-down": "Лепене",
+    "mounted": "Монтаж на стена"
   },
   "products": {
     "filterBy": "Филтрирай по",
@@ -1823,6 +1833,7 @@
       "dashboard": "Табло",
       "products": "Продукти",
       "blog": "Блог",
+      "pricing": "Цени",
       "crm": "CRM",
       "comingSoon": "Очаквайте скоро",
       "backToSite": "Към сайта"
@@ -1832,6 +1843,46 @@
     },
     "guard": {
       "redirecting": "Пренасочване..."
+    },
+    "pricing": {
+      "title": "Цени",
+      "settingsTitle": "Настройки на цените",
+      "surchargePct": "Добавка (%)",
+      "surchargeHelp": "Добавя се към покупната цена",
+      "vatPct": "ДДС (%)",
+      "defaultMargin": "Надценка по подразбиране (×)",
+      "marginHelp": "От 1 до 10. Пример: 1.5",
+      "transportM2": "Транспорт на м² (€)",
+      "transportPiece": "Транспорт на брой (€)",
+      "transportPack": "Транспорт на пакет (€)",
+      "categoryMargins": "Надценка по колекция (по избор)",
+      "marginBlank": "Празно = надценка по подразбиране",
+      "save": "Запази настройките",
+      "saved": "Настройките са запазени",
+      "invalid": "Проверете стойностите: добавка и ДДС 0–100, надценки 1–10, транспорт 0 или повече.",
+      "costsTitle": "Продукти с покупна цена",
+      "empty": "Все още няма покупни цени. Цените се показват тук, когато продуктите имат запис за себестойност.",
+      "colProduct": "Продукт",
+      "colSku": "Артикул",
+      "colUnit": "Мярка",
+      "colNet": "Нето (покупна)",
+      "colRrp": "Препоръчителна цена",
+      "colCurrent": "Текуща цена",
+      "colCalculated": "Изчислена цена",
+      "noProduct": "няма продукт",
+      "rrpWarning": "Цената в магазина е с над 10% над препоръчителната (с ДДС)",
+      "recalculate": "Преизчисли цените",
+      "confirmTitle": "Да се преизчислят ли цените?",
+      "confirmText": "Това променя цената в магазина на {count} продукта. Посетителите ще видят новите цени.",
+      "confirm": "Преизчисли",
+      "cancel": "Отказ",
+      "recalculated": "Обновени цени: {count}",
+      "errors": {
+        "forbidden": "Нямате достъп до цените.",
+        "unauthorized": "Моля, влезте отново.",
+        "invalid": "Стойностите не са валидни.",
+        "server_error": "Нещо се обърка. Опитайте отново."
+      }
     },
     "login": {
       "title": "EcoVibe Админ",
@@ -1886,6 +1937,32 @@
       "pattern": "Модел",
       "patternRequired": "Моделът е задължителен",
       "installationSystem": "Система за монтаж",
+      "catalogue": "Каталог",
+      "brand": "Марка",
+      "productLine": "Продуктова линия",
+      "productLineHelp": "напр. soya-1, silentdesign, livingwall",
+      "series": "Серия",
+      "seriesHelp": "напр. pro, comfort, solid",
+      "designFamily": "Фамилия дизайн",
+      "designFamilyHelp": "Свързва LVT и SPC версии на един дизайн, напр. stone-tunis",
+      "origin": "Произход",
+      "priceUnit": "Мерна единица за цена",
+      "notSet": "Не е зададено",
+      "brands": {
+        "terHurne": "Ter Hürne",
+        "dig": "Dutch Interior Group",
+        "hywood": "Hy-Wood",
+        "floer": "Floer"
+      },
+      "origins": {
+        "nl": "Нидерландия",
+        "de": "Германия"
+      },
+      "priceUnits": {
+        "m2": "на м²",
+        "piece": "на брой",
+        "pack": "на пакет"
+      },
       "price": "Цена (Евро за м²)",
       "priceRequired": "Цената е задължителна",
       "pricePositive": "Цената трябва да е положителна",
@@ -1894,12 +1971,19 @@
         "oak": "Дъб",
         "hyWood": "Hy-Wood",
         "clickVinyl": "Click Vinyl",
-        "glueDownVinyl": "Glue-Down Vinyl"
+        "glueDownVinyl": "Glue-Down Vinyl",
+        "parquet": "Паркет",
+        "spc": "SPC",
+        "lvt": "LVT",
+        "dureco": "Dureco",
+        "wallPanels": "Стенни панели",
+        "roomDivider": "Разделители на пространство"
       },
       "installationSystems": {
         "click": "Click",
         "glue": "Лепило",
-        "glueDown": "Glue-Down"
+        "glueDown": "Glue-Down",
+        "mounted": "Монтаж на стена"
       },
       "statuses": {
         "published": "Публикуван",

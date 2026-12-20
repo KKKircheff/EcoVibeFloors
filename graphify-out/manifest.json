@@ -675,8 +675,8 @@
     "semantic_hash": ""
   },
   "components/admin/blog/StorageImagePicker.tsx": {
-    "mtime": 1776407256.0503745,
-    "ast_hash": "ae2329dadef3754e49382ad5b5dbf90f",
+    "mtime": 1797760940.2306495,
+    "ast_hash": "7eacd8a2f7d273cd1fd589dc03550383",
     "semantic_hash": ""
   },
   "components/admin/layout/AdminAuthProvider.tsx": {
@@ -695,18 +695,18 @@
     "semantic_hash": ""
   },
   "components/admin/layout/AdminSidebar.tsx": {
-    "mtime": 1776407256.0559046,
-    "ast_hash": "4a1e2f7ba2b90d749d738fe3c34839be",
+    "mtime": 1797762394.8202164,
+    "ast_hash": "6307e39ac4a8845d1143476b792937c8",
     "semantic_hash": ""
   },
   "components/admin/products/ProductForm.tsx": {
-    "mtime": 1776004562.532834,
-    "ast_hash": "e828b995eb5c445bf710565ccf770f3a",
+    "mtime": 1797761148.5829792,
+    "ast_hash": "8a6bb42dcd913c29b49a6fa14bbd522b",
     "semantic_hash": ""
   },
   "components/admin/products/ProductFormBasicSection.tsx": {
-    "mtime": 1776007505.4563217,
-    "ast_hash": "96f93422f0b99ecdd980666785fb1bed",
+    "mtime": 1797760997.2730823,
+    "ast_hash": "6e2190c6e927d862e3d84884188fa436",
     "semantic_hash": ""
   },
   "components/admin/products/ProductFormLocalizedSection.tsx": {
@@ -720,13 +720,13 @@
     "semantic_hash": ""
   },
   "components/admin/products/ProductImageManager.tsx": {
-    "mtime": 1776003511.5381339,
-    "ast_hash": "2f3a01bd74688484916bf45405483b4b",
+    "mtime": 1797761024.063384,
+    "ast_hash": "b7b89020810968129c18eee9e5801ad5",
     "semantic_hash": ""
   },
   "components/admin/products/ProductsTable.tsx": {
-    "mtime": 1776007685.2329822,
-    "ast_hash": "5834846a7c1fcace272e9c87c026973b",
+    "mtime": 1797760954.7947907,
+    "ast_hash": "047828913d18ffcbebee647481d0ff00",
     "semantic_hash": ""
   },
   "components/atoms/blog/BlogCardExcerpt.tsx": {
@@ -1355,8 +1355,8 @@
     "semantic_hash": ""
   },
   "lib/utils/getStorageUrl.ts": {
-    "mtime": 1776407256.112597,
-    "ast_hash": "b408fcbd0605568badd923656d177012",
+    "mtime": 1797760901.4281058,
+    "ast_hash": "761dbbbb963906a2d6aa7dc13255337d",
     "semantic_hash": ""
   },
   "lib/utils/getStyleCardImages.ts": {
@@ -1415,13 +1415,13 @@
     "semantic_hash": ""
   },
   "types/product.schema.ts": {
-    "mtime": 1762510652.9473577,
-    "ast_hash": "97d477a1024ecb5fdee6b2e06fd6b7af",
+    "mtime": 1797760873.393211,
+    "ast_hash": "2f7841e8f06a0aef449a5fc4a9ffc23f",
     "semantic_hash": ""
   },
   "types/products.ts": {
-    "mtime": 1762150290.7396064,
-    "ast_hash": "4fff6983dcf46d6326a30cf0b0b0cea5",
+    "mtime": 1797760863.2591486,
+    "ast_hash": "7a7ba1d4ee2b68b650ab737630bfc780",
     "semantic_hash": ""
   },
   "types/treatments.ts": {
@@ -1592,6 +1592,51 @@
   "tmp/products-ter-heurne/images-1/06_Umowa-dotyczca-praw-do-uytkowania_PL-_02-2021_web.pdf": {
     "mtime": 1709561786.003,
     "ast_hash": "2f974a1db6f589ac5d90fb65d8bbe0db",
+    "semantic_hash": ""
+  },
+  "components/admin/products/ProductFormCatalogueSection.tsx": {
+    "mtime": 1797761051.3506942,
+    "ast_hash": "4de6ebfdc7aa49ccdb84f88bc266b1c9",
+    "semantic_hash": ""
+  },
+  "app/[locale]/admin/(protected)/pricing/actions.ts": {
+    "mtime": 1797762304.832594,
+    "ast_hash": "9a5c4b6d75ac9fe897c4bba6465ec336",
+    "semantic_hash": ""
+  },
+  "app/[locale]/admin/(protected)/pricing/page.tsx": {
+    "mtime": 1797762338.8278637,
+    "ast_hash": "87fc91566665714c81fd281f9f966dd8",
+    "semantic_hash": ""
+  },
+  "components/admin/pricing/PricingCostTable.tsx": {
+    "mtime": 1797762327.6998131,
+    "ast_hash": "8cc6a2636976c42e1d09f292e936f496",
+    "semantic_hash": ""
+  },
+  "components/admin/pricing/PricingSettingsForm.tsx": {
+    "mtime": 1797762315.5944035,
+    "ast_hash": "b7abcfcd43820378b1a9cd910aeabf71",
+    "semantic_hash": ""
+  },
+  "lib/pricing/admin-pricing.ts": {
+    "mtime": 1797762244.0130677,
+    "ast_hash": "9c8b3befbff1c92bb7347b9a6010d166",
+    "semantic_hash": ""
+  },
+  "lib/pricing/calculate.ts": {
+    "mtime": 1797762222.9174433,
+    "ast_hash": "655fa92081a65381fe03ea620e779a70",
+    "semantic_hash": ""
+  },
+  "lib/security/verify-admin-request.ts": {
+    "mtime": 1797762234.1701999,
+    "ast_hash": "d1c78b2330bd832a347280d5b6fff79d",
+    "semantic_hash": ""
+  },
+  "tmp/vibe/single-source/scratch/check-price.ts": {
+    "mtime": 1797762490.0526092,
+    "ast_hash": "4bce6a429523cf60fc34159edc935300",
     "semantic_hash": ""
   }
 }

@@ -142,10 +142,23 @@ export const ProductSchema = z.object({
     slug: z.string().min(1, 'Slug is required'),
     collection: z.string().min(1, 'Collection is required'),
     pattern: z.string().min(1, 'Pattern is required'),
-    installationSystem: z.enum(['click', 'glue', 'glue-down'], {
-        errorMap: () => ({ message: 'Installation system must be click, glue, or glue-down' })
+    installationSystem: z.enum(['click', 'glue', 'glue-down', 'mounted'], {
+        errorMap: () => ({ message: 'Installation system must be click, glue, glue-down, or mounted' })
     }),
     price: z.number().positive('Price must be positive'),
+
+    // Catalogue fields (Ter Hürne range), all optional
+    brand: z.enum(['ter-hurne', 'dig', 'hywood', 'floer']).optional(),
+    productLine: z.string().optional(),
+    series: z.string().optional(),
+    designFamily: z.string().optional(),
+    origin: z.enum(['nl', 'de']).optional(),
+    priceUnit: z.enum(['m2', 'piece', 'pack']).optional(),
+    stock: z.object({
+        status: z.string(),
+        units: z.number().optional(),
+        checkedAt: z.string(),
+    }).optional(),
 
     // Optional identifiers
     gtin: z.union([z.string(), z.number()]).optional(),

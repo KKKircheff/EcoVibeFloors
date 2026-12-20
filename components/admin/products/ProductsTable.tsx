@@ -60,6 +60,12 @@ const COLLECTION_LABELS: Record<string, string> = {
     'hybrid-wood': 'Hy-Wood',
     'click-vinyl': 'Click Vinyl',
     'glue-down-vinyl': 'Glue-Down Vinyl',
+    parquet: 'Parquet',
+    spc: 'SPC',
+    lvt: 'LVT',
+    dureco: 'Dureco',
+    'wall-panels': 'Wall Panels',
+    'room-divider': 'Room Dividers',
 };
 
 const STATUS_COLORS: Record<string, 'success' | 'warning' | 'default'> = {

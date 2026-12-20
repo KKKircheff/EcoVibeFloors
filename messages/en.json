@@ -338,6 +338,12 @@
       "click-vinyl": "Click Vinyl",
       "glueDownVinyl": "Glue-Down Vinyl",
       "glue-down-vinyl": "Glue-Down Vinyl",
+      "parquet": "Parquet",
+      "spc": "SPC Floors",
+      "lvt": "LVT Floors",
+      "dureco": "Dureco",
+      "wall-panels": "Wall Panels",
+      "room-divider": "Divisio",
       "vinyl": "Vinyl",
       "oak": "Natural Oak",
       "customOak": "Premium Oak",
@@ -406,12 +412,16 @@
     "hongaarse-punt": "Chevron Classic Style",
     "hongaarsePuntDescription": "Elegant diagonal herringbone pattern creating sophisticated visual movement and timeless appeal.",
     "landhuis": "Provance Charm",
-    "landhuisDescription": "Wide plank manor style with glue-down installation for maximum stability in high-traffic commercial environments."
+    "landhuisDescription": "Wide plank manor style with glue-down installation for maximum stability in high-traffic commercial environments.",
+    "tile": "Tiles",
+    "panel": "Panels",
+    "slat": "Slats"
   },
   "installationSystems": {
     "click": "Click System",
     "glue": "Glue-Down",
-    "glue-down": "Glue-Down"
+    "glue-down": "Glue-Down",
+    "mounted": "Wall-mounted"
   },
   "products": {
     "filterBy": "Filter by",
@@ -1865,6 +1875,7 @@
       "dashboard": "Dashboard",
       "products": "Products",
       "blog": "Blog",
+      "pricing": "Pricing",
       "crm": "CRM",
       "comingSoon": "Coming soon",
       "backToSite": "Back to site"
@@ -1874,6 +1885,46 @@
     },
     "guard": {
       "redirecting": "Redirecting..."
+    },
+    "pricing": {
+      "title": "Pricing",
+      "settingsTitle": "Price settings",
+      "surchargePct": "Surcharge (%)",
+      "surchargeHelp": "Added to the buying price",
+      "vatPct": "VAT (%)",
+      "defaultMargin": "Default margin (×)",
+      "marginHelp": "1 to 10. Example: 1.5",
+      "transportM2": "Transport per m² (€)",
+      "transportPiece": "Transport per piece (€)",
+      "transportPack": "Transport per pack (€)",
+      "categoryMargins": "Margin per collection (optional)",
+      "marginBlank": "Blank = default margin",
+      "save": "Save settings",
+      "saved": "Settings saved",
+      "invalid": "Check the values: surcharge and VAT 0–100, margins 1–10, transport 0 or more.",
+      "costsTitle": "Products with a buying price",
+      "empty": "No buying prices yet. Prices appear here when products have a cost entry.",
+      "colProduct": "Product",
+      "colSku": "SKU",
+      "colUnit": "Unit",
+      "colNet": "Net (buying)",
+      "colRrp": "RRP",
+      "colCurrent": "Current price",
+      "colCalculated": "Calculated price",
+      "noProduct": "no product",
+      "rrpWarning": "Shop price is more than 10% above RRP (incl. VAT)",
+      "recalculate": "Recalculate prices",
+      "confirmTitle": "Recalculate prices?",
+      "confirmText": "This changes the shop price of {count} products. Visitors will see the new prices.",
+      "confirm": "Recalculate",
+      "cancel": "Cancel",
+      "recalculated": "{count} prices updated",
+      "errors": {
+        "forbidden": "You do not have access to pricing.",
+        "unauthorized": "Please sign in again.",
+        "invalid": "The values are not valid.",
+        "server_error": "Something went wrong. Please try again."
+      }
     },
     "login": {
       "title": "EcoVibe Admin",
@@ -1928,6 +1979,32 @@
       "pattern": "Pattern",
       "patternRequired": "Pattern is required",
       "installationSystem": "Installation System",
+      "catalogue": "Catalogue",
+      "brand": "Brand",
+      "productLine": "Product line",
+      "productLineHelp": "e.g. soya-1, silentdesign, livingwall",
+      "series": "Series",
+      "seriesHelp": "e.g. pro, comfort, solid",
+      "designFamily": "Design family",
+      "designFamilyHelp": "Links LVT and SPC versions of one design, e.g. stone-tunis",
+      "origin": "Origin",
+      "priceUnit": "Price unit",
+      "notSet": "Not set",
+      "brands": {
+        "terHurne": "Ter Hürne",
+        "dig": "Dutch Interior Group",
+        "hywood": "Hy-Wood",
+        "floer": "Floer"
+      },
+      "origins": {
+        "nl": "Netherlands",
+        "de": "Germany"
+      },
+      "priceUnits": {
+        "m2": "per m²",
+        "piece": "per piece",
+        "pack": "per pack"
+      },
       "price": "Price (EUR per m²)",
       "priceRequired": "Price is required",
       "pricePositive": "Price must be positive",
@@ -1936,12 +2013,19 @@
         "oak": "Oak",
         "hyWood": "Hy-Wood",
         "clickVinyl": "Click Vinyl",
-        "glueDownVinyl": "Glue-Down Vinyl"
+        "glueDownVinyl": "Glue-Down Vinyl",
+        "parquet": "Parquet",
+        "spc": "SPC",
+        "lvt": "LVT",
+        "dureco": "Dureco",
+        "wallPanels": "Wall Panels",
+        "roomDivider": "Room Dividers"
       },
       "installationSystems": {
         "click": "Click",
         "glue": "Glue",
-        "glueDown": "Glue-Down"
+        "glueDown": "Glue-Down",
+        "mounted": "Wall-mounted"
       },
       "statuses": {
         "published": "Published",

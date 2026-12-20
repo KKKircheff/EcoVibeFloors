@@ -11,6 +11,7 @@ const PATTERNS = [
     'classic-olio', 'noblessse-olio', 'herringbone-olio',
     'dorpen', 'hongaarse-punt', 'landhuis',
     'walvisgraat-click', 'natuur-click', 'landhuis-click', 'tegel-click', 'visgraat-click',
+    'tile', 'panel', 'slat',
 ];
 
 interface Props {
@@ -25,12 +26,19 @@ export function ProductFormBasicSection({ control }: Props) {
         { value: 'hybrid-wood', label: t('collections.hyWood') },
         { value: 'click-vinyl', label: t('collections.clickVinyl') },
         { value: 'glue-down-vinyl', label: t('collections.glueDownVinyl') },
+        { value: 'parquet', label: t('collections.parquet') },
+        { value: 'spc', label: t('collections.spc') },
+        { value: 'lvt', label: t('collections.lvt') },
+        { value: 'dureco', label: t('collections.dureco') },
+        { value: 'wall-panels', label: t('collections.wallPanels') },
+        { value: 'room-divider', label: t('collections.roomDivider') },
     ];
 
     const INSTALLATION_SYSTEMS = [
         { value: 'click', label: t('installationSystems.click') },
         { value: 'glue', label: t('installationSystems.glue') },
         { value: 'glue-down', label: t('installationSystems.glueDown') },
+        { value: 'mounted', label: t('installationSystems.mounted') },
     ];
 
     const STATUS_OPTIONS = [
