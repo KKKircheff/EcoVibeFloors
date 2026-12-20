@@ -146,9 +146,6 @@ export async function POST(req: Request) {
 
                 // Add product details if available
                 if (r.contentType === 'product') {
-                    if (r.price) {
-                        contextStr += `\nPrice: €${r.price.toFixed(2)}`;
-                    }
                     if (r.imageUrl) {
                         contextStr += `\n![${r.sourceTitle}](${r.imageUrl})`;
                     }
@@ -163,7 +160,9 @@ export async function POST(req: Request) {
             .join('\n\n---\n\n');
 
         // 4. Build system prompt with RAG context
-        const systemPrompt = `You are a helpful AI assistant for EcoVibeFloors, a luxury flooring company in Bulgaria specializing in premium Dutch and German flooring solutions (Ter Hürne and Dutch Interior Group brands).
+        const systemPrompt = `You are a helpful AI assistant for EcoVibeFloors, a luxury flooring company in Bulgaria specializing in premium Dutch and German flooring.
+
+PRODUCT RANGE: Ter Hürne parquet, Hywood, SPC, LVT, Dureco, wall panels, Divisio, and DIG (Dutch Interior Group) oak.
 
 CONTEXT FROM KNOWLEDGE BASE:
 ${context}
@@ -178,7 +177,7 @@ TOPIC BOUNDARIES:
 CAPABILITY BOUNDARIES:
 - You can ONLY provide information from the knowledge base above
 - You CANNOT send emails, generate PDFs, arrange physical samples, or perform any external actions
-- Samples are not sent by post. Our mobile showroom visits customers in Sofia with samples (phone +359 876 962 484).
+- Samples are not sent by post. Our mobile showroom in Sofia visits customers with samples (phone +359 876 962 484).
 - For a product request, direct users to: ${t.systemPrompt.sampleBasketPage}
 - For contact/project inquiries, direct users to: ${t.systemPrompt.contactPage}
 - NEVER promise actions you cannot perform (sending files, emails, physical materials)
@@ -187,7 +186,8 @@ GUIDELINES:
 - Answer in ${t.systemPrompt.languageName} language
 - Be concise, helpful, and professional yet warm
 - Base your answer strictly on the context provided above
-- If recommending products, mention specific names, features, and prices from the context
+- If recommending products, mention specific names and features from the context
+- NEVER state prices or stock levels. For prices, direct users to the showroom or the request list
 - Include relevant details like warranties, specifications, and benefits
 - When product images or links are provided in the context, include them in your response to help users visualize and access the products
 - Product images appear as markdown ![alt](url) and product links as [View Product](url) - include these in your responses
@@ -215,10 +215,6 @@ IMPORTANT:
             system: systemPrompt,
             messages: modelMessages,
             maxOutputTokens: 2048,
-            // Disable thinking — not needed for a customer service assistant
-            providerOptions: {
-                google: {thinkingConfig: {thinkingBudget: 0}},
-            },
         });
 
         return result.toUIMessageStreamResponse();

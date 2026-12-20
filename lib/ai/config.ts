@@ -1,8 +1,11 @@
 import {google} from '@ai-sdk/google';
+import {mistral} from '@ai-sdk/mistral';
 import {embed, embedMany} from 'ai';
 
 // ─── Swap models here ────────────────────────────────────────────────────────
-export const chatModel = google('gemini-3.5-flash');
+// Chat = Mistral (reads MISTRAL_API_KEY). Embeddings stay on Gemini: stored vectors are 1536-dim Gemini,
+// so changing the embedding model needs a new vector index.
+export const chatModel = mistral('mistral-small-latest');
 export const embeddingModel = google.textEmbeddingModel('gemini-embedding-001');
 export const EMBEDDING_DIMENSIONS = 1536;
 // ─────────────────────────────────────────────────────────────────────────────
