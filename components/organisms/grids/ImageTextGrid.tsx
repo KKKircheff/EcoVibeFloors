@@ -8,24 +8,30 @@ import { caveat } from '@/lib/styles/theme';
 interface ImageTextGridProps {
     title: string;
     text: string;
-    images: [string, string, string];
+    // A full URL (Storage) or a file name under /images/home-page/.
+    images: { large: string; small1: string; small2: string };
     button1: { text: string; route: string };
     button2: { text: string; route: string };
     mirror?: boolean;
 }
 
+// Named slots: `mirror` only changes the side, never which photo is large.
+function imageSrc(src: string): string {
+    return /^(https?:)?\//.test(src) ? src : `/images/home-page/${src}`;
+}
+
 export function ImageTextGrid({ title, text, images, button1, button2, mirror = true }: ImageTextGridProps) {
-    const [image1, image2, image3] = images;
 
     const LargeImageSection = (
         <Grid size={{ xs: 12, md: 6 }} order={{ xs: 1, md: mirror ? 2 : 1 }}>
             <Box sx={{ position: 'relative', width: '100%', aspectRatio: '1' }}>
                 <Image
-                    src={`/images/home-page/${mirror ? image3 : image1}`}
-                    alt="Large featured image"
+                    src={imageSrc(images.large)}
+                    alt={title}
                     loading='lazy'
                     fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    quality={90}
+                    sizes="(min-width: 900px) 50vw, 100vw"
                     style={{ objectFit: 'cover' }}
                 />
             </Box>
@@ -80,11 +86,11 @@ export function ImageTextGrid({ title, text, images, button1, button2, mirror = 
                     <Grid size={6}>
                         <Box sx={{ position: 'relative', width: '100%', aspectRatio: '1' }}>
                             <Image
-                                src={`/images/home-page/${mirror ? image1 : image2}`}
-                                alt="Small image 1"
+                                src={imageSrc(images.small1)}
+                                alt={`${title} – 2`}
                                 loading='lazy'
                                 fill
-                                sizes="(max-width: 768px) 0px, 25vw"
+                                sizes="(min-width: 900px) 25vw, 1px"
                                 style={{ objectFit: 'cover' }}
                             />
                         </Box>
@@ -92,11 +98,11 @@ export function ImageTextGrid({ title, text, images, button1, button2, mirror = 
                     <Grid size={6}>
                         <Box sx={{ position: 'relative', width: '100%', aspectRatio: '1' }}>
                             <Image
-                                src={`/images/home-page/${mirror ? image2 : image3}`}
-                                alt="Small image 2"
+                                src={imageSrc(images.small2)}
+                                alt={`${title} – 3`}
                                 loading='lazy'
                                 fill
-                                sizes="(max-width: 768px) 0px, 25vw"
+                                sizes="(min-width: 900px) 25vw, 1px"
                                 style={{ objectFit: 'cover' }}
                             />
                         </Box>

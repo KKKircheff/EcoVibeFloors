@@ -287,11 +287,11 @@
     "Hybrid_Wood": "Premium Hybrid Wood ",
     "Vinyl": "High quality Vinyl",
     "cards": {
+      "learnMore": "Learn More",
+      "viewCollection": "View Collection",
       "premiumOak": {
-        "title": "Natural Oak Parquet",
-        "text": "Dutch high-quality solid oak parquet, as well as 2- and 3-layer systems designed to resist deformation caused by heat and humidity. Finished with Dutch oils for hardness, durability, UV protection, and decades of beauty.",
-        "learnMore": "Learn More",
-        "viewCollection": "View Collection"
+        "title": "Natural Wood Parquet",
+        "text": "German parquet from Ter Hürne (oak, ash, beech and walnut) alongside Dutch oak from Dutch Interior Group with 11 colour treatments. Choose lacquered, oiled or unfinished boards in plank, herringbone and chevron."
       },
       "premiumOakCustom": {
         "title": "Premium Oak Floors",
@@ -301,9 +301,27 @@
       },
       "hybridWood": {
         "title": "Hybrid Wood Floors",
-        "text": "Hybrid wood floors combine oak aesthetics with practicality. Natural wood, free of chemicals, compressed for exceptional hardness and 24-hour water resistance. Nature Protect and Aqua Seal tecnologies. Certified by FSC.",
-        "learnMore": "Learn More",
-        "viewCollection": "View Collection"
+        "text": "Hywood by Ter Hürne pairs a real-wood top layer with Wood Powder technology and Aqua Seal protection, water-resistant for 24 hours on planks. Available in Nature Protec EVO or OLIO finishes with CLICKitEASY Pro."
+      },
+      "spc": {
+        "title": "Rigid SPC Floors",
+        "text": "Waterproof 6 mm click floors with built-in impact sound insulation and LOCKitEASY installation. Includes Sōya Perform and Solid (soya-oil plasticiser) plus PVC-free Avatara Perform on a Talcusan® mineral core."
+      },
+      "lvt": {
+        "title": "Design LVT Floors",
+        "text": "Choose between waterproof 2.5 mm glue-down Sōya Pro and Avatara Pro, or the quiet 9.1 mm cork-backed Sōya Comfort SEAL with 24-hour water resistance. Suited to underfloor heating in wood and stone looks, herringbone and chevron."
+      },
+      "dureco": {
+        "title": "Plastic-Free Dureco",
+        "text": "Made in Germany mainly from wood fibre and AC5-rated corundum, Dureco resists standing water for up to 48 hours via SmartConnect Pro Aqua. Available as Dureco Strong (12 mm) and Silent (7 mm with integrated cork)."
+      },
+      "wallPanels": {
+        "title": "Wall and Ceiling Panels",
+        "text": "SilentDesign acoustic panels pair real oak or walnut veneer with PET felt to soften echo and hold LivingWall accessories. UniqueDesign moisture-resistant decor panels suit walls and ceilings, including ventilated bathrooms with no direct water contact."
+      },
+      "roomDivider": {
+        "title": "Divisio Room Dividers",
+        "text": "Modular 360° rotating Ovalon and CubiQ slats with an aluminium core to zone open spaces without building a wall. Extend in 1 m steps, in lacquered oak veneer or matt white and black decor."
       }
     }
   },

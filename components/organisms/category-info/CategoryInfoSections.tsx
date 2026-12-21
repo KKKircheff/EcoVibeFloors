@@ -11,6 +11,7 @@ import { FeatureIconCard } from '@/components/organisms/cards/FeatureIconCard';
 import { ProductSpecs } from '@/components/organisms/product-sections/ProductSpecs';
 import { FaqList, type FaqItem } from '@/components/molecules/faq/FaqList';
 import { categoryIcon } from '@/components/organisms/category-info/categoryIcons';
+import { navbarHeight } from '@/lib/styles/navbarHeight';
 import type { FilterCategory } from '@/lib/products/filters';
 
 interface CategoryInfoSectionsProps {
@@ -117,7 +118,14 @@ export async function CategoryInfoSections({ category, introImage }: CategoryInf
     return (
         <>
             {parts.map((part, i) => (
-                <PageLayoutContainer key={i} bgcolor={BANDS[i % BANDS.length]} py={{ xs: 6, md: 10 }}>
+                <PageLayoutContainer
+                    key={i}
+                    // The first band is the "Learn more" target from the home page. The navbar is fixed, so leave room.
+                    id={i === 0 ? 'info' : undefined}
+                    sx={i === 0 ? { scrollMarginTop: { xs: `calc(${navbarHeight.xs} + 16px)`, md: `calc(${navbarHeight.md} + 16px)` } } : undefined}
+                    bgcolor={BANDS[i % BANDS.length]}
+                    py={{ xs: 6, md: 10 }}
+                >
                     {part}
                 </PageLayoutContainer>
             ))}
