@@ -3,7 +3,7 @@ import { Stack, Typography } from '@mui/material';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import { BlogSectionRenderer, InlineContent } from '@/components/organisms/blog/BlogSectionRenderer';
-import { BlogHeroImage } from './BlogHeroImage.section';
+import { HeroImage } from '@/components/molecules/media/HeroImage';
 import { BlogSources } from '@/components/molecules/blog/BlogSources';
 import { BlogCategoryBadge } from '@/components/atoms/blog/BlogCategoryBadge';
 import { BlogContent } from '@/components/atoms/typography/BlogContent';
@@ -56,7 +56,7 @@ export function BlogArticleBody({
             </Stack>
 
             {/* Hero image with tags overlay */}
-            <BlogHeroImage
+            <HeroImage
                 src={heroImageUrl}
                 alt={alt}
                 tags={tags}

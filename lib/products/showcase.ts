@@ -38,3 +38,11 @@ export function showcaseImageNames(p: Pick<Product, 'images' | 'displayImages'>)
     const hoverName = roomName ? closeName : (p.images[p.displayImages?.[1] ?? 1] ?? mainName);
     return { mainName, hoverName, roomName };
 }
+
+/** A close-up of the surface: detail shot first, else the flat plan view. Undefined when the product has neither. */
+export function closeUpImageName(p: Pick<Product, 'images'>): string | undefined {
+    return (
+        p.images.find((f) => /_OF-Detail_/.test(f)) ??
+        p.images.find((f) => /_OF-Plan_/.test(f))
+    );
+}

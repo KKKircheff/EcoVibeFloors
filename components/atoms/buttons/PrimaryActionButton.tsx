@@ -6,6 +6,9 @@ import { palette } from '@/lib/styles/pallete'
 interface HeroButtonProps extends ButtonProps {
     children: React.ReactNode
     borderColor?: 'light' | 'lighter'
+    // For href buttons that leave the site (new tab).
+    target?: string
+    rel?: string
 }
 
 const PrimaryActionButton = ({ children, borderColor = 'lighter', variant = 'contained', ...otherProps }: HeroButtonProps) => {

@@ -2593,6 +2593,15 @@
         "Used across all 24 Avatara Perform (SPC) and all 13 Avatara Pro (glue-down) floors."
       ]
     },
+    "corundum-surface": {
+      "name": "Corundum surface",
+      "short": "A top layer of resin blended with the mineral corundum that protects Dureco against wear and delivers AC5 durability.",
+      "long": [
+        "Dureco's protective top coat mixes resin with the hard mineral corundum. This guards both the surface texture and the printed design layer underneath against daily wear.",
+        "In abrasion testing the finish reaches AC5 (6,000 cycles) and offers an antibacterial surface that cleans easily with Laminate Cleaner.",
+        "Used across all 35 Dureco products (Strong and Silent lines)."
+      ]
+    },
     "talcusan": {
       "name": "Talcusan®",
       "short": "Avatara's non-vinyl core made from chalk, silicates and around 30% polypropylene (66% recycled). Free of PVC, chlorine, plasticisers and solvents.",
@@ -2638,6 +2647,13 @@
     "meta": {
       "title": "Certificates & technologies | EcoVibeFloors",
       "description": "What PEFC, FSC, Blue Angel, VOC A+ and EPD mean, and how Ter Hürne systems work."
+    },
+    "contents": "Contents",
+    "foundIn": "You'll find it in",
+    "groups": {
+      "surface": "Surface protection",
+      "joints": "Click and joint systems",
+      "core": "Core and material"
     }
   }
 }

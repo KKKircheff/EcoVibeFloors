@@ -1,4 +1,5 @@
 import type { Product } from '@/types/products';
+import { toRouteCollection } from './catalogue';
 
 // NOT FloorScore: validity is not confirmed. Not DROPitEASY / Tongue & Groove: how they work is unverified.
 export const CERTIFICATES = ['voc-a-plus', 'pefc', 'epd', 'blue-angel', 'fsc'] as const;
@@ -11,6 +12,7 @@ export const TECHNOLOGIES = [
     'lockiteasy',
     'smartconnect-pro-aqua',
     'multisense-protec',
+    'corundum-surface',
     'talcusan',
     'aqua-seal',
     'wood-powder',
@@ -38,6 +40,7 @@ export const CERT_PATTERNS: Record<CertOrTechId, string> = {
     lockiteasy: 'LOCKitEASY',
     'smartconnect-pro-aqua': 'SmartConnect Pro Aqua',
     'multisense-protec': 'MultiSense Protec',
+    'corundum-surface': 'Corundum surface|Повърхност с корунд|Corundum|corundum|корунд',
     talcusan: 'Talcusan®?',
     'aqua-seal': 'Aqua Seal',
     'wood-powder': 'Wood Powder',
@@ -119,6 +122,8 @@ export function productTechnologies(p: Product): TechnologyId[] {
         found.add('multisense-protec');
         found.add('talcusan');
     }
+    // Dureco data has no corundum field: every Dureco floor has the corundum top layer (fact sheet).
+    if (p.collection === 'dureco') found.add('corundum-surface');
     if (p.collection === 'hybrid-wood') {
         found.add('wood-powder');
         // Planks are wet-room safe; herringbone (HB) is not.
@@ -169,4 +174,34 @@ export function splitCertText(text: string, ids: readonly string[]): CertSegment
     }
     if (last < text.length) segments.push({ text: text.slice(last) });
     return segments;
+}
+
+export interface CertUsage {
+    /** Public URL folder (parquet, spc ...). */
+    route: string;
+    count: number;
+}
+
+/**
+ * Where each certificate / technology is found: product count per category, biggest first.
+ * Computed from the same detection the product pages use, so the page and the numbers never disagree.
+ */
+export function certUsageByCategory(products: Product[]): Map<CertOrTechId, CertUsage[]> {
+    const counts = new Map<CertOrTechId, Map<string, number>>();
+    for (const p of products) {
+        const route = toRouteCollection(p.collection);
+        for (const id of [...productCertificates(p), ...productTechnologies(p)]) {
+            const perRoute = counts.get(id) ?? new Map<string, number>();
+            perRoute.set(route, (perRoute.get(route) ?? 0) + 1);
+            counts.set(id, perRoute);
+        }
+    }
+    const result = new Map<CertOrTechId, CertUsage[]>();
+    for (const [id, perRoute] of counts) {
+        result.set(
+            id,
+            [...perRoute].map(([route, count]) => ({ route, count })).sort((a, b) => b.count - a.count)
+        );
+    }
+    return result;
 }

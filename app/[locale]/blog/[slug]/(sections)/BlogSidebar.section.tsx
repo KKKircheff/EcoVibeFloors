@@ -16,7 +16,7 @@ import type { MinimalBlogPost } from '@/lib/firebase/blog';
 import type { CollectionType } from '@/types/products';
 import { getCollectionMetadata } from '@/utils/products/getCollections';
 import { getCategoryCardImages } from '@/lib/utils/getCollectionCardImages';
-import { BlogTocCard } from './BlogTocCard.section';
+import { TocCard } from '@/components/molecules/toc/TocCard';
 import { BlogShareCard } from './BlogShareCard.section';
 import { NewsletterCard } from './NewsletterCard.section';
 
@@ -68,7 +68,7 @@ export async function BlogSidebar({
 
             {/* Table of Contents */}
             {tocItems && tocItems.length > 0 && (
-                <BlogTocCard items={tocItems} label={t('contents')} />
+                <TocCard items={tocItems} label={t('contents')} />
             )}
 
             {/* Related Posts */}

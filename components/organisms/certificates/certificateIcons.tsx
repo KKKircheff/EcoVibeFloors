@@ -7,6 +7,7 @@ import { WaterResistantIcon } from '@/components/atoms/icons/WaterResistantIcon'
 import { ScratchIcon } from '@/components/atoms/icons/ScratchIcon';
 
 // Our own neutral icons on purpose: official FSC / PEFC / Blue Angel logos need a licence.
+// One place for the icon of each id: swap an entry here when official Ter Hürne icons are allowed.
 const SIZE = 36;
 
 const CERTIFICATE_ICONS: Record<string, ReactNode> = {
@@ -17,6 +18,7 @@ const CERTIFICATE_ICONS: Record<string, ReactNode> = {
     'blue-angel': <GoShieldCheck size={SIZE} />,
     'nature-protec-evo': <ScratchIcon size={SIZE} />,
     'multisense-protec': <ScratchIcon size={SIZE} />,
+    'corundum-surface': <ScratchIcon size={SIZE} />,
     'nature-protec-olio': <TbDroplet size={SIZE} />,
     clickiteasy: <TbPuzzle size={SIZE} />,
     'clickiteasy-pro': <TbPuzzle size={SIZE} />,

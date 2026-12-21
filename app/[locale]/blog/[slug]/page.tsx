@@ -1,6 +1,6 @@
 import 'server-only';
 import { notFound } from 'next/navigation';
-import { alpha, Box, Stack } from '@mui/material';
+import { Stack } from '@mui/material';
 import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 
@@ -14,9 +14,8 @@ import { getAuthor } from '@/lib/authors/authors';
 import { getBlogPostBySlug, getBlogStaticParams, getRelatedBlogPosts } from '@/lib/firebase/blog';
 import { parseBlocks, extractTocBlock, extractPreH2Blocks } from '@/lib/markdown/parse-blocks';
 import { getFirebaseStorageUrl } from '@/lib/utils/getStorageUrl';
-import { palette } from '@/lib/styles/pallete';
 import PageLayoutContainer from '@/components/layout/PageLayoutContainer';
-import { borderRadius } from '@/lib/styles/borderRadius';
+import { ArticleSidebarLayout } from '@/components/layout/ArticleSidebarLayout';
 
 export const dynamicParams = true;
 
@@ -26,8 +25,6 @@ interface BlogPostPageProps {
         slug: string;
     }>;
 }
-
-const bgcolor = alpha(palette.info[50], .4)
 
 export async function generateStaticParams() {
     return getBlogStaticParams();
@@ -86,7 +83,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         : [];
 
     return (
-        <Stack width={{ xs: '100%', xl: '90vw' }} mx={'auto'}>
+        <Stack>
             <BlogJsonLd
                 title={translation.title}
                 description={translation.metaDescription}
@@ -101,75 +98,46 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 sources={translation.sources}
             />
 
-            {/* A: Header — breadcrumb + title + meta strip */}
-            <BlogPostHeader
-                title={translation.title}
-                subtitle={translation.metaDescription}
-                category={post.category}
-                date={formattedDate}
-                readingTime={translation.readingTimeMinutes || 5}
-                locale={locale}
-                author={author}
-            />
-
-            {/* B+C: Two-column body — left article, right sidebar */}
-            <PageLayoutContainer pb={{ xs: 8, lg: 12 }} width='100%' spacing={6}>
-                <Stack direction={{ xs: 'column', lg: 'row' }} spacing={6}>
-                    {/* Left column — article */}
-                    <Stack
-                        sx={{
-                            width: { xs: '100%', lg: '65%' },
-                            py: { xs: 5, md: 0 },
-                        }}
-                    >
-                        <BlogArticleBody
-                            contentMarkdown={translation.contentMarkdown}
-                            heroImageUrl={heroImageUrl}
-                            alt={translation.heroImageAlt || translation.title}
-                            tags={translation.tags}
-                            formattedDate={formattedDate}
-                            readingTimeMinutes={translation.readingTimeMinutes || 5}
-                            category={post.category}
-                            introBlocks={introBlocks}
-                            sources={translation.sources}
-                            locale={locale}
-                        />
-                    </Stack>
-
-                    {/* Right column — sticky sidebar */}
-                    <Box
-                        pt={1}
-                        sx={{ width: { xs: '100%', lg: '35%' } }}
-                    >
-                        <Box sx={{ position: { lg: 'sticky' }, top: { lg: '80px' } }}>
-                            <Stack
-                                bgcolor={bgcolor}
-                                borderRadius={borderRadius.lg}
-                                p={{ xs: 1, lg: 5 }}
-                                sx={{
-                                    maxHeight: { lg: 'calc(100vh - 96px)' },
-                                    overflowY: { lg: 'auto' },
-                                    scrollbarWidth: 'none',
-                                    '&::-webkit-scrollbar': { display: 'none' },
-                                }}
-                            >
-                                <BlogSidebar
-                                    category={post.category}
-                                    tocItems={tocItems}
-                                    relatedPosts={relatedPosts}
-                                    heroImageUrl={heroImageUrl}
-                                    locale={locale}
-                                />
-                            </Stack>
-                        </Box>
-                    </Box>
-                </Stack>
-
-                {/* D: CTA */}
+            <ArticleSidebarLayout
+                header={
+                    <BlogPostHeader
+                        title={translation.title}
+                        subtitle={translation.metaDescription}
+                        category={post.category}
+                        date={formattedDate}
+                        readingTime={translation.readingTimeMinutes || 5}
+                        locale={locale}
+                        author={author}
+                    />
+                }
+                main={
+                    <BlogArticleBody
+                        contentMarkdown={translation.contentMarkdown}
+                        heroImageUrl={heroImageUrl}
+                        alt={translation.heroImageAlt || translation.title}
+                        tags={translation.tags}
+                        formattedDate={formattedDate}
+                        readingTimeMinutes={translation.readingTimeMinutes || 5}
+                        category={post.category}
+                        introBlocks={introBlocks}
+                        sources={translation.sources}
+                        locale={locale}
+                    />
+                }
+                sidebar={
+                    <BlogSidebar
+                        category={post.category}
+                        tocItems={tocItems}
+                        relatedPosts={relatedPosts}
+                        heroImageUrl={heroImageUrl}
+                        locale={locale}
+                    />
+                }
+            >
                 <PageLayoutContainer bgcolor="primary.main" py={{ xs: 4, md: 8 }}>
                     <BlogPostCTA />
                 </PageLayoutContainer>
-            </PageLayoutContainer>
+            </ArticleSidebarLayout>
         </Stack>
     );
 }

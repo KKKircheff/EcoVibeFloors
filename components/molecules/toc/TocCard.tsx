@@ -3,17 +3,18 @@
 import { useEffect, useState } from 'react';
 import { Card, CardContent, Divider, Stack, Typography } from '@mui/material';
 
-interface TocItem {
+export interface TocItem {
     text: string;
     anchor: string;
 }
 
-interface BlogTocCardProps {
+interface TocCardProps {
     items: TocItem[];
     label: string;
 }
 
-export function BlogTocCard({ items, label }: BlogTocCardProps) {
+/** Side card with jump links. Highlights the heading that is now in view. Used by blog articles and /certificates. */
+export function TocCard({ items, label }: TocCardProps) {
     const [activeAnchor, setActiveAnchor] = useState<string>('');
 
     useEffect(() => {
@@ -50,7 +51,7 @@ export function BlogTocCard({ items, label }: BlogTocCardProps) {
                     {label}
                 </Typography>
                 <Divider sx={{ my: 1.5 }} />
-                <Stack spacing={0.5} component="nav" aria-label="table of contents">
+                <Stack spacing={0.5} component="nav" aria-label={label}>
                     {items.map((item) => {
                         const isActive = activeAnchor === item.anchor;
                         return (

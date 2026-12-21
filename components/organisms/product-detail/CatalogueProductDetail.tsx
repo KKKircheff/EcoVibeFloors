@@ -135,26 +135,26 @@ export async function CatalogueProductDetail({
 
                     <Grid size={{ xs: 12, md: 6 }}>
                         <Stack spacing={3}>
-                            <OriginBadge origin={resolveOrigin(product)} />
-                            <Stack
-                                direction={{ xs: 'column', sm: 'row' }}
-                                spacing={{ xs: 1, sm: 2 }}
-                                alignItems={{ xs: 'flex-start', sm: 'baseline' }}
-                                justifyContent="space-between"
-                            >
-                                <Stack>
+                            <Stack spacing={2}>
+                                <OriginBadge origin={resolveOrigin(product)} />
+                                <Stack
+                                    direction={{ xs: 'column', sm: 'row' }}
+                                    spacing={{ xs: 1, sm: 2 }}
+                                    alignItems={{ xs: 'flex-start', sm: 'baseline' }}
+                                    justifyContent="space-between"
+                                >
                                     <Typography variant="h3" component="h1" color="text.primary">
                                         {content.name}
                                     </Typography>
-                                    <ProductInfoRow labels={infoLabels} />
+                                    <AuthenticatedPrice
+                                        price={product.price}
+                                        unit={getPriceUnit(product)}
+                                        variant="h5"
+                                        color="primary.main"
+                                        fontWeight={600}
+                                    />
                                 </Stack>
-                                <AuthenticatedPrice
-                                    price={product.price}
-                                    unit={getPriceUnit(product)}
-                                    variant="h5"
-                                    color="primary.main"
-                                    fontWeight={600}
-                                />
+                                <ProductInfoRow labels={infoLabels} variant="chips" />
                             </Stack>
 
                             {dimensionLines.length > 0 && (

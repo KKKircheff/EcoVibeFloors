@@ -2,13 +2,16 @@ import 'server-only';
 import { Box, Chip, Stack } from '@mui/material';
 import Image from 'next/image';
 
-interface BlogHeroImageProps {
+interface HeroImageProps {
     src: string;
     alt: string;
     tags?: string[];
+    /** Real rendered width. Default fits the article column. */
+    sizes?: string;
 }
 
-export function BlogHeroImage({ src, alt, tags }: BlogHeroImageProps) {
+/** Wide picture at the top of an article-style page, with optional tags laid over it. */
+export function HeroImage({ src, alt, tags, sizes = '(min-width: 900px) 65vw, 100vw' }: HeroImageProps) {
     return (
         <Box
             position="relative"
@@ -24,7 +27,8 @@ export function BlogHeroImage({ src, alt, tags }: BlogHeroImageProps) {
                 alt={alt}
                 fill
                 priority
-                sizes="(min-width: 900px) 65vw, 100vw"
+                quality={90}
+                sizes={sizes}
                 style={{ objectFit: 'cover', objectPosition: 'center' }}
             />
 
