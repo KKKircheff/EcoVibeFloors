@@ -32,7 +32,7 @@ EcoVibeFloors is a luxury flooring import platform helping Bulgarian homeowners 
 - Add `MISTRAL_API_KEY` to `.env` for translation scripts
 
 ## Tech Stack
-- **Next.js 16.2.3** / React 19 / App Router / TypeScript (strict)
+- **Next.js 16.5.3** / React 19 / App Router / TypeScript (strict)
 - **next-intl 4.9.1** — i18n with `en`/`bg` locales, `app/[locale]/` routing
 - **Material UI 7.3** + `@mui/material-nextjs 9.0` — custom luxury theme at `lib/theme.ts`
 - **Firebase 12** (client) + **firebase-admin 13** (server/SSR) — Firestore, Storage, Auth

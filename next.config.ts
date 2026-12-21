@@ -29,7 +29,6 @@ const nextConfig: NextConfig = {
     },
     experimental: {
         optimizePackageImports: ['@mui/material', '@mui/icons-material'],
-        cssChunking: 'strict',
     },
     compiler: {
         removeConsole: process.env.NODE_ENV === 'production',
