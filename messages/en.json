@@ -1637,60 +1637,665 @@
   "categoryInfo": {
     "spc": {
       "intro": {
-        "title": "[DRAFT] What is SPC flooring",
+        "title": "What is Ter Hürne SPC flooring",
         "paragraphs": [
-          "[DRAFT] SPC is a rigid floor with a stone-plastic core. It stays flat and does not swell.",
-          "[DRAFT] It suits busy rooms, kitchens and bathrooms."
+          "Ter Hürne rigid click SPC floors (Solid Polymer Core) are built for busy homes where water resistance, everyday durability and simple upkeep matter. This category brings together three 6 mm ranges: Sōya Perform, Sōya Solid and Avatara Perform. Each pairs a rigid core with integrated impact sound insulation and a glue-free click joint.",
+          "Sōya and Avatara use different core materials. Sōya is luxury vinyl (PVC) softened with a bio-based plasticiser from soya bean oil instead of phthalates, finished with a 0.55 mm wear layer. Avatara is not vinyl: its Talcusan® board is made mainly from chalk, silicates and around 30% polypropylene (66% of it recycled) and is free of PVC, chlorine, plasticisers and solvents.",
+          "All three ranges suit both renovations and new builds, including kitchens and bathrooms without a floor drain or shower area. Sōya Perform also comes in herringbone and chevron formats, while Avatara Perform stands out for dimensional stability in rooms with strong sunlight. Send an enquiry to view samples on site in Sofia via our mobile showroom."
         ]
       },
       "features": [
         {
           "icon": "water",
-          "title": "[DRAFT] Waterproof",
-          "description": "[DRAFT] The core does not absorb water."
+          "title": "Waterproof construction",
+          "description": "Sōya Perform, Sōya Solid and Avatara Perform are waterproof: standing liquids do not penetrate the floor. Suitable for kitchens and bathrooms, excluding showers, saunas and rooms with a floor drain."
+        },
+        {
+          "icon": "layers",
+          "title": "Integrated sound underlay",
+          "description": "Every range includes built-in impact sound insulation: cork on Sōya Perform (18 dB), IXPE on Sōya Solid (15 dB) and SoftSense on Avatara Perform (16 dB). No separate acoustic underlay is needed."
         },
         {
           "icon": "scratch",
-          "title": "[DRAFT] Scratch resistant",
-          "description": "[DRAFT] A hard wear layer protects the decor."
+          "title": "Built for heavy traffic",
+          "description": "Sōya Perform and Sōya Solid carry usage class 23/34 and a 0.55 mm wear layer. Avatara Perform is rated 23/33 with abrasion class AC5 and handles soft chair castors (type W) without visible marks."
+        },
+        {
+          "icon": "heating",
+          "title": "Underfloor heating ready",
+          "description": "All 104 products are suitable for hot-water and electric underfloor heating up to 27 °C surface temperature. Thermal resistance ranges from 0.037 m²K/W (Avatara Perform) to 0.050 m²K/W (Sōya Solid)."
+        },
+        {
+          "icon": "eco",
+          "title": "Tested indoor emissions",
+          "description": "The full category holds VOC A+ for very low indoor air emissions and an antibacterial surface. Avatara Perform also carries the German Blue Angel label (DE-UZ 120)."
+        },
+        {
+          "icon": "warranty",
+          "title": "Long manufacturer warranty",
+          "description": "Ter Hürne provides a residential manufacturer warranty of 20 years on Sōya Perform and Sōya Solid, and 30 years on Avatara Perform. Commercial warranty is 10 years."
         }
       ],
       "specs": [
         {
-          "title": "[DRAFT] Technical data",
+          "title": "Construction and formats",
           "rows": [
             {
-              "label": "[DRAFT] Thickness",
-              "value": "[DRAFT] 6 mm"
+              "label": "Thickness",
+              "value": "6 mm (one Sōya Perform format listed at 6.3 mm)"
             },
             {
-              "label": "[DRAFT] Core",
-              "value": "[DRAFT] Rigid SPC"
+              "label": "Joint system",
+              "value": "LOCKitEASY (floating; Sōya Perform also allows glue-down)"
             },
             {
-              "label": "[DRAFT] Installation",
-              "value": "[DRAFT] Click system"
+              "label": "Sōya Perform formats",
+              "value": "Long plank up to 1830×229 mm, plank 1212.9×222.3 mm, tile 1212.9×603.3 mm, herringbone 743×145 mm, chevron 665.4×145 mm"
+            },
+            {
+              "label": "Sōya Solid formats",
+              "value": "Long plank 1517.7×235, 1522×240, 1830×229 mm; tile 1212.9×603.3 and 1220×610 mm"
+            },
+            {
+              "label": "Avatara Perform formats",
+              "value": "Long plank 1800×246 mm, wide plank 1290×246 mm, tile 776×387 mm"
+            },
+            {
+              "label": "Bevel and sheen",
+              "value": "4-sided micro bevel (Sōya) or V-groove (Avatara); matt / extra matt"
+            }
+          ]
+        },
+        {
+          "title": "Performance and safety",
+          "rows": [
+            {
+              "label": "Usage class",
+              "value": "23/34 (Sōya Perform and Solid) · 23/33 (Avatara Perform)"
+            },
+            {
+              "label": "Wear layer / abrasion",
+              "value": "0.55 mm (Sōya) · AC5 (Avatara Perform)"
+            },
+            {
+              "label": "Slip / fire class",
+              "value": "R10 · Bfl-s1 (Sōya) / Cfl-s1 (Avatara Perform)"
+            },
+            {
+              "label": "Impact sound reduction",
+              "value": "18 dB (cork) · 15 dB (IXPE) · 16 dB (SoftSense)"
+            },
+            {
+              "label": "Underfloor heating (max 27 °C)",
+              "value": "Hot water and electric; 0.037 to 0.050 m²K/W"
+            },
+            {
+              "label": "Antistatic and warranty",
+              "value": "2 kV on Sōya (Avatara not antistatic) · 20 or 30 yrs home / 10 yrs commercial"
             }
           ]
         }
       ],
       "useCases": {
-        "title": "[DRAFT] Where to use it",
+        "title": "Where it works best",
         "items": [
-          "[DRAFT] Kitchens and bathrooms",
-          "[DRAFT] Offices and shops"
+          "Open-plan living rooms and kitchens",
+          "Bathrooms and WCs (no shower area, sauna or floor drain)",
+          "Hallways and high-traffic family spaces",
+          "Children's rooms and home offices (soft castors, type W)",
+          "Sun-drenched rooms and conservatories (Avatara Perform)",
+          "Commercial spaces up to class 33 or 34"
         ]
       },
       "faq": {
-        "title": "[DRAFT] Questions and answers",
+        "title": "Frequently asked questions",
         "items": [
           {
-            "q": "[DRAFT] Can I use SPC with underfloor heating?",
-            "a": "[DRAFT] Yes. Sample answer."
+            "q": "Are all SPC floors here made of vinyl?",
+            "a": "No. Sōya Perform and Sōya Solid are vinyl (PVC) floors made with a bio-based soya-bean-oil plasticiser instead of phthalates. Avatara Perform is not vinyl: its Talcusan® core is made from chalk, silicates and polypropylene, with no PVC, chlorine or plasticisers."
           },
           {
-            "q": "[DRAFT] Is SPC waterproof?",
-            "a": "[DRAFT] Yes. Sample answer."
+            "q": "Can I fit it in a bathroom?",
+            "a": "Yes, all three ranges are waterproof and suited to bathrooms and kitchens. Under manufacturer conditions they are excluded from shower areas, saunas, pools and rooms with floor drains, and subfloor moisture must be ruled out."
+          },
+          {
+            "q": "Does it work with underfloor heating?",
+            "a": "Yes, all 104 products work over hot-water and electric underfloor heating up to a maximum surface temperature of 27 °C. Electric systems require gentle warm-up and temperature control."
+          },
+          {
+            "q": "Do I need a separate underlay?",
+            "a": "No, impact sound insulation is already built into the planks: cork on Sōya Perform (18 dB), IXPE on Sōya Solid (15 dB) and SoftSense on Avatara Perform (16 dB)."
+          },
+          {
+            "q": "Can I install it myself?",
+            "a": "LOCKitEASY joins with a hammer and tapping block, and Ter Hürne states you can install it yourself as a floating floor. Sōya Perform can also be fully glued down by a professional. Note that certain metal profiles (UES 716, TRS 716, TRS 045) are not compatible with these ranges."
+          },
+          {
+            "q": "Which option handles strong sunlight best?",
+            "a": "Avatara Perform is designed for rooms with strong sunlight and conservatories thanks to its minimal expansion. If you want herringbone or chevron layouts, choose Sōya Perform."
+          },
+          {
+            "q": "How do I care for it and what is the warranty?",
+            "a": "Use PU Cleaner for regular cleaning, Floor Mat to refresh the finish and Elatex stain remover for marks. Manufacturer residential warranty is 20 years for Sōya Perform and Sōya Solid, and 30 years for Avatara Perform. Send an enquiry to arrange a sample visit."
+          }
+        ]
+      }
+    },
+    "lvt": {
+      "intro": {
+        "title": "What is included in Ter Hürne LVT flooring",
+        "paragraphs": [
+          "This category covers two distinct installation systems from Ter Hürne: the slim 2.5 mm glue-down Pro lines (Sōya Pro and Avatara Pro) and the 9.1 mm click floor Sōya Comfort SEAL. You can choose between minimal build height for refurbishment and a softer, quieter cork-backed click floor.",
+          "The Sōya ranges are luxury vinyl (PVC) softened with a bio-based soya-bean-oil plasticiser instead of phthalates, with a 0.55 mm wear layer. Avatara Pro is not vinyl: it uses the Talcusan® board made from chalk, silicates and polypropylene, free of PVC, chlorine, plasticisers and solvents. Sōya Comfort SEAL places a vinyl top layer over a swell-resistant HDF core with integrated cork.",
+          "The water rules differ by construction. Sōya Pro and Avatara Pro are waterproof and are fully glued down by a professional. This makes them suitable for bathrooms without a shower area or floor drain. Sōya Comfort SEAL is water-resistant for up to 24 hours and installs floating with CLICKitEASY Pro for dry rooms and kitchens. Send an enquiry to see samples in Sofia via our mobile showroom."
+        ]
+      },
+      "features": [
+        {
+          "icon": "water",
+          "title": "Clear water ratings",
+          "description": "Sōya Pro and Avatara Pro are waterproof and suited to bathrooms without shower areas, saunas or floor drains. Sōya Comfort SEAL is water-resistant for 24 hours (NALFA / ISO 4760) and is not for wet rooms."
+        },
+        {
+          "icon": "layers",
+          "title": "Slim profile or cork comfort",
+          "description": "For tight renovation heights, Sōya Pro and Avatara Pro add only 2.5 mm. Sōya Comfort SEAL is 9.1 mm thick with built-in cork, cutting impact sound by 20 dB and masking minor subfloor unevenness."
+        },
+        {
+          "icon": "scratch",
+          "title": "Commercial and light industrial",
+          "description": "Sōya Pro holds class 23/33/42 with a 0.55 mm wear layer, Avatara Pro reaches 23/34/42 and AC6 (25,000 cycles with type W soft castors), and Comfort SEAL is rated 23/33."
+        },
+        {
+          "icon": "heating",
+          "title": "Low thermal resistance",
+          "description": "All 138 products work over hot-water and electric underfloor heating up to 27 °C. Thermal resistance is just 0.013 m²K/W for Avatara Pro, 0.028 for Sōya Pro and 0.07 for Comfort SEAL."
+        },
+        {
+          "icon": "eco",
+          "title": "Verified indoor emissions",
+          "description": "Every product carries VOC A+. Avatara Pro holds Blue Angel (DE-UZ 120), Comfort SEAL carries PEFC certification for its wood HDF core, and Sōya is free of harmful phthalates."
+        },
+        {
+          "icon": "warranty",
+          "title": "Up to 30 years warranty",
+          "description": "Manufacturer residential warranty is 20 years on Sōya Pro and Sōya Comfort SEAL, and 30 years on Avatara Pro. All three ranges carry a 10-year commercial warranty."
+        }
+      ],
+      "specs": [
+        {
+          "title": "Lines and formats",
+          "rows": [
+            {
+              "label": "Thickness and fitting",
+              "value": "2.5 mm glue-down (Sōya Pro, Avatara Pro) · 9.1 mm CLICKitEASY Pro click (Comfort SEAL)"
+            },
+            {
+              "label": "Sōya Pro formats",
+              "value": "Long plank up to 1840×236 mm, plank 1219.2×228.6 mm, tile 1219.2×609.6 mm, herringbone 749.3×149.9 mm, chevron 665.4×152.4 mm"
+            },
+            {
+              "label": "Comfort SEAL formats",
+              "value": "Long plank 2200×217 mm, plank 1209×221 mm"
+            },
+            {
+              "label": "Avatara Pro formats",
+              "value": "Wide plank 1290×253 mm, tile 1190×595 mm"
+            },
+            {
+              "label": "Bevel and finish",
+              "value": "4-sided micro bevel; matt / extra matt"
+            }
+          ]
+        },
+        {
+          "title": "Technical performance",
+          "rows": [
+            {
+              "label": "Usage class",
+              "value": "23/33/42 (Sōya Pro) · 23/34/42 (Avatara Pro) · 23/33 (Comfort SEAL)"
+            },
+            {
+              "label": "Wear protection",
+              "value": "0.55 mm wear layer (Sōya) · AC6 (Avatara Pro)"
+            },
+            {
+              "label": "Fire and slip rating",
+              "value": "Bfl-s1 and R10 across all 138 products"
+            },
+            {
+              "label": "Impact sound reduction",
+              "value": "20 dB (Comfort SEAL with cork) · approx. 3 dB (Sōya Pro)"
+            },
+            {
+              "label": "Underfloor heating (max 27 °C)",
+              "value": "0.013 m²K/W (Avatara Pro) · 0.028 (Sōya Pro) · 0.07 (Comfort SEAL)"
+            },
+            {
+              "label": "Manufacturer warranty",
+              "value": "20 yrs (Sōya Pro, Comfort SEAL) · 30 yrs (Avatara Pro) · 10 yrs commercial"
+            }
+          ]
+        }
+      ],
+      "useCases": {
+        "title": "Where each range fits",
+        "items": [
+          "Bathrooms and kitchens without shower areas or floor drains (Sōya Pro, Avatara Pro)",
+          "Refurbishments with a 2.5 mm height limit (Pro lines)",
+          "Living rooms, bedrooms and children's rooms with cork comfort (Comfort SEAL)",
+          "Herringbone and chevron layouts (Sōya Pro)",
+          "Offices and busy commercial areas (class 33 / 34)",
+          "Light industrial areas rated class 42 (Sōya Pro, Avatara Pro)"
+        ]
+      },
+      "faq": {
+        "title": "Frequently asked questions",
+        "items": [
+          {
+            "q": "Should I choose glue-down or click?",
+            "a": "The 2.5 mm Pro lines are fully glued by a professional, keep build height minimal, transfer heat quickly and are waterproof. Comfort SEAL (9.1 mm) clicks together with CLICKitEASY Pro for floating installation, feels softer underfoot and reduces impact sound by 20 dB with cork."
+          },
+          {
+            "q": "Is Sōya Comfort SEAL waterproof?",
+            "a": "No, it is water-resistant for up to 24 hours under the NALFA / ISO 4760 test. Standing water must be wiped within that window, so it is not recommended for wet rooms. Choose Sōya Pro or Avatara Pro for bathrooms."
+          },
+          {
+            "q": "Can the Pro lines be laid without glue?",
+            "a": "By default Sōya Pro and Avatara Pro are fully glued with approved adhesives (Ter Hürne adhesives comply with EC1 PLUS unless stated otherwise). An optional AkusTec mat LVT Pro allows dryback floors up to 2.5 mm to float without glue."
+          },
+          {
+            "q": "Do these floors contain phthalates?",
+            "a": "No. Sōya uses a bio-based soya-bean-oil plasticiser instead of harmful phthalates. Avatara Pro uses Talcusan® and contains no PVC, chlorine or plasticisers at all."
+          },
+          {
+            "q": "Are they suitable for underfloor heating?",
+            "a": "Yes, all three lines suit hot-water and electric underfloor heating up to a maximum surface temperature of 27 °C. Avatara Pro (0.013 m²K/W) and Sōya Pro (0.028 m²K/W) offer very fast heat transfer."
+          },
+          {
+            "q": "What separates Sōya Pro from Avatara Pro?",
+            "a": "Sōya Pro is PVC vinyl with soya-oil plasticiser, antistatic (2 kV), and offers herringbone and chevron formats. Avatara Pro is PVC-free with AC6 abrasion resistance and a 30-year residential warranty, though it is not antistatic."
+          }
+        ]
+      }
+    },
+    "dureco": {
+      "intro": {
+        "title": "What is Ter Hürne Dureco flooring",
+        "paragraphs": [
+          "Dureco is a plastic-free, polymer-free floor manufactured in Germany almost entirely from wood and organic materials. Its core is compressed high-density wood fibre (partially from storm-damaged timber), topped with a resin surface blended with the mineral corundum. In official declarations such as its EPD, Dureco sits in the laminate flooring family.",
+          "The range comes in two lines: Dureco Strong (12 mm) and Dureco Silent (7 mm). Strong includes a wood-pulp backing, holds usage class 23/33 and is antistatic (2 kV). Silent has a slimmer profile with built-in cork impact sound insulation (14 dB) and usage class 23/32.",
+          "Both lines resist standing water for up to 48 hours (ISO 4760 / NALFA test setup), so you can lay one continuous floor through living spaces, kitchens and bathrooms without a shower area or floor drain. Send an enquiry to inspect samples on site in Sofia through our mobile showroom."
+        ]
+      },
+      "features": [
+        {
+          "icon": "water",
+          "title": "48-hour water resistance",
+          "description": "The SmartConnect Pro Aqua joint and swell-resistant core protect the whole installed floor against standing water for up to 48 hours. Excluded from shower areas, saunas, pools and rooms with floor drains."
+        },
+        {
+          "icon": "eco",
+          "title": "Plastic-free and certified",
+          "description": "Made mainly from wood fibres, resin and corundum. All 35 products carry VOC A+, PEFC, Blue Angel (DE-UZ 176), eco-INSTITUT and a published EPD."
+        },
+        {
+          "icon": "scratch",
+          "title": "Corundum AC5 surface",
+          "description": "The resin-and-corundum top layer delivers AC5 abrasion resistance (6,000 cycles) and an antibacterial surface suitable for busy homes and offices."
+        },
+        {
+          "icon": "layers",
+          "title": "Two thicknesses: 12 and 7 mm",
+          "description": "Strong (12 mm) offers class 23/33 and 2 kV antistatic protection. Silent (7 mm) lowers build height and includes cork insulation cutting impact sound by 14 dB."
+        },
+        {
+          "icon": "heating",
+          "title": "Underfloor heating suitable",
+          "description": "Both lines work over hot-water and electric underfloor heating up to 27 °C surface temperature. Thermal resistance is 0.071 m²K/W (Silent) and 0.101 m²K/W (Strong)."
+        },
+        {
+          "icon": "warranty",
+          "title": "30-year home warranty",
+          "description": "Ter Hürne backs both Strong and Silent with a manufacturer warranty of 30 years for residential use and 5 years for commercial spaces."
+        }
+      ],
+      "specs": [
+        {
+          "title": "Lines and formats",
+          "rows": [
+            {
+              "label": "Thickness",
+              "value": "12 mm (Strong) · 7 mm with built-in cork (Silent)"
+            },
+            {
+              "label": "Joint system",
+              "value": "SmartConnect Pro Aqua (floating; Strong can also be glued down)"
+            },
+            {
+              "label": "Classic Edition format",
+              "value": "1288×195 mm plank"
+            },
+            {
+              "label": "Grand Edition format",
+              "value": "2003×245 mm long plank"
+            },
+            {
+              "label": "Stone Edition format",
+              "value": "638×330 mm tile (Strong only)"
+            },
+            {
+              "label": "Bevel and finish",
+              "value": "4-sided V-groove · matt surface"
+            }
+          ]
+        },
+        {
+          "title": "Technical performance",
+          "rows": [
+            {
+              "label": "Usage class",
+              "value": "23/33 (Strong) · 23/32 (Silent)"
+            },
+            {
+              "label": "Abrasion / water resistance",
+              "value": "AC5 (6,000 cycles) · up to 48 h standing water (ISO 4760)"
+            },
+            {
+              "label": "Slip and fire class",
+              "value": "R9 or R10 (by decor) · Bfl-s1"
+            },
+            {
+              "label": "Formaldehyde / antistatic",
+              "value": "E1 · 2 kV (Strong only)"
+            },
+            {
+              "label": "Underfloor heating (max 27 °C)",
+              "value": "Hot water and electric · 0.071 m²K/W (Silent) / 0.101 m²K/W (Strong)"
+            },
+            {
+              "label": "Impact sound reduction",
+              "value": "14 dB integrated cork (Silent) · separate underlay for Strong"
+            }
+          ]
+        }
+      ],
+      "useCases": {
+        "title": "Suitable spaces",
+        "items": [
+          "One continuous floor across an entire apartment",
+          "Living rooms, bedrooms and children's rooms",
+          "Kitchens and dining areas prone to spills",
+          "Bathrooms (wipe water within 48 h; no shower or floor drain)",
+          "Hallways and entryways (Strong, class 33)",
+          "Commercial spaces rated class 32 or 33"
+        ]
+      },
+      "faq": {
+        "title": "Frequently asked questions",
+        "items": [
+          {
+            "q": "Is Dureco laminate or vinyl?",
+            "a": "It is not vinyl and contains no plastic. It is made from compressed wood fibre, resin and the mineral corundum, and its official EPD lists it under laminate flooring."
+          },
+          {
+            "q": "Can I use it in a bathroom?",
+            "a": "Yes, Dureco resists standing water for up to 48 hours under ISO 4760 / NALFA across the entire installed floor. Spills must be wiped within that window. It is excluded from shower areas, saunas, pools and rooms with floor drains."
+          },
+          {
+            "q": "Should I pick Dureco Strong or Silent?",
+            "a": "Strong (12 mm) is heavier-duty, rated class 23/33, antistatic (2 kV) and is the only line available in the Stone Edition tile format. Silent (7 mm) is slimmer, rated 23/32 and includes a cork underlay cutting impact sound by 14 dB."
+          },
+          {
+            "q": "Do I need a separate underlay?",
+            "a": "Not for Dureco Silent, which has built-in cork. When floating Dureco Strong, you must use an underlay rated at least CS 150 kPa and CC 20 kPa. Strong can also be glued down to screed by a professional."
+          },
+          {
+            "q": "Does it work over underfloor heating?",
+            "a": "Yes, both lines work over hot-water and electric underfloor heating up to 27 °C surface temperature. Silent offers lower thermal resistance (0.071 m²K/W) than Strong (0.101 m²K/W)."
+          },
+          {
+            "q": "How do I clean Dureco?",
+            "a": "Use Laminate Cleaner for everyday cleaning and Elatex stain remover for stubborn marks. Manufacturer warranty is 30 years residential and 5 years commercial."
+          }
+        ]
+      }
+    },
+    "wall-panels": {
+      "intro": {
+        "title": "What are Ter Hürne wall panels",
+        "paragraphs": [
+          "This category brings together two wall and ceiling panel lines from Ter Hürne alongside the LivingWall accessory system. SilentDesign are acoustic slat panels faced with real oak or walnut veneer on 9 mm PET felt to cut reverberation. UniqueDesign are decorative panels made from swell-reduced MDF with a textured lacquer and printed decor.",
+          "SilentDesign slats (27×12 mm) come in a 1-sided version (black MDF core veneered on the face) and a 3-sided version (veneer wrapped on three sides). The veneer is hand-sanded and triple-oiled, while the PET felt contains over 50% recycled content (1,700 g/m²). UniqueDesign installs with tongue-and-groove clip fastening and zero visible joint.",
+          "Both lines suit walls and ceilings in homes, offices and public spaces. SilentDesign pairs with LivingWall shelves, hooks and lighting, while UniqueDesign also suits bathrooms with good ventilation and no direct water contact. Send an enquiry to view samples on site in Sofia through our mobile showroom."
+        ]
+      },
+      "features": [
+        {
+          "icon": "layers",
+          "title": "Sound absorption to class A",
+          "description": "Tested to EN ISO 354, SilentDesign reaches αw 0.30 (class D) glued directly, 0.65 (class C) on 60 mm battens, 0.85 (class B) on 100 mm battens and 0.95 (class A) with 40 mm mineral wool."
+        },
+        {
+          "icon": "water",
+          "title": "Moisture-resistant decor panels",
+          "description": "UniqueDesign uses swell-reduced MDF and suits bathrooms and kitchens with adequate ventilation and no direct water contact (not splash zones or saunas). SilentDesign is not for humid rooms."
+        },
+        {
+          "icon": "eco",
+          "title": "FSC and PEFC certified",
+          "description": "All 35 SilentDesign panels are FSC-certified with an MDF core from recycled wood. All 28 UniqueDesign panels are PEFC-certified and carry VOC class A."
+        }
+      ],
+      "specs": [
+        {
+          "title": "SilentDesign (acoustic panels)",
+          "rows": [
+            {
+              "label": "Dimensions",
+              "value": "2400×520×21 mm · 3000×520×21 mm · square 553×553×21 mm"
+            },
+            {
+              "label": "Construction",
+              "value": "Real wood veneer (oak or walnut), 27×12 mm MDF slats, 9 mm PET felt (1,700 g/m²)"
+            },
+            {
+              "label": "Versions and finish",
+              "value": "1-Side (23 models) and 3-Side (12 models) · triple-oiled super-matt"
+            },
+            {
+              "label": "Sound absorption (EN ISO 354)",
+              "value": "Class D (αw 0.30) to class A (αw 0.95) depending on mounting"
+            },
+            {
+              "label": "Fire class / formaldehyde",
+              "value": "D-s2-d0 · 0.062 mg/m³ (EN 717-1)"
+            },
+            {
+              "label": "Accessories",
+              "value": "LivingWall (shelves, hooks, LED lights) on PEB fixing points"
+            }
+          ]
+        },
+        {
+          "title": "UniqueDesign (decor panels)",
+          "rows": [
+            {
+              "label": "Dimensions",
+              "value": "1300×250×12 mm and 2600×250×12 mm (Decor) · 2600×148×12 mm (Linear)"
+            },
+            {
+              "label": "Cover width / joint",
+              "value": "237.2 mm (Decor) / 135 mm (Linear) · 0 mm visible joint"
+            },
+            {
+              "label": "Surface",
+              "value": "Textured lacquer over printed decor (plain colours, oak, ash, birch, maple, pine)"
+            },
+            {
+              "label": "Mounting",
+              "value": "Tongue and groove with concealed clip No. 2"
+            },
+            {
+              "label": "Lighting and heat",
+              "value": "Suitable for MM-marked recessed lights · heat-resistant to 110 °C"
+            },
+            {
+              "label": "Fire class / emissions",
+              "value": "D-s2, d0 · E1 · VOC class A"
+            }
+          ]
+        }
+      ],
+      "useCases": {
+        "title": "Where they are used",
+        "items": [
+          "Living rooms and bedrooms needing softer acoustics (SilentDesign)",
+          "Home offices, practices and classrooms (SilentDesign)",
+          "Children's rooms and hallways with wall storage (LivingWall)",
+          "Kitchens and ventilated bathrooms with no direct water contact (UniqueDesign)",
+          "Walls and ceilings with MM-marked recessed lighting (UniqueDesign)"
+        ]
+      },
+      "faq": {
+        "title": "Frequently asked questions",
+        "items": [
+          {
+            "q": "How much sound do SilentDesign panels absorb?",
+            "a": "It depends on mounting (EN ISO 354): αw 0.30 (class D) glued straight to the wall, αw 0.65 (class C) on 60 mm battens, αw 0.85 (class B) on 100 mm battens, and αw 0.95 (class A) with 40 mm mineral wool behind."
+          },
+          {
+            "q": "Are the panels real wood?",
+            "a": "SilentDesign features real oak or walnut veneer, hand-sanded and triple-oiled. UniqueDesign uses printed decor paper finished with textured lacquer on swell-reduced MDF."
+          },
+          {
+            "q": "Can I fit them in a bathroom?",
+            "a": "UniqueDesign suits bathrooms with adequate ventilation and no direct water contact, excluding splash zones and saunas. SilentDesign is not suitable for humid rooms."
+          },
+          {
+            "q": "Can they be mounted on a ceiling?",
+            "a": "Yes, both ranges work on walls and ceilings. Ceiling mounting of SilentDesign must be done with screws only (black drywall screws 3.5×35 mm recommended)."
+          },
+          {
+            "q": "Can I add shelves or lights?",
+            "a": "Yes. LivingWall adds metal shelves, hooks, a plant ring and LED lights to SilentDesign via damage-free PEB fixing points; recessed lights are not suitable for SilentDesign. UniqueDesign accepts tested MM-marked recessed lights up to 110 °C."
+          },
+          {
+            "q": "Which certificates do the panels carry?",
+            "a": "All 35 SilentDesign panels are FSC-certified, while all 28 UniqueDesign panels are PEFC-certified with VOC class A. Formaldehyde is rated E1 for UniqueDesign and 0.062 mg/m³ (EN 717-1) for SilentDesign."
+          }
+        ]
+      }
+    },
+    "room-divider": {
+      "intro": {
+        "title": "What is the Divisio room divider",
+        "paragraphs": [
+          "Divisio by Ter Hürne is a modular slatted room divider that creates privacy and distinct zones without building a solid wall. It manages sightlines and daylight flexibly. It suits open-plan living rooms, home offices, hallway transitions and compact flats.",
+          "Each slat is built around an aluminium profile core for dimensional stability and a double-shelled MDF core. Two profiles are available: Ovalon (soft oval shape) and CubiQ (crisp square shape), in three finishes: lacquered oak veneer Oak New York, plus matt decor Uni white Denver and Uni black Chicago. The finish wraps completely around the slat with no visible joints.",
+          "The system extends without limit in 1 m steps and can be shortened every 12.5 cm. Every slat rotates through 360° and locks into four positions to tune light and transparency. Send an enquiry to view samples on site in Sofia through our mobile showroom."
+        ]
+      },
+      "features": [
+        {
+          "icon": "layers",
+          "title": "360° rotating slats",
+          "description": "Ovalon and CubiQ slats rotate through 360° and lock in four fixed positions, letting you shift between openness and privacy in seconds."
+        },
+        {
+          "icon": "scratch",
+          "title": "Aluminium core stability",
+          "description": "An internal aluminium profile keeps each 2800 mm slat dimensionally stable. The veneer or decor wraps fully around with no visible seams."
+        },
+        {
+          "icon": "eco",
+          "title": "Modular with FSC wood",
+          "description": "An integrated spring system lets you install individual elements without pre-assembling the whole divider. Nine of the ten articles (excluding the plastic connection set) are FSC-certified."
+        }
+      ],
+      "specs": [
+        {
+          "title": "Dimensions and modules",
+          "rows": [
+            {
+              "label": "Slat size",
+              "value": "2800×120×37 mm (Ovalon and CubiQ)"
+            },
+            {
+              "label": "Mounting strips (top + bottom)",
+              "value": "1000×120×25 mm (set with cutting marks)"
+            },
+            {
+              "label": "Connection set",
+              "value": "120×100×180 mm for 8 slats (black plastic)"
+            },
+            {
+              "label": "Modular step",
+              "value": "Extend in 1 m steps; shorten every 12.5 cm"
+            },
+            {
+              "label": "Finish layer thickness",
+              "value": "Matt decor (0.14 mm) · lacquered oak veneer (0.25 mm)"
+            }
+          ]
+        },
+        {
+          "title": "Configuration and materials",
+          "rows": [
+            {
+              "label": "Slat shapes",
+              "value": "Ovalon (oval) and CubiQ (square); shapes can be mixed"
+            },
+            {
+              "label": "Finishes",
+              "value": "Oak New York (veneer), Uni white Denver, Uni black Chicago (decor)"
+            },
+            {
+              "label": "Construction",
+              "value": "Aluminium core · double-shelled MDF · seamless wrap"
+            },
+            {
+              "label": "Needed per 1 m width",
+              "value": "8 slats + 1 mounting strip set + 1 connection set"
+            },
+            {
+              "label": "Certificate",
+              "value": "FSC (9 of 10 articles; plastic connection set excluded)"
+            }
+          ]
+        }
+      ],
+      "useCases": {
+        "title": "Ways to zone your home",
+        "items": [
+          "Open-plan living and dining separation",
+          "A home office corner in a shared room",
+          "Sleeping and working zones in a small flat",
+          "Hallway-to-living transitions"
+        ]
+      },
+      "faq": {
+        "title": "Frequently asked questions",
+        "items": [
+          {
+            "q": "How wide can a Divisio divider be?",
+            "a": "The modular system extends without limit in 1 m steps. The mounting strips include cutting marks so you can shorten them every 12.5 cm to fit your exact space."
+          },
+          {
+            "q": "What do I need for 1 m of divider?",
+            "a": "One metre requires 8 slats (Ovalon or CubiQ), 1 colour-matched mounting strip set (top and bottom) and 1 black connection set. Shapes and colours can be mixed."
+          },
+          {
+            "q": "Can I control light and visibility?",
+            "a": "Yes. Each slat rotates through 360° and locks into four set positions, letting you open it for daylight or angle it for extra privacy."
+          },
+          {
+            "q": "Is it made of real wood?",
+            "a": "Oak New York features real lacquered oak veneer designed to match SilentDesign acoustic panels. Uni white Denver and Uni black Chicago are finished in matt decor film."
+          },
+          {
+            "q": "Can I install it myself?",
+            "a": "Ter Hürne describes Divisio as suited to DIY installation. Its integrated spring system lets you fit elements directly without pre-assembling the entire divider."
           }
         ]
       }
@@ -1860,132 +2465,159 @@
   },
   "certificates": {
     "voc-a-plus": {
-      "name": "[DRAFT] VOC A+",
-      "short": "[DRAFT] French emission label",
+      "name": "VOC A+",
+      "short": "The French state emissions label showing the best class (A+) for volatile compounds released into indoor air. All Ter Hürne flooring lines in our range carry class A+.",
       "long": [
-        "[DRAFT] French emission label.",
-        "[DRAFT] Second paragraph."
+        "VOC A+ is the mandatory French label for construction and decoration products used indoors, including flooring, wall panels, paints and adhesives. It rates how much volatile pollutant a product releases into room air on a scale from A+ (very low emissions) to C (high emissions).",
+        "Created by the French state (decree 2011-321, order of 19 April 2011), the label has been mandatory on products sold in France since 1 September 2013. It is a transparent rating rather than a pass/fail stamp.",
+        "Testing measures formaldehyde alongside nine other named pollutants (such as acetaldehyde, toluene and styrene) after the product is installed and dry. In our range, every SPC, LVT, Dureco, Ter Hürne engineered parquet and Hywood floor carries class A+. UniqueDesign wall panels hold class A."
       ],
-      "issuer": "[DRAFT] Ministry of Ecology, France",
+      "issuer": "French State (Ministère de la Transition écologique)",
       "url": "https://www.ecologie.gouv.fr/politiques-publiques/etiquetage-produits-construction"
     },
     "pefc": {
-      "name": "[DRAFT] PEFC",
-      "short": "[DRAFT] Wood from responsibly managed forests",
+      "name": "PEFC",
+      "short": "Confirms that the wood-based part of a product comes from responsibly managed forests verified by independent auditors. Traceability runs from forest to finished item.",
       "long": [
-        "[DRAFT] Wood from responsibly managed forests.",
-        "[DRAFT] Second paragraph."
+        "PEFC (Programme for the Endorsement of Forest Certification) is a global alliance of national forest certification systems. It promotes responsible forest management through independent third-party checks.",
+        "The label applies only to the wood content of a product (not plastic or metal) and confirms it comes from PEFC-certified forests, recycled material or controlled sources. Chain-of-custody certification checks businesses along the supply chain; PEFC reports 29,800 certified companies worldwide.",
+        "Ter Hürne holds PEFC chain-of-custody certificate GFA-COC-500108. In our range, PEFC covers all 35 Dureco floors, 75 of 93 Ter Hürne engineered parquet floors, all 45 Sōya Comfort SEAL floors (for their HDF wood core) and all 28 UniqueDesign wall panels."
       ],
-      "issuer": "[DRAFT] PEFC International",
+      "issuer": "PEFC (Programme for the Endorsement of Forest Certification)",
       "url": "https://www.pefc.org/discover-pefc/what-is-pefc"
     },
     "epd": {
-      "name": "[DRAFT] EPD",
-      "short": "[DRAFT] Published environmental data, checked independently",
+      "name": "EPD",
+      "short": "An independently verified declaration publishing measured environmental impact data such as CO₂. It gives transparent facts instead of broad claims.",
       "long": [
-        "[DRAFT] Published environmental data, checked independently.",
-        "[DRAFT] Second paragraph."
+        "An EPD (Environmental Product Declaration) is a standardised document presenting neutral, objective data on a product's environmental impacts across its life cycle. It is based on a life cycle assessment following ISO 14025 and EN 15804.",
+        "EPDs are published by programme operators such as IBU (Germany) or EPD Hub after independent verification. An EPD is a technical datasheet rather than a grade; IBU notes that EPDs are not intended for direct product-to-product comparison.",
+        "In our data, EPDs cover most Sōya Perform, Sōya Solid, Sōya Pro and Comfort SEAL products. Dureco holds EPD Hub HUB-7440 (valid until 24.09.2031), and manufacturer EPD documents are also published for parquet and Avatara Pro."
       ],
-      "issuer": "[DRAFT] EPD programme operators (e.g. IBU)",
+      "issuer": "EPD programme operators IBU / EPD Hub (independently verified)",
       "url": "https://ibu-epd.com/en/what-is-an-epd/"
     },
     "blue-angel": {
-      "name": "[DRAFT] Blue Angel",
-      "short": "[DRAFT] German government ecolabel for low emissions",
+      "name": "Blue Angel (Blauer Engel)",
+      "short": "The official German government label for low indoor emissions and checked life-cycle criteria. It gives independent confirmation for healthier living spaces.",
       "long": [
-        "[DRAFT] German government ecolabel for low emissions.",
-        "[DRAFT] Second paragraph."
+        "Blue Angel (Blauer Engel) has been the German federal government's environmental label for over 45 years, carried by more than 70,000 products from over 1,800 companies. It is owned by the Federal Environment Ministry, with criteria set by the German Environment Agency (UBA), decisions taken by the Environmental Label Jury, and awards issued by RAL gGmbH.",
+        "As a Type I ecolabel under ISO 14024, it evaluates the whole life cycle against public criteria. Ter Hürne certifies under two standards: DE-UZ 176 for low-emission wood-based floor coverings and panels (at least 50% wood from sustainable forestry and low formaldehyde) and DE-UZ 120 for low-emission elastic floor coverings.",
+        "In our range, DE-UZ 176 covers all 93 Ter Hürne engineered parquet floors, all 66 Hywood floors and all 35 Dureco floors. DE-UZ 120 covers all 37 Avatara products (Perform and Pro). Sōya vinyl lines do not carry Blue Angel."
       ],
-      "issuer": "[DRAFT] German Federal Environment Ministry, RAL gGmbH",
+      "issuer": "RAL gGmbH / German Federal Environment Ministry (UBA)",
       "url": "https://www.blauer-engel.de/en/blue-angel/our-label-environment"
     },
     "fsc": {
-      "name": "[DRAFT] FSC",
-      "short": "[DRAFT] Wood from forests managed to FSC standards",
+      "name": "FSC",
+      "short": "Shows that wood comes from forests managed to protect biodiversity and workers' rights. Independent auditors verify every business along the supply chain.",
       "long": [
-        "[DRAFT] Wood from forests managed to FSC standards.",
-        "[DRAFT] Second paragraph."
+        "FSC (Forest Stewardship Council) is an international non-profit organisation that sets standards for responsible forest management. Independent certification bodies audit both forests and the businesses processing their timber.",
+        "The label appears in three forms: FSC 100%, FSC Recycled and FSC Mix. Audits focus on maintaining biodiversity alongside protecting the rights of workers and Indigenous Peoples.",
+        "Ter Hürne holds FSC chain-of-custody certificate GFA-COC-001364. In our catalogue, FSC covers 62 of 66 Hywood floors, all 35 SilentDesign acoustic panels, 12 of 93 Ter Hürne engineered parquet floors and 9 of 10 Divisio room-divider articles (the plastic connection set is excluded)."
       ],
-      "issuer": "[DRAFT] Forest Stewardship Council",
+      "issuer": "Forest Stewardship Council (FSC)",
       "url": "https://fsc.org/en/about-us"
     }
   },
   "technologies": {
     "nature-protec-evo": {
       "name": "Nature Protec EVO",
-      "short": "[DRAFT] Matt lacquer surface",
+      "short": "Ter Hürne's high-tech matt lacquer that reduces the visibility of scratches and resists dirt in the wood pores. Free of benzophenone.",
       "long": [
-        "[DRAFT] Matt lacquer surface."
+        "Nature Protec EVO (also written EVO Protec by Ter Hürne) is a protective lacquer with a velvety matt appearance. It seals the wood surface so dirt hardly clings to the pores.",
+        "The finish suppresses the visibility of everyday micro-scratches and is formulated without benzophenone. It suits households looking for a natural timber look with straightforward regular cleaning.",
+        "In our catalogue, Nature Protec EVO is used on 34 Ter Hürne engineered parquet floors and 43 Hywood hybrid wood floors."
       ]
     },
     "nature-protec-olio": {
       "name": "Nature Protec OLIO",
-      "short": "[DRAFT] Triple oil surface",
+      "short": "A triple-applied oil system made from sunflower, thistle and soya oils that keeps wood breathable while resisting water and pressure. Free of benzophenone and monomers.",
       "long": [
-        "[DRAFT] Triple oil surface."
+        "Nature Protec OLIO (or OLIO Protec) combines sunflower, thistle and soya oils applied in three coats. The finish nourishes the timber and improves resistance to water, dirt and pressure without closing the natural surface.",
+        "It is free of benzophenone and monomers, rated saliva- and sweat-resistant (DIN 53160), and safe for children's toys (EN 71-3) according to Ter Hürne.",
+        "In our catalogue, Nature Protec OLIO covers 59 Ter Hürne engineered parquet floors and 23 Hywood floors."
       ]
     },
     "clickiteasy": {
       "name": "CLICKitEASY",
-      "short": "[DRAFT] Glue-free click joint",
+      "short": "A floating click system needing virtually no tools: angle the long side in and lock the short ends with light pressure.",
       "long": [
-        "[DRAFT] Glue-free click joint."
+        "CLICKitEASY operates on a patented door-lock principle. You angle the long edge into place and press the short end down gently to lock the joint.",
+        "An integral tongue keeps the connection stable without adhesive and with almost no tools. Floating floors using this system can also be lifted again if needed.",
+        "In our range, CLICKitEASY is used on 77 Ter Hürne engineered parquet floors."
       ]
     },
     "clickiteasy-pro": {
       "name": "CLICKitEASY Pro",
-      "short": "[DRAFT] Click joint with water-repellent profile",
+      "short": "An upgraded click joint with water-repellent profiling, suitable for floating or glue-down fitting. Forms part of Hywood's Aqua Seal protection.",
       "long": [
-        "[DRAFT] Click joint with water-repellent profile."
+        "CLICKitEASY Pro adds water-repellent edge profiling to the standard click mechanism, limiting moisture ingress at the joints when spills occur.",
+        "It supports both floating installation and full glue-down. On Sōya Comfort SEAL it enables straightforward fitting without specialist experience.",
+        "Used on 57 Hywood hybrid wood floors and all 45 Sōya Comfort SEAL floors."
       ]
     },
     "clickiteasy-hb": {
       "name": "CLICKitEASY HB",
-      "short": "[DRAFT] Click joint for herringbone",
+      "short": "A herringbone-specific version of the click system supporting either floating or glue-down installation.",
       "long": [
-        "[DRAFT] Click joint for herringbone."
+        "CLICKitEASY HB (Herringbone) is engineered for short herringbone elements laid at 90-degree angles.",
+        "It allows either floating or full glue-down fitting depending on the subfloor and project needs.",
+        "Found on 9 Hywood herringbone floors and 6 Estate herringbone engineered parquet floors."
       ]
     },
     "lockiteasy": {
       "name": "LOCKitEASY",
-      "short": "[DRAFT] Joint set with hammer and tapping block",
+      "short": "A sturdy click joint for 6 mm rigid SPC floors: elements join with a hammer and tapping block and support DIY installation.",
       "long": [
-        "[DRAFT] Joint set with hammer and tapping block."
+        "LOCKitEASY connects Sōya Perform, Sōya Solid and Avatara Perform planks and tiles using a standard hammer and tapping block, with no specialist machinery required.",
+        "Ter Hürne notes that you can install floating LOCKitEASY floors yourself. Sōya ranges also permit full glue-down by a professional.",
+        "Used across all 104 products in the SPC category."
       ]
     },
     "smartconnect-pro-aqua": {
       "name": "SmartConnect Pro Aqua",
-      "short": "[DRAFT] Click joint that seals against standing water",
+      "short": "Dureco's sealing click joint that prevents standing water from entering the seams for up to 48 hours.",
       "long": [
-        "[DRAFT] Click joint that seals against standing water."
+        "SmartConnect Pro Aqua locks Dureco planks tightly together to seal the edges against standing water. Combined with the swell-resistant wood-fibre core, it protects the entire installed floor for up to 48 hours (ISO 4760 / NALFA).",
+        "Planks join with a hammer and tapping block. Dureco Strong can also be glued down to screed by a professional.",
+        "Standard on all 35 Dureco floors (Strong and Silent)."
       ]
     },
     "multisense-protec": {
       "name": "MultiSense Protec",
-      "short": "[DRAFT] Robust, scratch-resistant Avatara surface",
+      "short": "The protective surface layer on Avatara design floors, built for high scratch resistance and simple everyday upkeep.",
       "long": [
-        "[DRAFT] Robust, scratch-resistant Avatara surface."
+        "MultiSense Protec shields every Avatara floor by Ter Hürne. It protects the HD digital print beneath from everyday wear, footwear and household traffic.",
+        "The super-matt finish cleans easily with PU Cleaner and supports heavy residential and commercial use.",
+        "Used across all 24 Avatara Perform (SPC) and all 13 Avatara Pro (glue-down) floors."
       ]
     },
     "talcusan": {
       "name": "Talcusan®",
-      "short": "[DRAFT] PVC-free Avatara board material",
+      "short": "Avatara's non-vinyl core made from chalk, silicates and around 30% polypropylene (66% recycled). Free of PVC, chlorine, plasticisers and solvents.",
       "long": [
-        "[DRAFT] PVC-free Avatara board material."
+        "Talcusan® is the patented mineral-based core that sets Avatara apart from vinyl floors. It consists primarily of chalk and silicates plus roughly 30% polypropylene, with 66% of that polypropylene sourced from Germany's Green Dot recycling system.",
+        "It is 100% free of PVC, chlorine, plasticisers and solvents, waterproof, and dimensionally stable even in bright rooms exposed to strong sunlight.",
+        "Used across all 24 Avatara Perform (SPC) and 13 Avatara Pro (glue-down LVT) products."
       ]
     },
     "aqua-seal": {
       "name": "Aqua Seal",
-      "short": "[DRAFT] Water protection system of Hywood",
+      "short": "Hywood's three-part moisture defence (core, CLICKitEASY Pro joint and sealed surface), confirmed for 24-hour water resistance on planks.",
       "long": [
-        "[DRAFT] Water protection system of Hywood."
+        "Aqua Seal combines a high-density Aqua Seal core board, water-repellent CLICKitEASY Pro profiling and surface sealing.",
+        "In NALFA testing this delivers 24-hour water protection for Hywood planks. Note that Hywood herringbone is not rated for wet rooms, and no product is intended for shower areas or saunas.",
+        "Used in the Hywood hybrid wood range (66 products)."
       ]
     },
     "wood-powder": {
       "name": "Wood Powder",
-      "short": "[DRAFT] Hywood core of wood powder and resin",
+      "short": "Wood powder fused with high-grade resins under heat and pressure beneath the real oak layer. This makes Hywood three times more resistant to pressure marks than conventional wood floors.",
       "long": [
-        "[DRAFT] Hywood core of wood powder and resin."
+        "Wood Powder technology powers Ter Hürne's Hywood hybrid wood floors. Fine wood fibres and high-grade resins are fused under heat and pressure with both the real-wood top layer and the core.",
+        "The denser structure resists indentations far better than standard timber flooring: Ter Hürne states it is three times more resistant to pressure marks.",
+        "Used across all 66 Hywood hybrid wood products."
       ]
     }
   },
@@ -1996,16 +2628,16 @@
     "learnMore": "Learn more"
   },
   "certificatesPage": {
-    "title": "[DRAFT] Certificates & technologies",
-    "intro": "[DRAFT] What the marks and systems on our floors mean.",
+    "title": "Certificates & technologies",
+    "intro": "What the marks and systems on our floors mean.",
     "certificatesTitle": "Certificates",
     "technologiesTitle": "Technologies",
     "issuer": "Issued by",
     "officialSite": "Official website",
     "breadcrumb": "Certificates",
     "meta": {
-      "title": "[DRAFT] Certificates & technologies | EcoVibeFloors",
-      "description": "[DRAFT] What PEFC, Blue Angel, VOC A+ and Ter Hürne systems mean."
+      "title": "Certificates & technologies | EcoVibeFloors",
+      "description": "What PEFC, FSC, Blue Angel, VOC A+ and EPD mean, and how Ter Hürne systems work."
     }
   }
 }
