@@ -333,7 +333,11 @@
       "solid": "Solid",
       "engineered": "3-layer ",
       "rustic": "Rustic charm",
-      "select": "Select elegance"
+      "select": "Select elegance",
+      "grade-premium-select": "Premium select",
+      "grade-select": "Select elegance",
+      "grade-rustic": "Rustic charm",
+      "grade-bold-rustic": "Bold rustic character"
     },
     "naturalOak": {
       "title": "Natural Oak Floors",
@@ -1714,14 +1718,12 @@
         "stained": "Stained"
       },
       "grade": {
-        "even": "Even",
-        "balanced": "Balanced",
-        "expressive": "Expressive",
-        "impulsive": "Impulsive",
         "select": "Select",
         "rustic": "Rustic",
         "light-rustic": "Light rustic",
-        "natural": "Natural"
+        "natural": "Natural",
+        "premium-select": "Premium select",
+        "bold-rustic": "Bold rustic"
       },
       "system": {
         "click": "Click system",

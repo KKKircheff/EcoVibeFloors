@@ -1,5 +1,6 @@
 import 'server-only';
 import { notFound } from 'next/navigation';
+import { showcaseRank } from '@/lib/products/showcase';
 import { Stack, Typography } from '@mui/material';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
@@ -62,8 +63,10 @@ export default async function CataloguePatternPage({ params }: PatternPageProps)
     const tNames = await getTranslations('collections.names');
 
     const found = await getProductsByCollectionAndPattern(collection, pattern);
-    const products = [...found].sort((a, b) =>
-        a.i18n[locale as 'bg' | 'en'].name.localeCompare(b.i18n[locale as 'bg' | 'en'].name)
+    const products = [...found].sort(
+        (a, b) =>
+            showcaseRank(a) - showcaseRank(b) ||
+            a.i18n[locale as 'bg' | 'en'].name.localeCompare(b.i18n[locale as 'bg' | 'en'].name)
     );
 
     const patternName = tPatterns(pattern as 'plank');

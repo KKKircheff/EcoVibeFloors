@@ -60,7 +60,14 @@ const lower = (v: unknown): string => (typeof v === 'string' ? v.trim().toLowerC
 const nameOf = (p: Product): string => lower(general(p)['Product name'] || p.i18n?.en?.name);
 
 const WOODS = ['oak', 'ash', 'beech', 'walnut'];
-const GRADES = ['even', 'balanced', 'expressive', 'impulsive', 'rustic', 'select', 'light-rustic', 'natural'];
+// Ter Hürne grades are shown in the DIG grade words (founder 2026-12-21), so one grade filter covers both brands.
+const GRADE_UNIFY: Record<string, string> = {
+    even: 'premium-select',
+    balanced: 'select',
+    expressive: 'rustic',
+    impulsive: 'bold-rustic',
+};
+const GRADES = ['premium-select', 'select', 'rustic', 'bold-rustic', 'light-rustic', 'natural'];
 const SERIES = ['pro', 'comfort', 'perform', 'solid'];
 
 function dimension(p: Product, k: 'length' | 'width' | 'thickness'): number | undefined {
@@ -94,7 +101,8 @@ function valueOf(p: Product, key: FilterKey): string | undefined {
         case 'finish':
             return finishOf(p);
         case 'grade': {
-            const grade = lower(g.Grade) || lower(p.woodGrade) || lower(p.specifications?.appearance?.gradeCode);
+            const raw = lower(g.Grade) || lower(p.woodGrade) || lower(p.specifications?.appearance?.gradeCode);
+            const grade = GRADE_UNIFY[raw] ?? raw;
             return GRADES.includes(grade) ? grade : undefined;
         }
         case 'system':
@@ -207,7 +215,12 @@ export function productInfoRow(p: Product): InfoPart[][] {
                   p.specifications?.appearance?.gradeCode ? [{ key: 'name', code: p.specifications.appearance.gradeCode }] : [],
                   p.constructionType ? [{ key: 'name', code: p.constructionType }] : [],
               ]
-            : [part('grade'), part('thickness')];
+            : [
+                  // Same long grade words as DIG ('name' parts = collections.names.*).
+                  productFilterValues(p, 'grade').map((code) => ({ key: 'name' as const, code: `grade-${code}` })),
+                  // Ter Hürne 14 mm parquet is three-layer; other thicknesses are not confirmed, so show the thickness.
+                  productFilterValues(p, 'thickness').includes('14') ? [{ key: 'name' as const, code: 'engineered' }] : part('thickness'),
+              ];
     } else if (category === 'spc' || category === 'lvt') {
         slots = [[...part('brand'), ...part('series')], part('system')];
     } else if (category === 'dureco') {
@@ -282,7 +295,7 @@ export function matchesFilters(values: FilterValues, selected: FilterSelection):
 const VALUE_ORDER: Partial<Record<FilterKey, string[]>> = {
     origin: ['de', 'nl'],
     finish: ['lacquered', 'oiled', 'unfinished', 'stained'],
-    grade: ['even', 'balanced', 'expressive', 'impulsive', 'select', 'rustic', 'light-rustic', 'natural'],
+    grade: ['premium-select', 'select', 'rustic', 'bold-rustic', 'light-rustic', 'natural'],
     system: ['click', 'glue'],
     length: ['lt1000', '1000-1999', 'gte2000'],
     width: ['lt150', '150-199', 'gte200'],

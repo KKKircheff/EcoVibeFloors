@@ -331,7 +331,11 @@
       "solid": "Масив",
       "engineered": "Трислоен",
       "rustic": "Рустик естетика и чар",
-      "select": "Селект елегантност"
+      "select": "Селект елегантност",
+      "grade-premium-select": "Премиум селект",
+      "grade-select": "Селект елегантност",
+      "grade-rustic": "Рустик естетика и чар",
+      "grade-bold-rustic": "Смел рустик характер"
     },
     "naturalOak": {
       "title": "Естествен дъбов паркет",
@@ -1713,14 +1717,12 @@
         "stained": "Оцветена"
       },
       "grade": {
-        "even": "Равномерен",
-        "balanced": "Балансиран",
-        "expressive": "Изразителен",
-        "impulsive": "Силно изразителен",
         "select": "Селект",
         "rustic": "Рустик",
         "light-rustic": "Лек рустик",
-        "natural": "Натурален"
+        "natural": "Натурален",
+        "premium-select": "Премиум селект",
+        "bold-rustic": "Смел рустик"
       },
       "system": {
         "click": "Клик система",

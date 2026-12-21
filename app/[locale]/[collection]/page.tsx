@@ -1,5 +1,6 @@
 import 'server-only';
 import { notFound } from 'next/navigation';
+import { roomImageIndex, showcaseRank } from '@/lib/products/showcase';
 import { Stack, Typography } from '@mui/material';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
@@ -59,17 +60,24 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     const tNames = await getTranslations('collections.names');
 
     const products = await getProductsByCollection(collection);
-    const sortedProducts = [...products].sort((a, b) =>
-        a.i18n[locale as 'bg' | 'en'].name.localeCompare(b.i18n[locale as 'bg' | 'en'].name)
+    const sortedProducts = [...products].sort(
+        (a, b) =>
+            showcaseRank(a) - showcaseRank(b) ||
+            a.i18n[locale as 'bg' | 'en'].name.localeCompare(b.i18n[locale as 'bg' | 'en'].name)
     );
 
     // One card per pattern that really has public products. Drafts are filtered out upstream.
     const cards = CATALOGUE_PATTERNS[collection].flatMap((pattern) => {
-        const first = products.find((p) => p.pattern === pattern);
+        // The category card is a mood picture: prefer the lead product line, then a product with a room photo.
+        const first = products
+            .filter((p) => p.pattern === pattern)
+            .sort((a, b) => showcaseRank(a) - showcaseRank(b) || Number(roomImageIndex(b) >= 0) - Number(roomImageIndex(a) >= 0))[0];
         if (!first) return [];
 
-        const mainName = first.images[first.displayImages?.[0] ?? 0] ?? first.images[0];
-        const hoverName = first.images[first.displayImages?.[1] ?? 1] ?? mainName;
+        const room = roomImageIndex(first);
+        const closeName = first.images[first.displayImages?.[0] ?? 0] ?? first.images[0];
+        const mainName = room >= 0 ? first.images[room] : closeName;
+        const hoverName = room >= 0 ? closeName : (first.images[first.displayImages?.[1] ?? 1] ?? mainName);
         if (!mainName) return [];
 
         return [{
