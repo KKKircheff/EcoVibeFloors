@@ -36,6 +36,10 @@ export const footerData = {
             title: 'blog' as FooterLinkKeys,
             link: '/blog',
         },
+        {
+            title: 'certificates' as FooterLinkKeys,
+            link: '/certificates',
+        },
     ],
     support: [
         {

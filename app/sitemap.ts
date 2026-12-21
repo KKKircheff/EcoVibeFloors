@@ -70,6 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         {path: '/hybrid-wood'},
         {path: '/contact'},
         {path: '/blog'},
+        {path: '/certificates'},
         {path: '/hybrid-wood/what-is-hybrid-wood'},
         {path: '/parquet/what-is-oak-flooring'},
         {path: '/parquet/treatments'},

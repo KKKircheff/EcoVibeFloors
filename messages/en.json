@@ -182,7 +182,8 @@
       "group_title_policies": "Policies",
       "group_title_resources": "Resources",
       "group_title_shortcuts": "Shortcuts",
-      "group_title_support": "Support"
+      "group_title_support": "Support",
+      "certificates": "Certificates"
     },
     "social": {
       "followUs": "FOLLOW US:",
@@ -1643,28 +1644,54 @@
         ]
       },
       "features": [
-        { "icon": "water", "title": "[DRAFT] Waterproof", "description": "[DRAFT] The core does not absorb water." },
-        { "icon": "scratch", "title": "[DRAFT] Scratch resistant", "description": "[DRAFT] A hard wear layer protects the decor." }
+        {
+          "icon": "water",
+          "title": "[DRAFT] Waterproof",
+          "description": "[DRAFT] The core does not absorb water."
+        },
+        {
+          "icon": "scratch",
+          "title": "[DRAFT] Scratch resistant",
+          "description": "[DRAFT] A hard wear layer protects the decor."
+        }
       ],
       "specs": [
         {
           "title": "[DRAFT] Technical data",
           "rows": [
-            { "label": "[DRAFT] Thickness", "value": "[DRAFT] 6 mm" },
-            { "label": "[DRAFT] Core", "value": "[DRAFT] Rigid SPC" },
-            { "label": "[DRAFT] Installation", "value": "[DRAFT] Click system" }
+            {
+              "label": "[DRAFT] Thickness",
+              "value": "[DRAFT] 6 mm"
+            },
+            {
+              "label": "[DRAFT] Core",
+              "value": "[DRAFT] Rigid SPC"
+            },
+            {
+              "label": "[DRAFT] Installation",
+              "value": "[DRAFT] Click system"
+            }
           ]
         }
       ],
       "useCases": {
         "title": "[DRAFT] Where to use it",
-        "items": ["[DRAFT] Kitchens and bathrooms", "[DRAFT] Offices and shops"]
+        "items": [
+          "[DRAFT] Kitchens and bathrooms",
+          "[DRAFT] Offices and shops"
+        ]
       },
       "faq": {
         "title": "[DRAFT] Questions and answers",
         "items": [
-          { "q": "[DRAFT] Can I use SPC with underfloor heating?", "a": "[DRAFT] Yes. Sample answer." },
-          { "q": "[DRAFT] Is SPC waterproof?", "a": "[DRAFT] Yes. Sample answer." }
+          {
+            "q": "[DRAFT] Can I use SPC with underfloor heating?",
+            "a": "[DRAFT] Yes. Sample answer."
+          },
+          {
+            "q": "[DRAFT] Is SPC waterproof?",
+            "a": "[DRAFT] Yes. Sample answer."
+          }
         ]
       }
     }
@@ -1829,6 +1856,156 @@
         "uni-white": "Uni white",
         "uni-black": "Uni black"
       }
+    }
+  },
+  "certificates": {
+    "voc-a-plus": {
+      "name": "[DRAFT] VOC A+",
+      "short": "[DRAFT] French emission label",
+      "long": [
+        "[DRAFT] French emission label.",
+        "[DRAFT] Second paragraph."
+      ],
+      "issuer": "[DRAFT] Ministry of Ecology, France",
+      "url": "https://www.ecologie.gouv.fr/politiques-publiques/etiquetage-produits-construction"
+    },
+    "pefc": {
+      "name": "[DRAFT] PEFC",
+      "short": "[DRAFT] Wood from responsibly managed forests",
+      "long": [
+        "[DRAFT] Wood from responsibly managed forests.",
+        "[DRAFT] Second paragraph."
+      ],
+      "issuer": "[DRAFT] PEFC International",
+      "url": "https://www.pefc.org/discover-pefc/what-is-pefc"
+    },
+    "epd": {
+      "name": "[DRAFT] EPD",
+      "short": "[DRAFT] Published environmental data, checked independently",
+      "long": [
+        "[DRAFT] Published environmental data, checked independently.",
+        "[DRAFT] Second paragraph."
+      ],
+      "issuer": "[DRAFT] EPD programme operators (e.g. IBU)",
+      "url": "https://ibu-epd.com/en/what-is-an-epd/"
+    },
+    "blue-angel": {
+      "name": "[DRAFT] Blue Angel",
+      "short": "[DRAFT] German government ecolabel for low emissions",
+      "long": [
+        "[DRAFT] German government ecolabel for low emissions.",
+        "[DRAFT] Second paragraph."
+      ],
+      "issuer": "[DRAFT] German Federal Environment Ministry, RAL gGmbH",
+      "url": "https://www.blauer-engel.de/en/blue-angel/our-label-environment"
+    },
+    "fsc": {
+      "name": "[DRAFT] FSC",
+      "short": "[DRAFT] Wood from forests managed to FSC standards",
+      "long": [
+        "[DRAFT] Wood from forests managed to FSC standards.",
+        "[DRAFT] Second paragraph."
+      ],
+      "issuer": "[DRAFT] Forest Stewardship Council",
+      "url": "https://fsc.org/en/about-us"
+    }
+  },
+  "technologies": {
+    "nature-protec-evo": {
+      "name": "Nature Protec EVO",
+      "short": "[DRAFT] Matt lacquer surface",
+      "long": [
+        "[DRAFT] Matt lacquer surface."
+      ]
+    },
+    "nature-protec-olio": {
+      "name": "Nature Protec OLIO",
+      "short": "[DRAFT] Triple oil surface",
+      "long": [
+        "[DRAFT] Triple oil surface."
+      ]
+    },
+    "clickiteasy": {
+      "name": "CLICKitEASY",
+      "short": "[DRAFT] Glue-free click joint",
+      "long": [
+        "[DRAFT] Glue-free click joint."
+      ]
+    },
+    "clickiteasy-pro": {
+      "name": "CLICKitEASY Pro",
+      "short": "[DRAFT] Click joint with water-repellent profile",
+      "long": [
+        "[DRAFT] Click joint with water-repellent profile."
+      ]
+    },
+    "clickiteasy-hb": {
+      "name": "CLICKitEASY HB",
+      "short": "[DRAFT] Click joint for herringbone",
+      "long": [
+        "[DRAFT] Click joint for herringbone."
+      ]
+    },
+    "lockiteasy": {
+      "name": "LOCKitEASY",
+      "short": "[DRAFT] Joint set with hammer and tapping block",
+      "long": [
+        "[DRAFT] Joint set with hammer and tapping block."
+      ]
+    },
+    "smartconnect-pro-aqua": {
+      "name": "SmartConnect Pro Aqua",
+      "short": "[DRAFT] Click joint that seals against standing water",
+      "long": [
+        "[DRAFT] Click joint that seals against standing water."
+      ]
+    },
+    "multisense-protec": {
+      "name": "MultiSense Protec",
+      "short": "[DRAFT] Robust, scratch-resistant Avatara surface",
+      "long": [
+        "[DRAFT] Robust, scratch-resistant Avatara surface."
+      ]
+    },
+    "talcusan": {
+      "name": "Talcusan®",
+      "short": "[DRAFT] PVC-free Avatara board material",
+      "long": [
+        "[DRAFT] PVC-free Avatara board material."
+      ]
+    },
+    "aqua-seal": {
+      "name": "Aqua Seal",
+      "short": "[DRAFT] Water protection system of Hywood",
+      "long": [
+        "[DRAFT] Water protection system of Hywood."
+      ]
+    },
+    "wood-powder": {
+      "name": "Wood Powder",
+      "short": "[DRAFT] Hywood core of wood powder and resin",
+      "long": [
+        "[DRAFT] Hywood core of wood powder and resin."
+      ]
+    }
+  },
+  "certificatesBlock": {
+    "title": "Certificates & technologies",
+    "certificates": "Certificates",
+    "technologies": "Technologies",
+    "learnMore": "Learn more"
+  },
+  "certificatesPage": {
+    "title": "[DRAFT] Certificates & technologies",
+    "intro": "[DRAFT] What the marks and systems on our floors mean.",
+    "certificatesTitle": "Certificates",
+    "technologiesTitle": "Technologies",
+    "issuer": "Issued by",
+    "officialSite": "Official website",
+    "breadcrumb": "Certificates",
+    "meta": {
+      "title": "[DRAFT] Certificates & technologies | EcoVibeFloors",
+      "description": "[DRAFT] What PEFC, Blue Angel, VOC A+ and Ter Hürne systems mean."
     }
   }
 }

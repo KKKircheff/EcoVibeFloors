@@ -21,6 +21,9 @@ import { toRouteCollection } from '@/lib/products/catalogue';
 import { getPriceUnit, type Product } from '@/types/products';
 import { getStorageUrl } from '@/lib/utils/getStorageUrl';
 import { buildSpecCategories } from './catalogueSpecCategories';
+import { productCertificates, productTechnologies } from '@/lib/products/certificates';
+import { CertLinkedText } from '@/components/atoms/typography/CertLinkedText';
+import { CertificatesBlock, visibleCertIds } from '@/components/organisms/certificates/CertificatesBlock';
 
 interface CatalogueProductDetailProps {
     product: Product;
@@ -72,6 +75,11 @@ export async function CatalogueProductDetail({
     const imageUrls = product.images.map(
         (image) => getStorageUrl(product.collection, product.pattern, product.sku, image).full
     );
+
+    const certs = productCertificates(product);
+    const techs = productTechnologies(product);
+    const { certIds, techIds } = await visibleCertIds(certs, techs);
+    const linkIds = [...certIds, ...techIds];
 
     const specCategories = buildSpecCategories(product, (key) => tProducts(key as 'price'));
     const canonicalUrl = `https://ecovibefloors.com/${locale}/${routeCollection}/${pattern}/${slug}`;
@@ -166,7 +174,7 @@ export async function CatalogueProductDetail({
                                 <>
                                     <Divider />
                                     <Typography variant="body1" color="info.400">
-                                        {content.description}
+                                        <CertLinkedText text={content.description} ids={linkIds} />
                                     </Typography>
                                 </>
                             )}
@@ -202,7 +210,7 @@ export async function CatalogueProductDetail({
                                         <Stack spacing={1}>
                                             {content.features.slice(0, 5).map((feature, index) => (
                                                 <Typography key={index} variant="body1" color="info.400">
-                                                    • {feature}
+                                                    • <CertLinkedText text={feature} ids={linkIds} />
                                                 </Typography>
                                             ))}
                                         </Stack>
@@ -213,6 +221,12 @@ export async function CatalogueProductDetail({
                     </Grid>
                 </Grid>
             </PageLayoutContainer>
+
+            {linkIds.length > 0 && (
+                <PageLayoutContainer bgcolor="grey.50" py={{ xs: 4, md: 8 }}>
+                    <CertificatesBlock certificateIds={certIds} technologyIds={techIds} />
+                </PageLayoutContainer>
+            )}
 
             {specCategories.length > 0 && (
                 <PageLayoutContainer bgcolor="background.default" py={{ xs: 3, md: 6 }}>

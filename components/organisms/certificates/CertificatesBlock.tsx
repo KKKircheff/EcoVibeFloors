@@ -1,0 +1,88 @@
+import 'server-only';
+import { Grid, Stack, Typography } from '@mui/material';
+import { getTranslations } from 'next-intl/server';
+
+import { Link } from '@/i18n/navigation';
+import { BlogTitle } from '@/components/atoms/typography/BlogTitle';
+import { certificateIcon } from '@/components/organisms/certificates/certificateIcons';
+import { navbarHeight } from '@/lib/styles/navbarHeight';
+import type { CertificateId, TechnologyId } from '@/lib/products/certificates';
+
+// The navbar is fixed, so a scrolled-to item needs room above it.
+export const certScrollMargin = {
+    xs: `calc(${navbarHeight.xs} + 16px)`,
+    md: `calc(${navbarHeight.md} + 16px)`,
+};
+
+interface VisibleIds {
+    certIds: CertificateId[];
+    techIds: TechnologyId[];
+}
+
+/**
+ * Keeps only ids that have copy in messages (deploy guard: no copy, no item).
+ * Pages pass the same list to CertLinkedText, so a link never points to a missing item.
+ */
+export async function visibleCertIds(certs: CertificateId[], techs: TechnologyId[]): Promise<VisibleIds> {
+    const t = await getTranslations();
+    return {
+        certIds: certs.filter((id) => t.has(`certificates.${id}.name`)),
+        techIds: techs.filter((id) => t.has(`technologies.${id}.name`)),
+    };
+}
+
+interface CertificatesBlockProps {
+    certificateIds: CertificateId[];
+    technologyIds: TechnologyId[];
+}
+
+/** Small block under the product info: this product's certificates and technologies only. */
+export async function CertificatesBlock({ certificateIds, technologyIds }: CertificatesBlockProps) {
+    const { certIds, techIds } = await visibleCertIds(certificateIds, technologyIds);
+    if (certIds.length === 0 && techIds.length === 0) return null;
+
+    const t = await getTranslations();
+
+    const renderGroup = (label: string, namespace: 'certificates' | 'technologies', ids: string[]) =>
+        ids.length > 0 && (
+            <Stack spacing={2}>
+                <Typography variant="h6" fontWeight={500} component="h3">
+                    {label}
+                </Typography>
+                <Grid container spacing={3}>
+                    {ids.map((id) => (
+                        <Grid key={id} size={{ xs: 12, sm: 6, md: 4 }}>
+                            <Stack id={`cert-${id}`} direction="row" spacing={2} sx={{ scrollMarginTop: certScrollMargin }}>
+                                <Typography component="div" color="primary.500" sx={{ flexShrink: 0 }}>
+                                    {certificateIcon(id)}
+                                </Typography>
+                                <Stack spacing={0.5}>
+                                    <Typography variant="subtitle1" fontWeight={600} component="h4">
+                                        {t(`${namespace}.${id}.name`)}
+                                    </Typography>
+                                    {t.has(`${namespace}.${id}.short`) && (
+                                        <Typography variant="body2" color="info.400">
+                                            {t(`${namespace}.${id}.short`)}
+                                        </Typography>
+                                    )}
+                                    <Link href={`/certificates#${id}`} style={{ textDecoration: 'none' }}>
+                                        <Typography variant="body2" color="primary" sx={{ '&:hover': { textDecoration: 'underline' } }}>
+                                            {t('certificatesBlock.learnMore')}
+                                        </Typography>
+                                    </Link>
+                                </Stack>
+                            </Stack>
+                        </Grid>
+                    ))}
+                </Grid>
+            </Stack>
+        );
+
+    return (
+        <Stack spacing={4}>
+            <BlogTitle component="h2">{t('certificatesBlock.title')}</BlogTitle>
+            {renderGroup(t('certificatesBlock.certificates'), 'certificates', certIds)}
+            {renderGroup(t('certificatesBlock.technologies'), 'technologies', techIds)}
+        </Stack>
+    );
+}

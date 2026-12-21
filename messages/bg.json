@@ -182,7 +182,8 @@
       "group_title_policies": "Политики",
       "group_title_resources": "Ресурси",
       "group_title_shortcuts": "Преки пътища",
-      "group_title_support": "Поддръжка"
+      "group_title_support": "Поддръжка",
+      "certificates": "Сертификати"
     },
     "social": {
       "followUs": "ПОСЛЕДВАЙТЕ НИ:",
@@ -1642,28 +1643,54 @@
         ]
       },
       "features": [
-        { "icon": "water", "title": "[DRAFT] Водоустойчива", "description": "[DRAFT] Сърцевината не попива вода." },
-        { "icon": "scratch", "title": "[DRAFT] Устойчива на надраскване", "description": "[DRAFT] Твърд износоустойчив слой пази декора." }
+        {
+          "icon": "water",
+          "title": "[DRAFT] Водоустойчива",
+          "description": "[DRAFT] Сърцевината не попива вода."
+        },
+        {
+          "icon": "scratch",
+          "title": "[DRAFT] Устойчива на надраскване",
+          "description": "[DRAFT] Твърд износоустойчив слой пази декора."
+        }
       ],
       "specs": [
         {
           "title": "[DRAFT] Технически данни",
           "rows": [
-            { "label": "[DRAFT] Дебелина", "value": "[DRAFT] 6 мм" },
-            { "label": "[DRAFT] Сърцевина", "value": "[DRAFT] Твърда SPC" },
-            { "label": "[DRAFT] Монтаж", "value": "[DRAFT] Клик система" }
+            {
+              "label": "[DRAFT] Дебелина",
+              "value": "[DRAFT] 6 мм"
+            },
+            {
+              "label": "[DRAFT] Сърцевина",
+              "value": "[DRAFT] Твърда SPC"
+            },
+            {
+              "label": "[DRAFT] Монтаж",
+              "value": "[DRAFT] Клик система"
+            }
           ]
         }
       ],
       "useCases": {
         "title": "[DRAFT] Къде да я използвате",
-        "items": ["[DRAFT] Кухни и бани", "[DRAFT] Офиси и магазини"]
+        "items": [
+          "[DRAFT] Кухни и бани",
+          "[DRAFT] Офиси и магазини"
+        ]
       },
       "faq": {
         "title": "[DRAFT] Въпроси и отговори",
         "items": [
-          { "q": "[DRAFT] Може ли SPC да се ползва с подово отопление?", "a": "[DRAFT] Да. Примерен отговор." },
-          { "q": "[DRAFT] Водоустойчива ли е SPC?", "a": "[DRAFT] Да. Примерен отговор." }
+          {
+            "q": "[DRAFT] Може ли SPC да се ползва с подово отопление?",
+            "a": "[DRAFT] Да. Примерен отговор."
+          },
+          {
+            "q": "[DRAFT] Водоустойчива ли е SPC?",
+            "a": "[DRAFT] Да. Примерен отговор."
+          }
         ]
       }
     }
@@ -1828,6 +1855,156 @@
         "uni-white": "Uni white",
         "uni-black": "Uni black"
       }
+    }
+  },
+  "certificates": {
+    "voc-a-plus": {
+      "name": "[DRAFT] VOC A+",
+      "short": "[DRAFT] Френски етикет за емисии",
+      "long": [
+        "[DRAFT] Френски етикет за емисии.",
+        "[DRAFT] Втори абзац."
+      ],
+      "issuer": "[DRAFT] Министерство на екологията, Франция",
+      "url": "https://www.ecologie.gouv.fr/politiques-publiques/etiquetage-produits-construction"
+    },
+    "pefc": {
+      "name": "[DRAFT] PEFC",
+      "short": "[DRAFT] Дървесина от отговорно управлявани гори",
+      "long": [
+        "[DRAFT] Дървесина от отговорно управлявани гори.",
+        "[DRAFT] Втори абзац."
+      ],
+      "issuer": "[DRAFT] PEFC International",
+      "url": "https://www.pefc.org/discover-pefc/what-is-pefc"
+    },
+    "epd": {
+      "name": "[DRAFT] EPD",
+      "short": "[DRAFT] Публикувани данни за околната среда, проверени независимо",
+      "long": [
+        "[DRAFT] Публикувани данни за околната среда, проверени независимо.",
+        "[DRAFT] Втори абзац."
+      ],
+      "issuer": "[DRAFT] Оператори на EPD програми (напр. IBU)",
+      "url": "https://ibu-epd.com/en/what-is-an-epd/"
+    },
+    "blue-angel": {
+      "name": "[DRAFT] Син ангел (Blue Angel)",
+      "short": "[DRAFT] Германски държавен еко етикет за ниски емисии",
+      "long": [
+        "[DRAFT] Германски държавен еко етикет за ниски емисии.",
+        "[DRAFT] Втори абзац."
+      ],
+      "issuer": "[DRAFT] Федерално министерство на околната среда на Германия, RAL gGmbH",
+      "url": "https://www.blauer-engel.de/en/blue-angel/our-label-environment"
+    },
+    "fsc": {
+      "name": "[DRAFT] FSC",
+      "short": "[DRAFT] Дървесина от гори, управлявани по стандартите на FSC",
+      "long": [
+        "[DRAFT] Дървесина от гори, управлявани по стандартите на FSC.",
+        "[DRAFT] Втори абзац."
+      ],
+      "issuer": "[DRAFT] Forest Stewardship Council",
+      "url": "https://fsc.org/en/about-us"
+    }
+  },
+  "technologies": {
+    "nature-protec-evo": {
+      "name": "Nature Protec EVO",
+      "short": "[DRAFT] Матова лакирана повърхност",
+      "long": [
+        "[DRAFT] Матова лакирана повърхност."
+      ]
+    },
+    "nature-protec-olio": {
+      "name": "Nature Protec OLIO",
+      "short": "[DRAFT] Повърхност с трикратно олио",
+      "long": [
+        "[DRAFT] Повърхност с трикратно олио."
+      ]
+    },
+    "clickiteasy": {
+      "name": "CLICKitEASY",
+      "short": "[DRAFT] Клик връзка без лепило",
+      "long": [
+        "[DRAFT] Клик връзка без лепило."
+      ]
+    },
+    "clickiteasy-pro": {
+      "name": "CLICKitEASY Pro",
+      "short": "[DRAFT] Клик връзка с водоотблъскващ профил",
+      "long": [
+        "[DRAFT] Клик връзка с водоотблъскващ профил."
+      ]
+    },
+    "clickiteasy-hb": {
+      "name": "CLICKitEASY HB",
+      "short": "[DRAFT] Клик връзка за рибена кост",
+      "long": [
+        "[DRAFT] Клик връзка за рибена кост."
+      ]
+    },
+    "lockiteasy": {
+      "name": "LOCKitEASY",
+      "short": "[DRAFT] Връзка с чук и блок за почукване",
+      "long": [
+        "[DRAFT] Връзка с чук и блок за почукване."
+      ]
+    },
+    "smartconnect-pro-aqua": {
+      "name": "SmartConnect Pro Aqua",
+      "short": "[DRAFT] Клик връзка, която запечатва фугите срещу застояла вода",
+      "long": [
+        "[DRAFT] Клик връзка, която запечатва фугите срещу застояла вода."
+      ]
+    },
+    "multisense-protec": {
+      "name": "MultiSense Protec",
+      "short": "[DRAFT] Здрава повърхност на Avatara, устойчива на драскотини",
+      "long": [
+        "[DRAFT] Здрава повърхност на Avatara, устойчива на драскотини."
+      ]
+    },
+    "talcusan": {
+      "name": "Talcusan®",
+      "short": "[DRAFT] Основа на Avatara без PVC",
+      "long": [
+        "[DRAFT] Основа на Avatara без PVC."
+      ]
+    },
+    "aqua-seal": {
+      "name": "Aqua Seal",
+      "short": "[DRAFT] Система за водозащита на Hywood",
+      "long": [
+        "[DRAFT] Система за водозащита на Hywood."
+      ]
+    },
+    "wood-powder": {
+      "name": "Wood Powder",
+      "short": "[DRAFT] Ядро на Hywood от дървесен прах и смола",
+      "long": [
+        "[DRAFT] Ядро на Hywood от дървесен прах и смола."
+      ]
+    }
+  },
+  "certificatesBlock": {
+    "title": "Сертификати и технологии",
+    "certificates": "Сертификати",
+    "technologies": "Технологии",
+    "learnMore": "Научете повече"
+  },
+  "certificatesPage": {
+    "title": "[DRAFT] Сертификати и технологии",
+    "intro": "[DRAFT] Какво означават знаците и системите, които виждате при нашите подове.",
+    "certificatesTitle": "Сертификати",
+    "technologiesTitle": "Технологии",
+    "issuer": "Издава",
+    "officialSite": "Официален сайт",
+    "breadcrumb": "Сертификати",
+    "meta": {
+      "title": "[DRAFT] Сертификати и технологии | EcoVibeFloors",
+      "description": "[DRAFT] Какво означават PEFC, Blue Angel, VOC A+ и системите на Ter Hürne."
     }
   }
 }

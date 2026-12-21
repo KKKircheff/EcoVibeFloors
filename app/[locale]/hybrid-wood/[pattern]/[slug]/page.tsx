@@ -19,6 +19,9 @@ import { routing } from '@/i18n/routing';
 import { Messages } from '@/global';
 import { getStorageUrl, shareImageUrl } from '@/lib/utils/getStorageUrl';
 import { getAllProducts, getProductBySlug } from '@/lib/firebase/admin-products';
+import { productCertificates, productTechnologies } from '@/lib/products/certificates';
+import { CertLinkedText } from '@/components/atoms/typography/CertLinkedText';
+import { CertificatesBlock, visibleCertIds } from '@/components/organisms/certificates/CertificatesBlock';
 
 export const dynamicParams = true;
 
@@ -286,6 +289,9 @@ export default async function HybridWoodProductPage({ params }: ProductDetailPag
 
     const canonicalUrl = `https://ecovibefloors.com/${locale}/hybrid-wood/${product.pattern}/${product.slug}`;
 
+    const { certIds, techIds } = await visibleCertIds(productCertificates(product), productTechnologies(product));
+    const linkIds = [...certIds, ...techIds];
+
     return (
         <Stack>
             <ProductJsonLd
@@ -367,7 +373,7 @@ export default async function HybridWoodProductPage({ params }: ProductDetailPag
                             {/* Description */}
                             {localizedContent.description && (
                                 <Typography variant="body1" color="info.400">
-                                    {localizedContent.description}
+                                    <CertLinkedText text={localizedContent.description} ids={linkIds} />
                                 </Typography>
                             )}
 
@@ -395,7 +401,7 @@ export default async function HybridWoodProductPage({ params }: ProductDetailPag
                                     <Stack spacing={1}>
                                         {localizedContent.features.slice(0, 5).map((feature, index) => (
                                             <Typography key={index} variant="body1" color="info.400">
-                                                • {feature}
+                                                • <CertLinkedText text={feature} ids={linkIds} />
                                             </Typography>
                                         ))}
                                     </Stack>
@@ -418,6 +424,12 @@ export default async function HybridWoodProductPage({ params }: ProductDetailPag
                     </Grid>
                 </Grid>
             </PageLayoutContainer>
+
+            {linkIds.length > 0 && (
+                <PageLayoutContainer bgcolor="grey.50" py={{ xs: 4, md: 8 }}>
+                    <CertificatesBlock certificateIds={certIds} technologyIds={techIds} />
+                </PageLayoutContainer>
+            )}
 
             {/* Product Specifications Section */}
             {specCategories.length > 0 && (
