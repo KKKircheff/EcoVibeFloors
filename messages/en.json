@@ -1633,6 +1633,42 @@
       }
     }
   },
+  "categoryInfo": {
+    "spc": {
+      "intro": {
+        "title": "[DRAFT] What is SPC flooring",
+        "paragraphs": [
+          "[DRAFT] SPC is a rigid floor with a stone-plastic core. It stays flat and does not swell.",
+          "[DRAFT] It suits busy rooms, kitchens and bathrooms."
+        ]
+      },
+      "features": [
+        { "icon": "water", "title": "[DRAFT] Waterproof", "description": "[DRAFT] The core does not absorb water." },
+        { "icon": "scratch", "title": "[DRAFT] Scratch resistant", "description": "[DRAFT] A hard wear layer protects the decor." }
+      ],
+      "specs": [
+        {
+          "title": "[DRAFT] Technical data",
+          "rows": [
+            { "label": "[DRAFT] Thickness", "value": "[DRAFT] 6 mm" },
+            { "label": "[DRAFT] Core", "value": "[DRAFT] Rigid SPC" },
+            { "label": "[DRAFT] Installation", "value": "[DRAFT] Click system" }
+          ]
+        }
+      ],
+      "useCases": {
+        "title": "[DRAFT] Where to use it",
+        "items": ["[DRAFT] Kitchens and bathrooms", "[DRAFT] Offices and shops"]
+      },
+      "faq": {
+        "title": "[DRAFT] Questions and answers",
+        "items": [
+          { "q": "[DRAFT] Can I use SPC with underfloor heating?", "a": "[DRAFT] Yes. Sample answer." },
+          { "q": "[DRAFT] Is SPC waterproof?", "a": "[DRAFT] Yes. Sample answer." }
+        ]
+      }
+    }
+  },
   "catalogue": {
     "spc": {
       "title": "SPC floors – rigid and waterproof",

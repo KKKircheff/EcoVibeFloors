@@ -8,12 +8,14 @@ export interface SpecItem {
 }
 
 export interface SpecCategory {
-    titleKey: string;
+    titleKey?: string;
+    /** Already translated group title. Wins over titleKey. */
+    title?: string;
     specs: SpecItem[] | string[]; // Can be pre-translated or translation keys
 }
 
 export interface ProductSpecsProps {
-    translationKey: string;
+    translationKey?: string;
     specCategories: SpecCategory[];
     title?: string;
 }
@@ -23,6 +25,7 @@ export async function ProductSpecs({
     specCategories,
     title
 }: ProductSpecsProps) {
+    // Only key-based specs need a namespace; pre-translated groups (category info) pass none.
     const t = await getTranslations(translationKey);
 
     return (
@@ -31,7 +34,7 @@ export async function ProductSpecs({
                 <Grid key={categoryIndex} size={{ xs: 12, md: 6 }}>
                     <Stack p={3} px={{ xs: 0, md: 3 }}>
                         <Typography variant="h6" color="info.500" fontWeight={500} pb={3}>
-                            {t(category.titleKey)}
+                            {category.title ?? (category.titleKey ? t(category.titleKey) : '')}
                         </Typography>
                         <Stack spacing={2}>
                             {category.specs.map((spec, specIndex) => {

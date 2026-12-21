@@ -1,6 +1,6 @@
 import 'server-only';
 import { notFound } from 'next/navigation';
-import { roomImageIndex, showcaseRank } from '@/lib/products/showcase';
+import { pickShowcaseProduct, showcaseImageNames, showcaseRank } from '@/lib/products/showcase';
 import { Stack, Typography } from '@mui/material';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
@@ -11,6 +11,7 @@ import Breadcrumb from '@/components/molecules/breadcrumb/Breadcrumb';
 import { MobileShowroomCta } from '@/components/molecules/cta/MobileShowroomCta';
 import { ProductCollectionGrid } from '@/components/organisms/grids/ProductCollectionGrid';
 import { CategoryProducts } from '@/components/organisms/filters/CategoryProducts';
+import { CategoryInfoSections } from '@/components/organisms/category-info/CategoryInfoSections';
 import { routing } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo';
 import { getProductsByCollection } from '@/lib/firebase/admin-products';
@@ -69,16 +70,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     // One card per pattern that really has public products. Drafts are filtered out upstream.
     const cards = CATALOGUE_PATTERNS[collection].flatMap((pattern) => {
         // The category card is a mood picture: prefer the lead product line, then a product with a room photo.
-        const first = products
-            .filter((p) => p.pattern === pattern)
-            .sort((a, b) => showcaseRank(a) - showcaseRank(b) || Number(roomImageIndex(b) >= 0) - Number(roomImageIndex(a) >= 0))[0];
+        const first = pickShowcaseProduct(products.filter((p) => p.pattern === pattern));
         if (!first) return [];
 
-        const room = roomImageIndex(first);
-        const closeName = first.images[first.displayImages?.[0] ?? 0] ?? first.images[0];
-        const mainName = room >= 0 ? first.images[room] : closeName;
-        const hoverName = room >= 0 ? closeName : (first.images[first.displayImages?.[1] ?? 1] ?? mainName);
-        if (!mainName) return [];
+        const { mainName, hoverName } = showcaseImageNames(first);
+        if (!mainName || !hoverName) return [];
 
         return [{
             title: tPatterns(pattern),
@@ -89,6 +85,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             navigationUrl: `/${collection}/${pattern}`,
         }];
     });
+
+    // Intro photo: a room shot from the lead product, else its main picture. None → text-only intro.
+    const introProduct = pickShowcaseProduct(products);
+    const introName = introProduct && (showcaseImageNames(introProduct).roomName ?? showcaseImageNames(introProduct).mainName);
+    const introImage =
+        introProduct && introName
+            ? getStorageUrl(collection, introProduct.pattern, introProduct.sku, introName).full
+            : undefined;
 
     const breadcrumbItems = [
         { label: tBreadcrumb('home'), href: '/' },
@@ -120,15 +124,17 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 )}
             </PageLayoutContainer>
 
+            <CategoryInfoSections category={collection} introImage={introImage} />
+
+            <PageLayoutContainer bgcolor="grey.50" py={{ xs: 6, md: 10 }}>
+                <MobileShowroomCta />
+            </PageLayoutContainer>
+
             {products.length > 0 && (
                 <PageLayoutContainer bgcolor="white" py={{ xs: 6, md: 10 }} id="products">
                     <CategoryProducts category={collection} products={sortedProducts} showPriceUnit />
                 </PageLayoutContainer>
             )}
-
-            <PageLayoutContainer bgcolor="grey.50" py={{ xs: 6, md: 10 }}>
-                <MobileShowroomCta />
-            </PageLayoutContainer>
 
             <PageLayoutContainer pt={10} bgcolor="info.800">
                 <Footer />

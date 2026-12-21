@@ -61,12 +61,6 @@ export default async function HybridWoodPage({ params }: HybridWoodPageProps) {
                 <HybridWoodStyles />
             </PageLayoutContainer>
 
-            {products.length > 0 && (
-                <PageLayoutContainer bgcolor='white' py={{ xs: 6, md: 10 }} id='hybrid-wood-products'>
-                    <CategoryProducts category='hybrid-wood' products={products} />
-                </PageLayoutContainer>
-            )}
-
             <PageLayoutContainer bgcolor='grey.50' py={{ xs: 6, md: 10 }}>
                 <HybridWoodFeatures />
             </PageLayoutContainer>
@@ -83,6 +77,12 @@ export default async function HybridWoodPage({ params }: HybridWoodPageProps) {
             <PageLayoutContainer bgcolor='primary.main' py={{ xs: 6, md: 10 }}>
                 <HybridWoodCTA />
             </PageLayoutContainer>
+
+            {products.length > 0 && (
+                <PageLayoutContainer bgcolor='white' py={{ xs: 6, md: 10 }} id='hybrid-wood-products'>
+                    <CategoryProducts category='hybrid-wood' products={products} />
+                </PageLayoutContainer>
+            )}
 
             <PageLayoutContainer pt={10} bgcolor='info.800'>
                 <Footer />
