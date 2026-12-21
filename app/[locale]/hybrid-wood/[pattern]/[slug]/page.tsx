@@ -17,7 +17,7 @@ import { resolveOrigin } from '@/lib/products/origin';
 import { isValidPattern } from '@/types/products';
 import { routing } from '@/i18n/routing';
 import { Messages } from '@/global';
-import { getStorageUrl } from '@/lib/utils/getStorageUrl';
+import { getStorageUrl, shareImageUrl } from '@/lib/utils/getStorageUrl';
 import { getAllProducts, getProductBySlug } from '@/lib/firebase/admin-products';
 
 export const dynamicParams = true;
@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: ProductDetailPageProps): Prom
     // Get OG image from displayImages[1] (hover image) or fallback to first image
     const ogImageIndex = product.displayImages?.[1] ?? product.displayImages?.[0] ?? 0;
     const ogImagePath = product.images[ogImageIndex];
-    const ogImageUrl = getStorageUrl(product.collection, product.pattern, product.sku, ogImagePath).full;
+    const ogImageUrl = shareImageUrl(getStorageUrl(product.collection, product.pattern, product.sku, ogImagePath).full);
 
     // Build canonical URL and hreflang alternates
     const canonicalUrl = `https://ecovibefloors.com/${locale}/hybrid-wood/${product.pattern}/${product.slug}`;

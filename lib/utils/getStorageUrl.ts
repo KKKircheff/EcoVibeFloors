@@ -44,3 +44,12 @@ export function getStorageUrl(
         thumbnail: `https://firebasestorage.googleapis.com/v0/b/${FIREBASE_STORAGE_BUCKET}/o/${encodedThumbnailPath}?alt=media`,
     };
 }
+
+/**
+ * Link previews (Facebook, Viber, WhatsApp) and Google read og:image as-is. Storage originals can be 2 MB,
+ * so send them through the Next.js optimizer at 1200 px (the usual preview size) instead.
+ */
+export function shareImageUrl(storageUrl: string): string {
+    const base = process.env.NEXT_PUBLIC_BASE_URL || 'https://ecovibefloors.com';
+    return `${base}/_next/image?url=${encodeURIComponent(storageUrl)}&w=1200&q=80`;
+}

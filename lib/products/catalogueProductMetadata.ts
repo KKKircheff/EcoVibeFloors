@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { Product } from '@/types/products';
-import { getStorageUrl } from '@/lib/utils/getStorageUrl';
+import { getStorageUrl, shareImageUrl } from '@/lib/utils/getStorageUrl';
 
 /**
  * SEO metadata of a Ter Hürne product page. Shared by the [collection] route (spc, lvt ...) and /parquet,
@@ -17,7 +17,7 @@ export function buildCatalogueProductMetadata(product: Product, locale: string, 
     const ogImageIndex = product.displayImages?.[1] ?? product.displayImages?.[0] ?? 0;
     const ogImage = product.images[ogImageIndex] ?? product.images[0];
     const ogImageUrl = ogImage
-        ? getStorageUrl(product.collection, product.pattern, product.sku, ogImage).full
+        ? shareImageUrl(getStorageUrl(product.collection, product.pattern, product.sku, ogImage).full)
         : undefined;
 
     const title = content.seo?.title || content.name;
