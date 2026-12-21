@@ -21,6 +21,9 @@ export { toStorageCollection } from '@/lib/utils/storageCollection';
  * @param imageName - Image filename
  * @returns Object with full and thumbnail URLs
  */
+/** Bump when product images are re-uploaded under the same names (2 = full-size Ter Hürne originals, 2026-12-21). */
+const IMAGE_VERSION = 2;
+
 export function getStorageUrl(
     collection: string,
     pattern: string,
@@ -36,7 +39,8 @@ export function getStorageUrl(
     const encodedThumbnailPath = encodeURIComponent(thumbnailPath);
 
     return {
-        full: `https://firebasestorage.googleapis.com/v0/b/${FIREBASE_STORAGE_BUCKET}/o/${encodedFullPath}?alt=media`,
+        // v= changes the URL when files are replaced in place, so Next.js and browsers drop their 1-year cached copies.
+        full: `https://firebasestorage.googleapis.com/v0/b/${FIREBASE_STORAGE_BUCKET}/o/${encodedFullPath}?alt=media&v=${IMAGE_VERSION}`,
         thumbnail: `https://firebasestorage.googleapis.com/v0/b/${FIREBASE_STORAGE_BUCKET}/o/${encodedThumbnailPath}?alt=media`,
     };
 }

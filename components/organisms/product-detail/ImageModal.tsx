@@ -205,6 +205,7 @@ export default function ImageModal({
                         alt={`${productName} - Image ${currentIndex + 1}`}
                         fill
                         sizes="90vw"
+                        quality={90}
                         priority
                         onLoad={handleImageLoad}
                         style={{

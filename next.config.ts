@@ -17,8 +17,10 @@ const nextConfig: NextConfig = {
                 pathname: '/v0/b/*/o/**',
             },
         ],
-        qualities: [80],
-        formats: ['image/webp', 'image/avif'],
+        // 80 for cards (many small images, speed); 90 for the big product photo and zoom, where wood grain matters.
+        qualities: [80, 90],
+        // WebP only: AVIF smooths wood grain and fabric detail (founder compare, 2026-12-21).
+        formats: ['image/webp'],
     },
     modularizeImports: {
         '@mui/icons-material': {

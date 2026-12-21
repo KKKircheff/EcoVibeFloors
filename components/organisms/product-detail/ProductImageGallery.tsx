@@ -79,6 +79,7 @@ export default function ProductImageGallery({ images, productName }: ProductImag
                         alt={`${productName} - Image ${selectedImageIndex + 1}`}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
+                        quality={90}
                         loading="lazy"
                         onLoad={handleMainImageLoad}
                         style={{
