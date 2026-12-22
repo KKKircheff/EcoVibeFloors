@@ -8,9 +8,13 @@ import ImageModal from '@/components/products/image-modal/ImageModal.component';
 interface ProductImageGalleryProps {
     images: string[];
     productName: string;
+    /** Picture of the floor layers, always the last one in the gallery. */
+    layerImage?: { src: string; alt: string } | null;
 }
 
-export default function ProductImageGallery({ images, productName }: ProductImageGalleryProps) {
+export default function ProductImageGallery({ images: photos, productName, layerImage }: ProductImageGalleryProps) {
+    const images = layerImage ? [...photos, layerImage.src] : photos;
+    const isLayerImage = (index: number) => !!layerImage && index === photos.length;
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
     const [isMainImageLoading, setIsMainImageLoading] = useState(true);
     const [loadedThumbnails, setLoadedThumbnails] = useState<Set<number>>(new Set());
@@ -76,7 +80,7 @@ export default function ProductImageGallery({ images, productName }: ProductImag
 
                     <Image
                         src={images[selectedImageIndex]}
-                        alt={`${productName} - Image ${selectedImageIndex + 1}`}
+                        alt={isLayerImage(selectedImageIndex) ? `${productName} - ${layerImage?.alt}` : `${productName} - Image ${selectedImageIndex + 1}`}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
                         quality={90}
@@ -152,13 +156,15 @@ export default function ProductImageGallery({ images, productName }: ProductImag
 
                             <Image
                                 src={image}
-                                alt={`${productName} - Thumbnail ${index + 1}`}
+                                alt={isLayerImage(index) ? `${productName} - ${layerImage?.alt}` : `${productName} - Thumbnail ${index + 1}`}
                                 fill
                                 sizes="80px"
                                 loading="lazy"
                                 onLoad={() => handleThumbnailLoad(index)}
                                 style={{
                                     objectFit: 'cover',
+                                    // The floor is on the right side of the layer picture, the names on the left.
+                                    objectPosition: isLayerImage(index) ? 'right' : 'center',
                                     opacity: loadedThumbnails.has(index) ? 1 : 0,
                                     transition: 'opacity 0.3s ease-in-out, transform 0.2s ease',
                                 }}

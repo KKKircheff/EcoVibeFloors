@@ -9,9 +9,10 @@
 ### Avatara Pro
 Structure layers:
 1. Supermatte soft-touch surface texture
-2. Digital printing in HD-Quality
-3. Micro-levelling with primer
-4. Talcusan® baseboard
+2. Elastic functional layer
+3. Digital printing in HD-Quality
+4. Micro-levelling with primer
+5. Talcusan® baseboard
 
 ### Avatara Perform
 Structure layers:

@@ -290,8 +290,8 @@
       "learnMore": "Learn More",
       "viewCollection": "View Collection",
       "premiumOak": {
-        "title": "Natural Wood Parquet",
-        "text": "German parquet from Ter Hürne (oak, ash, beech and walnut) alongside Dutch oak from Dutch Interior Group with 11 colour treatments. Choose lacquered, oiled or unfinished boards in plank, herringbone and chevron."
+        "title": "Natural Parquet",
+        "text": "German parquet from Ter Hürne (oak, ash, beech and walnut) and Dutch oak from Dutch Interior Group. Wide choice of colours, finishes (lacquered, oiled or unfinished) and plank, herringbone or chevron."
       },
       "premiumOakCustom": {
         "title": "Premium Oak Floors",
@@ -301,7 +301,7 @@
       },
       "hybridWood": {
         "title": "Hybrid Wood Floors",
-        "text": "Hywood by Ter Hürne pairs a real-wood top layer with Wood Powder technology and Aqua Seal protection, water-resistant for 24 hours on planks. Available in Nature Protec EVO or OLIO finishes with CLICKitEASY Pro."
+        "text": "Hywood by Ter Hürne pairs a real-wood top layer with Wood Powder technology and Aqua Seal protection, water-resistant for up to 24 hours. Nature Protec EVO or OLIO finishes and CLICKitEASY Pro click system."
       },
       "spc": {
         "title": "Rigid SPC Floors",
@@ -312,16 +312,16 @@
         "text": "Choose between waterproof 2.5 mm glue-down Sōya Pro and Avatara Pro, or the quiet 9.1 mm cork-backed Sōya Comfort SEAL with 24-hour water resistance. Suited to underfloor heating in wood and stone looks, herringbone and chevron."
       },
       "dureco": {
-        "title": "Plastic-Free Dureco",
-        "text": "Made in Germany mainly from wood fibre and AC5-rated corundum, Dureco resists standing water for up to 48 hours via SmartConnect Pro Aqua. Available as Dureco Strong (12 mm) and Silent (7 mm with integrated cork)."
+        "title": "Dureco Floors",
+        "text": "Made in Germany from wood fibre and AC5-rated corundum, Dureco resists moisture for up to 48 hours via SmartConnect Pro Aqua. Available as Dureco Strong and Silent with integrated cork."
       },
       "wallPanels": {
-        "title": "Wall and Ceiling Panels",
-        "text": "SilentDesign acoustic panels pair real oak or walnut veneer with PET felt to soften echo and hold LivingWall accessories. UniqueDesign moisture-resistant decor panels suit walls and ceilings, including ventilated bathrooms with no direct water contact."
+        "title": "Wall Panels",
+        "text": "SilentDesign acoustic panels have an oak or walnut look and soften echo. LivingWall accessories are available. UniqueDesign moisture-resistant decor panels suit walls and ceilings, including ventilated bathrooms with no direct water contact."
       },
       "roomDivider": {
-        "title": "Divisio Room Dividers",
-        "text": "Modular 360° rotating Ovalon and CubiQ slats with an aluminium core to zone open spaces without building a wall. Extend in 1 m steps, in lacquered oak veneer or matt white and black decor."
+        "title": "Divisio Partitions",
+        "text": "Modular 360° rotating Ovalon and CubiQ slats with an aluminium core to divide spaces without building a wall. Extends in 1 m steps, with an oak finish or matt white and black decor."
       }
     }
   },
@@ -568,9 +568,18 @@
       "de": "German quality",
       "nl": "Dutch quality"
     },
-    "designFamily": {
-      "otherBuilds": "This design is also available as:",
-      "sameLine": "Same design in other series:"
+    "variants": {
+      "title": "This design is also available as:",
+      "install": {
+        "click": "click",
+        "glueDown": "glue-down"
+      },
+      "series": {
+        "pro": "Pro",
+        "perform": "Perform",
+        "solid": "Solid",
+        "comfort": "Comfort"
+      }
     }
   },
   "contact": {

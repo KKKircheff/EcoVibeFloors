@@ -11,13 +11,12 @@ import { ProductSpecs } from '@/components/organisms/product-sections/ProductSpe
 import { AuthenticatedPrice } from '@/components/molecules/price/AuthenticatedPrice';
 import { ProductJsonLd } from '@/components/atoms/seo/ProductJsonLd';
 import OriginBadge from '@/components/atoms/badges/OriginBadge';
-import DesignFamilyLinks from '@/components/molecules/links/DesignFamilyLinks';
-import { getProductsByDesignFamily } from '@/lib/firebase/admin-products';
+import ProductVariantPicker from '@/components/organisms/product-detail/ProductVariantPicker';
+import { layerImagePath } from '@/lib/products/layerImage';
 import { resolveOrigin } from '@/lib/products/origin';
 import { nameWithVariant } from '@/lib/products/displayName';
 import { describeInfoPart, productInfoRow } from '@/lib/products/filters';
 import { ProductInfoRow } from '@/components/atoms/typography/ProductInfoRow';
-import { toRouteCollection } from '@/lib/products/catalogue';
 import { getPriceUnit, type Product } from '@/types/products';
 import { getStorageUrl } from '@/lib/utils/getStorageUrl';
 import { buildSpecCategories } from './catalogueSpecCategories';
@@ -76,6 +75,8 @@ export async function CatalogueProductDetail({
         (image) => getStorageUrl(product.collection, product.pattern, product.sku, image).full
     );
 
+    const layerSrc = layerImagePath(product, locale);
+
     const certs = productCertificates(product);
     const techs = productTechnologies(product);
     const { certIds, techIds } = await visibleCertIds(certs, techs);
@@ -83,27 +84,6 @@ export async function CatalogueProductDetail({
 
     const specCategories = buildSpecCategories(product, (key) => tProducts(key as 'price'));
     const canonicalUrl = `https://ecovibefloors.com/${locale}/${routeCollection}/${pattern}/${slug}`;
-
-    // Same design in other categories (e.g. LVT <-> SPC), and in other series of this category.
-    const family = product.designFamily ? await getProductsByDesignFamily(product.designFamily) : [];
-    const hrefOf = (p: Product) => `/${toRouteCollection(p.collection)}/${p.pattern}/${p.slug}`;
-    const others = family.filter((p) => p.slug !== product.slug);
-    const buildsByRoute = new Map<string, { name: string; href: string }[]>();
-    for (const p of others.filter((o) => o.collection !== product.collection)) {
-        const route = toRouteCollection(p.collection);
-        const list = buildsByRoute.get(route) ?? [];
-        list.push({ name: nameWithVariant(p.i18n[locale as 'bg' | 'en']), href: hrefOf(p) });
-        buildsByRoute.set(route, list);
-    }
-    const otherBuilds = [...buildsByRoute].map(([route, items]) => ({
-        label: tNames(route as 'parquet'),
-        items,
-    }));
-    // Capped: a big decor can exist in many series.
-    const sameLine = others
-        .filter((p) => p.collection === product.collection)
-        .slice(0, 6)
-        .map((p) => ({ name: nameWithVariant(p.i18n[locale as 'bg' | 'en']), href: hrefOf(p) }));
 
     const dim = product.specifications?.dimensions ?? product.dimensions;
     const dimensionLines = [
@@ -130,7 +110,11 @@ export async function CatalogueProductDetail({
                 <Breadcrumb items={breadcrumbItems} />
                 <Grid container spacing={{ xs: 4, md: 12 }}>
                     <Grid size={{ xs: 12, md: 6 }}>
-                        <ProductImageGallery images={imageUrls} productName={fullName} />
+                        <ProductImageGallery
+                            images={imageUrls}
+                            productName={fullName}
+                            layerImage={layerSrc ? { src: layerSrc, alt: tAll('certificatesPage.images.render') } : null}
+                        />
                     </Grid>
 
                     <Grid size={{ xs: 12, md: 6 }}>
@@ -193,12 +177,7 @@ export async function CatalogueProductDetail({
                                 orderSamplesText={tProducts('orderSamples')}
                             />
 
-                            <DesignFamilyLinks
-                                title={tProducts('designFamily.otherBuilds')}
-                                sameLineTitle={tProducts('designFamily.sameLine')}
-                                otherBuilds={otherBuilds}
-                                sameLine={sameLine}
-                            />
+                            <ProductVariantPicker product={product} locale={locale} />
 
                             {content.features && content.features.length > 0 && (
                                 <>

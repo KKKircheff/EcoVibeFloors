@@ -9,10 +9,12 @@ import Footer from '@/components/organisms/footer/Footer';
 import Breadcrumb from '@/components/molecules/breadcrumb/Breadcrumb';
 import ProductImageGallery from '@/components/organisms/product-detail/ProductImageGallery';
 import ProductActions from '@/components/organisms/product-detail/ProductActions';
+import ProductVariantPicker from '@/components/organisms/product-detail/ProductVariantPicker';
 import { ProductSpecs, SpecCategory } from '@/components/organisms/product-sections/ProductSpecs';
 import { AuthenticatedPrice } from '@/components/molecules/price/AuthenticatedPrice';
 import { ProductJsonLd } from '@/components/atoms/seo/ProductJsonLd';
 import OriginBadge from '@/components/atoms/badges/OriginBadge';
+import { layerImagePath } from '@/lib/products/layerImage';
 import { resolveOrigin } from '@/lib/products/origin';
 import { isValidPattern } from '@/types/products';
 import { routing } from '@/i18n/routing';
@@ -153,6 +155,9 @@ export default async function HybridWoodProductPage({ params }: ProductDetailPag
     const imageUrls = product.images.map((image) =>
         getStorageUrl(product.collection, product.pattern, product.sku, image).full
     );
+
+    const layerSrc = layerImagePath(product, locale);
+    const tCertificates = await getTranslations('certificatesPage');
 
     const specs = product.specifications;
     const dimensions = specs?.dimensions;
@@ -313,6 +318,7 @@ export default async function HybridWoodProductPage({ params }: ProductDetailPag
                         <ProductImageGallery
                             images={imageUrls}
                             productName={localizedContent.name}
+                            layerImage={layerSrc ? { src: layerSrc, alt: tCertificates('images.render') } : null}
                         />
                     </Grid>
 
@@ -391,6 +397,8 @@ export default async function HybridWoodProductPage({ params }: ProductDetailPag
                                 removeFromBasketText={tProducts('removeFromBasket')}
                                 orderSamplesText={tProducts('orderSamples')}
                             />
+
+                            <ProductVariantPicker product={product} locale={locale} />
 
                             <Divider />
 

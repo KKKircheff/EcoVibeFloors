@@ -44,6 +44,8 @@ Reuse these before you design anything new. A new visual pattern or a new look n
 - Gallery `ProductImageGallery` + zoom `ImageModal` (quality 90).
 - Info chips under the name: `ProductInfoRow variant="chips"` (same look as the DIG finish chip).
 - Certificates & technologies block: `components/organisms/certificates/CertificatesBlock.tsx`.
+- **Variant buttons** ("also available as"): `ProductVariantPicker` → `VariantGroup` → `VariantButton` (square, `primary.main` outline, current one filled, real links). One title and one row, nothing else.
+  Rules in `lib/products/variantOptions.ts`: LVT/SPC = other series in the same shape (install · mm); other categories = size or part. Never use plain link lists for variants.
 
 ## Articles
 - Blog article layout: `components/organisms/article/ArticleHeader`, `components/molecules/media/HeroImage`,
@@ -64,5 +66,7 @@ Reuse these before you design anything new. A new visual pattern or a new look n
 - Logo or pictogram at a fixed height: atom `components/atoms/media/LogoImage.tsx`.
 
 ## Images
+- **Layer picture:** the last gallery image of Ter Hürne floors (`lib/products/layerImage.ts` picks it). Files in
+  `public/images/ter-hurne/layers/` are built by `node utils/layer-images/make-layer-images.cjs`; run it after a change of the layer names.
 - Main = close view, hover = room photo (`displayImages`). Big photos `quality={90}`; `sizes` = real rendered width.
 - Ter Hürne photos only next to Ter Hürne products (partner agreement). DIG pages use DIG/own photos.
