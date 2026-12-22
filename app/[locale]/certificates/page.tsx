@@ -1,6 +1,6 @@
 import 'server-only';
 import type { ReactNode } from 'react';
-import { Grid, Stack, Typography } from '@mui/material';
+import { Grid, Stack } from '@mui/material';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
@@ -22,7 +22,6 @@ import { CertLogoWall } from './(sections)/CertLogoWall.section';
 import { CertificatesHero } from './(sections)/CertificatesHero.section';
 import { FloorStructures } from './(sections)/FloorStructures.section';
 import { IllustrationSplit } from './(sections)/IllustrationSplit.section';
-import { leadSx } from './(sections)/textStyles';
 
 interface CertificatesPageProps {
     params: Promise<{ locale: string }>;
@@ -125,11 +124,8 @@ export default async function CertificatesPage({ params }: CertificatesPageProps
     );
 
     const groupHeading = (key: GroupKey) => (
-        <Stack spacing={2} pb={{ xs: 3, md: 5 }}>
+        <Stack pb={{ xs: 3, md: 5 }}>
             <BlogTitle component="h2">{t(`certificatesPage.groups.${key}.title`)}</BlogTitle>
-            <Typography variant="body1" color="text.secondary" sx={leadSx}>
-                {t(`certificatesPage.groups.${key}.lead`)}
-            </Typography>
         </Stack>
     );
 
@@ -221,12 +217,7 @@ export default async function CertificatesPage({ params }: CertificatesPageProps
                 <>
                     <Band bg={certsPartBg} id="certificates-part">
                         <Stack spacing={{ xs: 4, md: 6 }}>
-                            <Stack spacing={3}>
-                                <BlogTitle component="h2">{t('certificatesPage.certificatesPart.title')}</BlogTitle>
-                                <Typography variant="body1" color="text.secondary" sx={leadSx}>
-                                    {t('certificatesPage.certificatesPart.intro')}
-                                </Typography>
-                            </Stack>
+                            <BlogTitle component="h2">{t('certificatesPage.certificatesPart.title')}</BlogTitle>
                             <CertLogoWall ids={certGroups.flatMap((g) => g.ids) as CertificateId[]} />
                         </Stack>
                     </Band>
@@ -240,12 +231,7 @@ export default async function CertificatesPage({ params }: CertificatesPageProps
                 <>
                     <Band bg={techPartBg} id="technologies-part">
                         <Stack spacing={{ xs: 5, md: 7 }}>
-                            <Stack spacing={3}>
-                                <BlogTitle component="h2">{t('certificatesPage.technologiesPart.title')}</BlogTitle>
-                                <Typography variant="body1" color="text.secondary" sx={leadSx}>
-                                    {t('certificatesPage.technologiesPart.intro')}
-                                </Typography>
-                            </Stack>
+                            <BlogTitle component="h2">{t('certificatesPage.technologiesPart.title')}</BlogTitle>
                             {tiles(techGroups)}
                         </Stack>
                     </Band>

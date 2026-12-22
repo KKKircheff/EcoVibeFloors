@@ -18,8 +18,9 @@ export async function CertLogoWall({ ids }: CertLogoWallProps) {
             direction="row"
             flexWrap="wrap"
             alignItems="center"
-            justifyContent="center"
-            gap={{ xs: 3, md: 6 }}
+            justifyContent={{ xs: 'center', md: 'space-between' }}
+            columnGap={{ xs: 4, md: 3 }}
+            rowGap={{ xs: 3, md: 4 }}
             sx={{ bgcolor: 'common.white', px: { xs: 3, md: 6 }, py: { xs: 3, md: 4 } }}
         >
             {ids.map((id) => {

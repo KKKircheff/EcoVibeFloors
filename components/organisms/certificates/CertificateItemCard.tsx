@@ -6,7 +6,6 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { LogoImage } from '@/components/atoms/media/LogoImage';
 import { BlogContent } from '@/components/atoms/typography/BlogContent';
-import { ReadMore } from '@/components/molecules/disclosure/ReadMore';
 import { certificateIcon } from '@/components/organisms/certificates/certificateIcons';
 import { certScrollMargin } from '@/components/organisms/certificates/CertificatesBlock';
 import type { CertificateMedia } from '@/components/organisms/certificates/certificateMedia';
@@ -20,7 +19,7 @@ interface CertificateItemCardProps {
     /** Colour of the band the card sits on: the card takes the contrasting fill (no outline, square corners). */
     band: 'white' | 'grey';
     usage: CertUsage[];
-    /** Real Ter Hürne logo (replaces the line icon) and layer render (card picture). An id with neither keeps the icon. */
+    /** Official logo (certificates only; technologies always use our line icon) and layer render (card picture). */
     media?: CertificateMedia;
 }
 
@@ -68,7 +67,7 @@ export async function CertificateItemCard({ id, namespace, band, usage, media }:
             )}
 
             <Stack spacing={2} alignItems="center" textAlign="center" sx={{ p: { xs: 3, md: 4 }, flexGrow: 1 }}>
-                {media?.logo ? (
+                {isCertificate && media?.logo ? (
                     <LogoImage src={media.logo} alt={logoAlt} height={80} />
                 ) : (
                     <Typography component="div" color="primary.main" sx={{ lineHeight: 0 }}>
@@ -93,14 +92,11 @@ export async function CertificateItemCard({ id, namespace, band, usage, media }:
                 )}
 
                 {paragraphs.length > 0 && (
-                    <ReadMore
-                        moreLabel={t('certificatesPage.labels.readMore')}
-                        lessLabel={t('certificatesPage.labels.readLess')}
-                    >
+                    <Stack spacing={2} alignItems="stretch" sx={{ width: '100%', textAlign: 'left' }}>
                         {paragraphs.map((text, i) => (
                             <BlogContent key={i}>{text}</BlogContent>
                         ))}
-                    </ReadMore>
+                    </Stack>
                 )}
 
                 <Stack spacing={1} alignItems="center" sx={{ mt: 'auto !important', pt: 1 }}>
@@ -111,7 +107,9 @@ export async function CertificateItemCard({ id, namespace, band, usage, media }:
                                 <span key={u.route}>
                                     {i > 0 && ' · '}
                                     <Link href={`/${u.route}`} style={{ color: 'inherit' }}>
-                                        {t(`collections.names.${u.route}`)} ({u.count})
+                                        <Box component="span" sx={{ color: 'primary.main' }}>
+                                            {t(`collections.names.${u.route}`)} ({u.count})
+                                        </Box>
                                     </Link>
                                 </span>
                             ))}
@@ -125,7 +123,7 @@ export async function CertificateItemCard({ id, namespace, band, usage, media }:
                                 href={officialUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                sx={{ color: 'primary.main', fontWeight: 600 }}
+                                sx={{ color: 'text.primary', fontWeight: 600 }}
                             >
                                 {t('certificatesPage.labels.officialSite')} ↗
                             </Box>

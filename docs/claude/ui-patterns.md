@@ -53,10 +53,12 @@ Reuse these before you design anything new. A new visual pattern or a new look n
 - Band page, not an article. Only real Ter Hürne media (logos, layer renders, pictograms, chapter photos in
   `public/images/ter-hurne/`; the file map is `components/organisms/certificates/thMedia.ts`). No generated illustrations.
 - Split hero (text + photo, two jump buttons), then a calm white **logo wall** of the 5 certificates (`CertLogoWall.section.tsx`,
-  each logo jumps to its card). Groups: photo beside stacked cards. Paragraphs use `leadSx` (max 960 px).
+  each logo jumps to its card; `space-between` on desktop, centred wrap on phone). Groups: photo beside stacked cards. Paragraphs use `leadSx` (max 960 px).
 - Item cards `components/organisms/certificates/CertificateItemCard.tsx`: filled, **square corners** (`borderRadius.no`), no outline
-  (white on grey band / `grey.50` on white band). Shows the official logo (or the line icon when none) and, for technologies, a render
-  on a light plate. Which media belongs to which id: `certificateMedia.ts`. In-place "read more": `components/molecules/disclosure/ReadMore.tsx`.
+  (white on grey band / `grey.50` on white band). Certificates show the official logo; technologies always show our primary-colour line icon (no brand badges as icons) and a render
+  on a light plate. Which media belongs to which id: `certificateMedia.ts`. Short text, then the long paragraphs, always visible (no read-more toggle).
+- **Cards and images use 0 radius** (`borderRadius.no`), also hero/group photos and renders. Part and group headings have no lead paragraph.
+- Link colours: "Official site" in normal text colour; internal links ("Find it at" categories) in primary.
 - "How the floor is built": `FloorStructures.section.tsx`. All 8 product lines render on the server; `StructureTabs.tsx` (the only
   client part) only shows one. Pictograms and logos per line: `structureMedia.ts`.
 - Logo or pictogram at a fixed height: atom `components/atoms/media/LogoImage.tsx`.

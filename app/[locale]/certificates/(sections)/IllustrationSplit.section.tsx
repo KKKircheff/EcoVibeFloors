@@ -33,7 +33,7 @@ export function IllustrationSplit({
                 {stretch ? (
                     <Box
                         position="relative"
-                        sx={{ height: '100%', minHeight: { xs: 260, md: 420 }, borderRadius: borderRadius.md, overflow: 'hidden' }}
+                        sx={{ height: '100%', minHeight: { xs: 260, md: 420 }, borderRadius: borderRadius.no, overflow: 'hidden' }}
                     >
                         <Image src={image} alt={alt} fill quality={90} sizes={sizes} style={{ objectFit: 'cover' }} />
                     </Box>
@@ -44,7 +44,7 @@ export function IllustrationSplit({
                         quality={90}
                         sizes={sizes}
                         preload={preload}
-                        style={{ width: '100%', height: 'auto', borderRadius: borderRadius.md, display: 'block' }}
+                        style={{ width: '100%', height: 'auto', borderRadius: borderRadius.no, display: 'block' }}
                     />
                 )}
             </Grid>
