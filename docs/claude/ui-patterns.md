@@ -28,7 +28,7 @@ Reuse these before you design anything new. A new visual pattern or a new look n
 - **Icon style (everywhere):** big thin-line icons in the brand colour (`primary.main`), NO circle or background behind them,
   centred above a Caveat heading (`info.500`) and centred grey `subtitle2` text (see `HomeFeatures`, `FeatureIconCard`).
 - **Icon line weight (one rule):** every line icon is drawn with a visual stroke of `size / 28` px, so **2 px at 56 px**
-  (the thin, even look of the home PNG icons). Default size 56 (`LINE_ICON_SIZE` in `lib/styles/iconStroke.ts`).
+  (the thin, even look of the home PNG icons). Default size 72, about 2.6 px stroke, to match the visible size of the home icons (`LINE_ICON_SIZE` in `lib/styles/iconStroke.ts`).
   Tabler icons (`react-icons/tb`) get `strokeWidth={TABLER_STROKE}`. Our own SVG atoms (`components/atoms/icons/*`) use
   `vectorEffect="non-scaling-stroke"` and `lineStrokePx(size)`, so the viewBox size no longer changes the line.
   No filled icons (no `GoShieldCheck`, `SlLayers`). Icons come from `categoryIcon()` / `certificateIcon()`. Proof sheet:
