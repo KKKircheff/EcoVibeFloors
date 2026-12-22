@@ -9,7 +9,7 @@ import { BlogTitle } from '@/components/atoms/typography/BlogTitle';
 import { BlogContent } from '@/components/atoms/typography/BlogContent';
 import { FeatureIconCard } from '@/components/organisms/cards/FeatureIconCard';
 import { ProductSpecs } from '@/components/organisms/product-sections/ProductSpecs';
-import { FaqList, type FaqItem } from '@/components/molecules/faq/FaqList';
+import { FaqAccordionGrid } from '@/components/organisms/faq/FaqAccordionGrid';
 import { categoryIcon } from '@/components/organisms/category-info/categoryIcons';
 import { navbarHeight } from '@/lib/styles/navbarHeight';
 import type { FilterCategory } from '@/lib/products/filters';
@@ -22,6 +22,7 @@ interface CategoryInfoSectionsProps {
 interface Feature { icon: string; title: string; description: string }
 interface SpecRow { label: string; value: string }
 interface SpecGroup { title: string; rows: SpecRow[] }
+interface FaqMessage { q: string; a: string }
 
 // Message shape is not guaranteed (copy is written by hand), so a wrong shape renders nothing, not a crash.
 function asArray<T>(value: unknown): T[] {
@@ -105,12 +106,15 @@ export async function CategoryInfoSections({ category, introImage }: CategoryInf
         );
     }
 
-    const faqItems = t.has('faq.items') ? asArray<FaqItem>(t.raw('faq.items')) : [];
+    const faqItems = (t.has('faq.items') ? asArray<FaqMessage>(t.raw('faq.items')) : []).map(({ q, a }) => ({
+        question: q,
+        answer: a,
+    }));
     if (faqItems.length > 0) {
         parts.push(
             <Stack spacing={4}>
                 {t.has('faq.title') && <BlogTitle component="h2">{t('faq.title')}</BlogTitle>}
-                <FaqList items={faqItems} idPrefix={`faq-${category}`} />
+                <FaqAccordionGrid items={faqItems} idPrefix={`faq-${category}`} />
             </Stack>
         );
     }

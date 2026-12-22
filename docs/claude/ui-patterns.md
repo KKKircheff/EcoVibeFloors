@@ -17,7 +17,8 @@ Reuse these before you design anything new. A new visual pattern or a new look n
   (`GrayActionButton` + `PrimaryActionButton`), 1 large + 2 small photos, alternating sides (`mirror`).
 - **Feature image cards:** `HomeFeatures.section.tsx` → `components/organisms/cards/FeatureImageCard.tsx`.
 - **Quotes:** `Quotes.section.tsx` → `components/atoms/typography/Quote`.
-- **FAQ: two-column accordion** (`HomeFAQ.section.tsx`): MUI `Grid` 2 columns, filled `primary.500` question bars,
+- **FAQ: two-column accordion** (`components/organisms/faq/FaqAccordionGrid.tsx`, props `items`, `idPrefix`, `jsonLd`;
+  used by `HomeFAQ.section.tsx` and `CategoryInfoSections`; only the first grid on a page emits JSON-LD): MUI `Grid` 2 columns, filled `primary.500` question bars,
   white answer panel with a light `primary.100` edge, first item open, FAQPage JSON-LD. Spacing comes from the Grid gap,
   so opening an item never removes the space above it. This is THE FAQ look for every page.
 
