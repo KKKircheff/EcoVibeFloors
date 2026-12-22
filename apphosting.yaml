@@ -1,15 +1,6 @@
 # Firebase App Hosting Configuration
 # https://firebase.google.com/docs/app-hosting/multiple-environments
 
-# Runtime configuration
-# runConfig:
-  # Adjust these based on your app's needs
-  # cpu: 1
-  # memoryMiB: 512
-  # concurrency: 80
-
-# Environment variables
-# These will be available in both BUILD and RUNTIME
 env:
   # Firebase Client Configuration (Public)
   - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
@@ -30,38 +21,20 @@ env:
       - BUILD
       - RUNTIME
 
-  # Azure OpenAI Configuration (Server-side - needed at BUILD for /api/chat initialization)
-  - variable: AZURE_RESOURCE_NAME
-    value: kirch-md03vahe-swedencentral
+  # Mistral: chat model (lib/ai/config.ts)
+  - variable: MISTRAL_API_KEY
+    secret: MISTRAL_API_KEY
+    availability:
+      - RUNTIME
+
+  # Google AI (Gemini): embeddings for the chat knowledge search
+  - variable: GOOGLE_GENERATIVE_AI_API_KEY
+    secret: GOOGLE_GENERATIVE_AI_API_KEY
     availability:
       - BUILD
       - RUNTIME
 
-  - variable: AZURE_API_KEY
-    secret: AZURE_API_KEY
-    availability:
-      - BUILD
-      - RUNTIME
-
-  - variable: AZURE_CHAT_MODEL
-    value: gpt-5-chat
-    availability:
-      - BUILD
-      - RUNTIME
-
-  - variable: AZURE_EMBEDDINGS_MODEL
-    value: text-embedding-3-small
-    availability:
-      - BUILD
-      - RUNTIME
-
-  - variable: TEXT_EMBEDDING_3_SMALL_ENDPOINT
-    value: https://kirch-md03vahe-swedencentral.cognitiveservices.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2023-05-15
-    availability:
-      - BUILD
-      - RUNTIME
-
-  # Firebase Admin SDK (Server-side - needed at BUILD for static generation)
+  # Firebase Admin SDK (Server-side)
   - variable: FIREBASE_CLIENT_EMAIL
     value: firebase-adminsdk-fbsvc@ecovibe-floors.iam.gserviceaccount.com
     availability:
