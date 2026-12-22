@@ -19,7 +19,7 @@ interface CertificateItemCardProps {
     /** Colour of the band the card sits on: the card takes the contrasting fill (no outline, square corners). */
     band: 'white' | 'grey';
     usage: CertUsage[];
-    /** Official logo (certificates only; technologies always use our line icon) and layer render (card picture). */
+    /** Official logo or badge (replaces the line icon) and layer render (card picture). An id with neither keeps the icon. */
     media?: CertificateMedia;
 }
 
@@ -66,8 +66,8 @@ export async function CertificateItemCard({ id, namespace, band, usage, media }:
                 </Box>
             )}
 
-            <Stack spacing={2} alignItems="center" textAlign="center" sx={{ p: { xs: 3, md: 4 }, flexGrow: 1 }}>
-                {isCertificate && media?.logo ? (
+            <Stack alignItems="center" textAlign="center" sx={{ p: { xs: 3, md: 4 }, flexGrow: 1 }}>
+                {media?.logo ? (
                     <LogoImage src={media.logo} alt={logoAlt} height={80} />
                 ) : (
                     <Typography component="div" color="primary.main" sx={{ lineHeight: 0 }}>
@@ -75,61 +75,74 @@ export async function CertificateItemCard({ id, namespace, band, usage, media }:
                     </Typography>
                 )}
 
-                <Typography variant="h3" component="h3" fontFamily={caveat.style.fontFamily} color="info.500">
+                {/* h2 variant gives 32px on phones and 44px on desktop; it is rendered as h3 to keep the page outline. */}
+                <Typography variant="h2" component="h3" fontFamily={caveat.style.fontFamily} color="info.500" sx={{ mt: 1 }}>
                     {t(`${key}.name`)}
                 </Typography>
 
                 {issuer && (
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" color="info.400" sx={{ mt: 0.5 }}>
                         {t('certificatesPage.labels.issuer')}: {issuer}
                     </Typography>
                 )}
 
                 {t.has(`${key}.short`) && (
-                    <Typography variant="subtitle2" color="text.secondary">
+                    <Typography variant="subtitle1" color="text.primary" sx={{ mt: 2, maxWidth: '56ch' }}>
                         {t(`${key}.short`)}
                     </Typography>
                 )}
 
                 {paragraphs.length > 0 && (
-                    <Stack spacing={2} alignItems="stretch" sx={{ width: '100%', textAlign: 'left' }}>
+                    <Stack spacing={2} alignItems="stretch" sx={{ width: '100%', textAlign: 'left', mt: 3 }}>
                         {paragraphs.map((text, i) => (
                             <BlogContent key={i}>{text}</BlogContent>
                         ))}
                     </Stack>
                 )}
 
-                <Stack spacing={1} alignItems="center" sx={{ mt: 'auto !important', pt: 1 }}>
-                    {foundIn.length > 0 && (
-                        <Typography variant="body2" color="text.secondary">
-                            <strong>{t('certificatesPage.labels.whereToFind')}:</strong>{' '}
-                            {foundIn.map((u, i) => (
-                                <span key={u.route}>
-                                    {i > 0 && ' · '}
-                                    <Link href={`/${u.route}`} style={{ color: 'inherit' }}>
-                                        <Box component="span" sx={{ color: 'primary.main' }}>
-                                            {t(`collections.names.${u.route}`)} ({u.count})
-                                        </Box>
-                                    </Link>
-                                </span>
-                            ))}
-                        </Typography>
-                    )}
-
-                    {officialUrl && (
-                        <Typography variant="body2">
-                            <Box
-                                component="a"
-                                href={officialUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                sx={{ color: 'text.primary', fontWeight: 600 }}
-                            >
-                                {t('certificatesPage.labels.officialSite')} ↗
-                            </Box>
-                        </Typography>
-                    )}
-                </Stack>
+                {(officialUrl || foundIn.length > 0) && (
+                    <Stack alignItems="center" sx={{ mt: 'auto', pt: 3, width: '100%' }}>
+                        {officialUrl && (
+                            <Typography variant="body1" fontWeight={600}>
+                                <Box
+                                    component="a"
+                                    href={officialUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    sx={{ color: 'text.primary' }}
+                                >
+                                    {t('certificatesPage.labels.officialSite')} ↗
+                                </Box>
+                            </Typography>
+                        )}
+                        {foundIn.length > 0 && (
+                            <>
+                                <Typography variant="body1" color="info.400" sx={{ mt: officialUrl ? 2 : 0 }}>
+                                    {t('certificatesPage.labels.whereToFind')}
+                                </Typography>
+                                <Stack
+                                    direction="row"
+                                    flexWrap="wrap"
+                                    justifyContent="center"
+                                    columnGap={1}
+                                    rowGap={1}
+                                    sx={{ mt: 0.5 }}
+                                >
+                                    {foundIn.map((u, i) => (
+                                        <Typography key={u.route} variant="body1" fontWeight={500} component="span">
+                                            {i > 0 && <Box component="span" sx={{ color: 'info.400', mr: 1 }}>·</Box>}
+                                            <Link href={`/${u.route}`} style={{ color: 'inherit' }}>
+                                                <Box component="span" sx={{ color: 'primary.main' }}>
+                                                    {t(`collections.names.${u.route}`)} ({u.count})
+                                                </Box>
+                                            </Link>
+                                        </Typography>
+                                    ))}
+                                </Stack>
+                            </>
+                        )}
+                    </Stack>
+                )}
             </Stack>
         </Stack>
     );

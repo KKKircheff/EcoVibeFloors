@@ -26,7 +26,7 @@ const MEDIA: Partial<Record<CertOrTechId, { logo?: keyof typeof logoFiles; rende
     'wood-powder': { logo: 'hywood-badge-wood-powder' },
     'aqua-seal': { logo: 'hywood-badge-aqua-seal' },
     talcusan: { logo: 'talcusan' },
-    'smartconnect-pro-aqua': { logo: 'water-stop-48h' },
+    // Founder 2026-12-22: the joints group shows our primary line icons only, no badge.
 };
 
 export function certificateMedia(id: CertOrTechId): CertificateMedia {
