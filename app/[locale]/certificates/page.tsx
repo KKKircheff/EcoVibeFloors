@@ -129,11 +129,12 @@ export default async function CertificatesPage({ params }: CertificatesPageProps
         </Stack>
     );
 
-    // Cards of a group: 2 per row for 2 or 4 items, otherwise 3 per row.
+    // Cards of a group: 1 per row on phone, 2 on md, 3 on lg when the group has 3+ items.
+    // Exactly 2 or 4 items stay 2 per row so no lone card is left on the last row.
     const cardGrid = (namespace: 'certificates' | 'technologies', ids: readonly CertOrTechId[], band: 'white' | 'grey') => (
         <Grid container spacing={3}>
             {ids.map((id) => (
-                <Grid key={id} size={{ xs: 12, md: ids.length % 3 === 0 || ids.length === 5 ? 4 : 6 }}>
+                <Grid key={id} size={{ xs: 12, md: 6, lg: ids.length < 3 || ids.length === 4 ? 6 : 4 }}>
                     {card(namespace, id, band)}
                 </Grid>
             ))}

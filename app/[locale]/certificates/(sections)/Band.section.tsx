@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import PageLayoutContainer from '@/components/layout/PageLayoutContainer';
-import { Box } from '@mui/material';
 import { certScrollMargin } from '@/components/organisms/certificates/CertificatesBlock';
 
 interface BandProps {
@@ -10,7 +9,7 @@ interface BandProps {
     children: ReactNode;
 }
 
-/** Full-width band with alternating contrast. Content stops at 1200 px so it stays readable on a 2560 px screen. */
+/** Full-width band with alternating contrast. Same width as the home page bands; text blocks cap their own line length. */
 export function Band({ bg, id, children }: BandProps) {
     return (
         <PageLayoutContainer
@@ -19,9 +18,7 @@ export function Band({ bg, id, children }: BandProps) {
             py={{ xs: 6, md: 10 }}
             sx={{ scrollMarginTop: certScrollMargin }}
         >
-            <Box width="100%" maxWidth={1200} mx="auto">
-                {children}
-            </Box>
+            {children}
         </PageLayoutContainer>
     );
 }
