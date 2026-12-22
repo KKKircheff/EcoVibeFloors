@@ -12,21 +12,24 @@ import { BlogTitle } from '@/components/atoms/typography/BlogTitle';
 import { FeatureIconCard } from '@/components/organisms/cards/FeatureIconCard';
 import { CertificateItemCard } from '@/components/organisms/certificates/CertificateItemCard';
 import { certificateGroupIcon } from '@/components/organisms/certificates/certificateIcons';
-import { certificateImage } from '@/components/organisms/certificates/certificateImages';
-import { certScrollMargin } from '@/components/organisms/certificates/CertificatesBlock';
-import { certUsageByCategory, type CertOrTechId } from '@/lib/products/certificates';
+import { certificateMedia } from '@/components/organisms/certificates/certificateMedia';
+import { certUsageByCategory, type CertificateId, type CertOrTechId } from '@/lib/products/certificates';
 import { getAllProducts } from '@/lib/firebase/admin-products';
-import forestImage from '../../../public/images/certificates/forest.webp';
-import layersImage from '../../../public/images/certificates/layers.webp';
+import sofaNature from '../../../public/images/ter-hurne/photos/sofa-nature.webp';
+import womanTree from '../../../public/images/ter-hurne/photos/woman-tree.webp';
 import { Band } from './(sections)/Band.section';
+import { CertLogoWall } from './(sections)/CertLogoWall.section';
 import { CertificatesHero } from './(sections)/CertificatesHero.section';
+import { FloorStructures } from './(sections)/FloorStructures.section';
 import { IllustrationSplit } from './(sections)/IllustrationSplit.section';
+import { leadSx } from './(sections)/textStyles';
 
 interface CertificatesPageProps {
     params: Promise<{ locale: string }>;
 }
 
 type GroupKey = 'air' | 'wood' | 'data' | 'surface' | 'joints' | 'core';
+type Bg = 'white' | 'grey';
 
 // Groups follow the technologies fact sheet. A group with no copy yet is hidden.
 const CERT_GROUPS: { key: GroupKey; ids: readonly CertOrTechId[] }[] = [
@@ -88,20 +91,21 @@ export default async function CertificatesPage({ params }: CertificatesPageProps
     const certCount = certGroups.reduce((n, g) => n + g.ids.length, 0);
     const techCount = techGroups.reduce((n, g) => n + g.ids.length, 0);
 
-    // Only surface technologies get a photo; the rest resolve to null at once.
-    const images = new Map(
-        await Promise.all(
-            techGroups.flatMap((g) => g.ids).map(async (id) => [id, await certificateImage(id, products, locale)] as const)
-        )
-    );
+    // Band colours alternate from the white hero down; the cards in a band take the opposite fill.
+    const bgState: { next: Bg } = { next: 'grey' };
+    const takeBg = (): Bg => {
+        const bg = bgState.next;
+        bgState.next = bg === 'grey' ? 'white' : 'grey';
+        return bg;
+    };
 
-    const card = (namespace: 'certificates' | 'technologies', id: CertOrTechId, band: 'white' | 'grey') => (
+    const card = (namespace: 'certificates' | 'technologies', id: CertOrTechId, band: Bg) => (
         <CertificateItemCard
             id={id}
             namespace={namespace}
             band={band}
             usage={usage.get(id) ?? []}
-            image={images.get(id)}
+            media={certificateMedia(id)}
         />
     );
 
@@ -123,7 +127,7 @@ export default async function CertificatesPage({ params }: CertificatesPageProps
     const groupHeading = (key: GroupKey) => (
         <Stack spacing={2} pb={{ xs: 3, md: 5 }}>
             <BlogTitle component="h2">{t(`certificatesPage.groups.${key}.title`)}</BlogTitle>
-            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: '65ch', lineHeight: 1.7 }}>
+            <Typography variant="body1" color="text.secondary" sx={leadSx}>
                 {t(`certificatesPage.groups.${key}.lead`)}
             </Typography>
         </Stack>
@@ -131,7 +135,7 @@ export default async function CertificatesPage({ params }: CertificatesPageProps
 
     // Cards of a group: 1 per row on phone, 2 on md, 3 on lg when the group has 3+ items.
     // Exactly 2 or 4 items stay 2 per row so no lone card is left on the last row.
-    const cardGrid = (namespace: 'certificates' | 'technologies', ids: readonly CertOrTechId[], band: 'white' | 'grey') => (
+    const cardGrid = (namespace: 'certificates' | 'technologies', ids: readonly CertOrTechId[], band: Bg) => (
         <Grid container spacing={3}>
             {ids.map((id) => (
                 <Grid key={id} size={{ xs: 12, md: 6, lg: ids.length < 3 || ids.length === 4 ? 6 : 4 }}>
@@ -141,47 +145,73 @@ export default async function CertificatesPage({ params }: CertificatesPageProps
         </Grid>
     );
 
-    // Group bands alternate colour, starting white after each grey part band.
-    const groupBand = (
+    // A real Ter Hürne photo beside the stacked cards of a group.
+    const photoSplit = (
         namespace: 'certificates' | 'technologies',
         g: { key: GroupKey; ids: readonly CertOrTechId[] },
-        index: number
-    ): ReactNode => {
-        const bg = index % 2 === 0 ? 'white' : 'grey';
-        const cardBand = bg;
+        bg: Bg,
+        photo: { image: typeof sofaNature; alt: string; side: 'left' | 'right' }
+    ) => (
+        <IllustrationSplit image={photo.image} alt={photo.alt} imageSide={photo.side} fit="stretch">
+            {groupHeading(g.key)}
+            <Stack spacing={3}>
+                {g.ids.map((id) => (
+                    <div key={id}>{card(namespace, id, bg)}</div>
+                ))}
+            </Stack>
+        </IllustrationSplit>
+    );
 
-        // Wood: the forest picture beside two stacked cards. Data: one card beside its heading.
-        if (g.key === 'wood') {
-            return (
-                <Band key={g.key} bg={bg} id={`group-${g.key}`}>
-                    <IllustrationSplit image={forestImage} alt={t('certificatesPage.images.forest')} imageSide="left" fit="stretch">
-                        {groupHeading(g.key)}
-                        <Stack spacing={3}>{g.ids.map((id) => <div key={id}>{card(namespace, id, cardBand)}</div>)}</Stack>
-                    </IllustrationSplit>
-                </Band>
+    const groupBand = (
+        namespace: 'certificates' | 'technologies',
+        g: { key: GroupKey; ids: readonly CertOrTechId[] }
+    ): ReactNode => {
+        const bg = takeBg();
+
+        let content: ReactNode;
+        if (g.key === 'air') {
+            content = photoSplit(namespace, g, bg, {
+                image: sofaNature,
+                alt: t('certificatesPage.images.sofaNature'),
+                side: 'right',
+            });
+        } else if (g.key === 'wood') {
+            content = photoSplit(namespace, g, bg, {
+                image: womanTree,
+                alt: t('certificatesPage.images.womanTree'),
+                side: 'left',
+            });
+        } else if (g.key === 'data') {
+            content = (
+                <Grid container spacing={{ xs: 4, md: 8 }} alignItems="center">
+                    <Grid size={{ xs: 12, md: 5 }}>{groupHeading(g.key)}</Grid>
+                    <Grid size={{ xs: 12, md: 7 }}>{card(namespace, g.ids[0], bg)}</Grid>
+                </Grid>
+            );
+        } else {
+            content = (
+                <>
+                    {groupHeading(g.key)}
+                    {cardGrid(namespace, g.ids, bg)}
+                </>
             );
         }
-        if (g.key === 'data') {
-            return (
-                <Band key={g.key} bg={bg} id={`group-${g.key}`}>
-                    <Grid container spacing={{ xs: 4, md: 8 }} alignItems="center">
-                        <Grid size={{ xs: 12, md: 5 }}>{groupHeading(g.key)}</Grid>
-                        <Grid size={{ xs: 12, md: 7 }}>{card(namespace, g.ids[0], cardBand)}</Grid>
-                    </Grid>
-                </Band>
-            );
-        }
+
         return (
             <Band key={g.key} bg={bg} id={`group-${g.key}`}>
-                {groupHeading(g.key)}
-                {cardGrid(namespace, g.ids, cardBand)}
+                {content}
             </Band>
         );
     };
 
-    // The closing CTA band takes the colour opposite to the last group band.
-    const lastGroupCount = techGroups.length || certGroups.length;
-    const lastGroupWhite = lastGroupCount % 2 === 1;
+    // Colours are taken in page order (each call flips the next one), so build the bands top to bottom.
+    const certsPartBg = certGroups.length > 0 ? takeBg() : 'grey';
+    const certGroupBands = certGroups.map((g) => groupBand('certificates', g));
+    const structuresBg = takeBg();
+    const techPartBg = techGroups.length > 0 ? takeBg() : 'grey';
+    const techGroupBands = techGroups.map((g) => groupBand('technologies', g));
+    // The closing CTA band takes the colour opposite to the last band.
+    const ctaWhite = bgState.next === 'white';
 
     return (
         <Stack>
@@ -189,39 +219,41 @@ export default async function CertificatesPage({ params }: CertificatesPageProps
 
             {certGroups.length > 0 && (
                 <>
-                    <Band bg="grey" id="certificates-part">
-                        <Stack spacing={3} pb={{ xs: 5, md: 7 }}>
-                            <BlogTitle component="h2">{t('certificatesPage.certificatesPart.title')}</BlogTitle>
-                            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: '65ch', lineHeight: 1.7 }}>
-                                {t('certificatesPage.certificatesPart.intro')}
-                            </Typography>
+                    <Band bg={certsPartBg} id="certificates-part">
+                        <Stack spacing={{ xs: 4, md: 6 }}>
+                            <Stack spacing={3}>
+                                <BlogTitle component="h2">{t('certificatesPage.certificatesPart.title')}</BlogTitle>
+                                <Typography variant="body1" color="text.secondary" sx={leadSx}>
+                                    {t('certificatesPage.certificatesPart.intro')}
+                                </Typography>
+                            </Stack>
+                            <CertLogoWall ids={certGroups.flatMap((g) => g.ids) as CertificateId[]} />
                         </Stack>
-                        {tiles(certGroups)}
                     </Band>
-                    {certGroups.map((g, i) => groupBand('certificates', g, i))}
+                    {certGroupBands}
                 </>
             )}
+
+            <FloorStructures bg={structuresBg} />
 
             {techGroups.length > 0 && (
                 <>
-                    <Band bg="grey" id="technologies-part">
+                    <Band bg={techPartBg} id="technologies-part">
                         <Stack spacing={{ xs: 5, md: 7 }}>
-                            <IllustrationSplit image={layersImage} alt={t('certificatesPage.images.layers')}>
-                                <Stack spacing={3}>
-                                    <BlogTitle component="h2">{t('certificatesPage.technologiesPart.title')}</BlogTitle>
-                                    <Typography variant="body1" color="text.secondary" sx={{ maxWidth: '65ch', lineHeight: 1.7 }}>
-                                        {t('certificatesPage.technologiesPart.intro')}
-                                    </Typography>
-                                </Stack>
-                            </IllustrationSplit>
+                            <Stack spacing={3}>
+                                <BlogTitle component="h2">{t('certificatesPage.technologiesPart.title')}</BlogTitle>
+                                <Typography variant="body1" color="text.secondary" sx={leadSx}>
+                                    {t('certificatesPage.technologiesPart.intro')}
+                                </Typography>
+                            </Stack>
                             {tiles(techGroups)}
                         </Stack>
                     </Band>
-                    {techGroups.map((g, i) => groupBand('technologies', g, i))}
+                    {techGroupBands}
                 </>
             )}
 
-            <PageLayoutContainer bgcolor={lastGroupWhite ? 'grey.50' : 'common.white'} py={{ xs: 6, md: 10 }}>
+            <PageLayoutContainer bgcolor={ctaWhite ? 'common.white' : 'grey.50'} py={{ xs: 6, md: 10 }}>
                 <MobileShowroomCta />
             </PageLayoutContainer>
 

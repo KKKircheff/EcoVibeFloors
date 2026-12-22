@@ -2707,9 +2707,10 @@
       }
     },
     "images": {
-      "air": "Sunny living room with a light wooden floor",
-      "forest": "Oak leaves and acorns in a forest",
-      "layers": "Stacked layers of wooden flooring"
+      "sunsetDining": "Dining table at sunset over a field",
+      "sofaNature": "Leather sofa in an open landscape at golden hour",
+      "womanTree": "Woman hugging a tree, in a room with a light oak floor",
+      "render": "Exploded view of the floor layers"
     },
     "labels": {
       "whereToFind": "Found in",
@@ -2717,6 +2718,422 @@
       "readLess": "Show less",
       "officialSite": "Official site",
       "issuer": "Issued by"
+    },
+    "structures": {
+      "section": {
+        "eyebrow": "TECHNICAL DETAILS",
+        "title": "How the floor is built",
+        "intro": "Each Ter Hürne range uses a distinct multilayer build. Here you can see layer by layer what sits beneath the surface and what it does in your home."
+      },
+      "lines": {
+        "parquet": {
+          "name": "Ter Hürne parquet (Naturholz)",
+          "summary": "Classic three-layer real-wood parquet with two finish choices and balanced dimensional stability.",
+          "layers": [
+            {
+              "n": "1a",
+              "title": "Nature Protec EVO",
+              "text": "Matt lacquer that resists dirt and softens the look of small scratches."
+            },
+            {
+              "n": "1b",
+              "title": "Nature Protec OLIO",
+              "text": "Triple plant-oil coat for breathable water and pressure resistance."
+            },
+            {
+              "n": "2",
+              "title": "Real-wood top layer",
+              "text": "3.5 mm wear layer (2.5 mm Light), allowing sanding and renewal."
+            },
+            {
+              "n": "3",
+              "title": "Real-wood middle layer",
+              "text": "Spruce core that limits wood movement when room humidity changes."
+            },
+            {
+              "n": "4",
+              "title": "Stabilising backing layer",
+              "text": "Balances tension inside the board to keep planks flat."
+            }
+          ],
+          "properties": [
+            "30-year manufacturer warranty (home)",
+            "CLICKitEASY joint (Estate: HB / T&G Pro)",
+            "Underfloor heating up to 29 °C",
+            "VOC A+ and Blue Angel DE-UZ 176",
+            "PEFC and FSC (by model)",
+            "Not for bathrooms or wet rooms"
+          ],
+          "note": "Suitable for hot-water and electric underfloor heating (electric needs gentle warm-up and temperature control). Cooling systems require automatic dew-point control."
+        },
+        "hywood": {
+          "name": "Hywood (hybrid wood)",
+          "summary": "A real-wood top layer reinforced with Wood Powder and Aqua Seal protection over a high-density core.",
+          "layers": [
+            {
+              "n": "1a",
+              "title": "Nature Protec EVO",
+              "text": "Matt protective lacquer for simple upkeep and fewer visible marks."
+            },
+            {
+              "n": "1b",
+              "title": "Nature Protec OLIO",
+              "text": "Triple plant-oil finish keeping the timber surface breathable."
+            },
+            {
+              "n": "2",
+              "title": "Real-wood design layer",
+              "text": "Genuine wood (mainly oak) delivering natural grain and warmth."
+            },
+            {
+              "n": "3",
+              "title": "Wood Powder layer",
+              "text": "Wood powder and resins guarding against pressure marks and dents."
+            },
+            {
+              "n": "4",
+              "title": "Aqua Seal baseboard",
+              "text": "High-density wood-fibre core built to resist moisture and swelling."
+            },
+            {
+              "n": "5",
+              "title": "Aqua Seal \"CLICKitEASY Pro\" profile",
+              "text": "Water-repellent click joint supporting floating or glue-down fitting."
+            },
+            {
+              "n": "6",
+              "title": "Lower Wood Powder layer",
+              "text": "Second wood-powder reinforcement layer adding structural strength."
+            },
+            {
+              "n": "7",
+              "title": "Real-wood stabilising layer",
+              "text": "Balances the plank structure from the underside."
+            }
+          ],
+          "properties": [
+            "Planks: 24-hour water resistance",
+            "Herringbone: not for wet rooms",
+            "CLICKitEASY Pro / HB (herringbone)",
+            "3× more resistant to pressure marks",
+            "Underfloor heating (water and electric)",
+            "VOC A+ and Blue Angel DE-UZ 176"
+          ],
+          "note": "Electric surface heating requires gentle warm-up and automatic dew-point control. Heating systems with reverse-cycle cooling also require automatic dew-point regulation."
+        },
+        "durecoSilent": {
+          "name": "Dureco Silent (7 mm)",
+          "summary": "Plastic-free wood-fibre and corundum flooring with built-in cork backing and 48-hour water resistance.",
+          "layers": [
+            {
+              "n": "1",
+              "title": "Corundum top layer",
+              "text": "Resin-bonded corundum coating shielding against wear (AC5)."
+            },
+            {
+              "n": "2",
+              "title": "Design layer",
+              "text": "Decorative wood-fibre layer with crisp timber reproduction."
+            },
+            {
+              "n": "3",
+              "title": "Coreboard",
+              "text": "Compressed high-density wood fibre resisting swelling from moisture."
+            },
+            {
+              "n": "4",
+              "title": "SmartConnect Pro Aqua",
+              "text": "Sealing click profile blocking standing water for up to 48 hours."
+            },
+            {
+              "n": "5",
+              "title": "Integrated cork insulation",
+              "text": "Cuts impact sound by 14 dB with no separate underlay."
+            }
+          ],
+          "properties": [
+            "7 mm profile, plastic-free",
+            "48-hour water resistance",
+            "Usage class 23/32 · AC5",
+            "Built-in cork: 14 dB quieter",
+            "30-year manufacturer warranty (home)",
+            "VOC A+, PEFC and Blue Angel DE-UZ 176"
+          ],
+          "note": "Suitable for hot-water and electric underfloor heating up to 27 °C; cooling systems require automatic dew-point control. Excluded from showers, saunas and rooms with floor drains."
+        },
+        "durecoStrong": {
+          "name": "Dureco Strong (12 mm)",
+          "summary": "Heavier-duty 12 mm plastic-free build rated class 23/33 with antistatic protection and 48-hour water resistance.",
+          "layers": [
+            {
+              "n": "1",
+              "title": "Corundum top layer",
+              "text": "Resin-bonded corundum coating delivering AC5 abrasion resistance."
+            },
+            {
+              "n": "2",
+              "title": "Design layer",
+              "text": "Wood-fibre decorative layer in wood or stone looks."
+            },
+            {
+              "n": "3",
+              "title": "Coreboard",
+              "text": "High-density compressed wood fibre resisting moisture and swelling."
+            },
+            {
+              "n": "4",
+              "title": "SmartConnect Pro Aqua",
+              "text": "Sealing joint keeping standing water out for up to 48 hours."
+            },
+            {
+              "n": "5",
+              "title": "Backing layer",
+              "text": "Stabilising wood-pulp layer balancing the 12 mm plank."
+            }
+          ],
+          "properties": [
+            "12 mm profile, plastic-free",
+            "48-hour water resistance",
+            "Class 23/33 · AC5 · antistatic (2 kV)",
+            "Floating or glue-down (by a pro)",
+            "30-year manufacturer warranty (home)",
+            "VOC A+, PEFC and Blue Angel DE-UZ 176"
+          ],
+          "note": "Floating installation requires an underlay rated at least CS 150 kPa / CC 20 kPa. Underfloor heating up to 27 °C; cooling requires dew-point control. Excluded from showers and floor drains."
+        },
+        "soyaPro": {
+          "name": "Sōya Pro (2.5 mm)",
+          "summary": "Slim waterproof vinyl (PVC with soya-oil plasticiser) for full professional bonding in renovations and busy spaces.",
+          "layers": [
+            {
+              "n": "1",
+              "title": "Transparent PU coating",
+              "text": "Hard-wearing seal making regular cleaning simple."
+            },
+            {
+              "n": "2",
+              "title": "Embossed wear layer",
+              "text": "0.55 mm transparent layer protecting the decor and adding texture."
+            },
+            {
+              "n": "3",
+              "title": "Printed decor layer",
+              "text": "Detailed wood or stone visual reproduction."
+            },
+            {
+              "n": "4",
+              "title": "Double LVT middle layer",
+              "text": "Flexible vinyl body made with soya-oil plasticiser instead of phthalates."
+            }
+          ],
+          "properties": [
+            "2.5 mm dryback sheet for renovations",
+            "Full-surface professional bonding",
+            "Usage class 23/33/42",
+            "Waterproof, suitable for bathrooms",
+            "20-year manufacturer warranty (home)",
+            "VOC A+ · phthalate-free · R10"
+          ],
+          "note": "Underfloor heating up to 27 °C (hot water and controlled electric; cooling requires dew-point control). Excluded from showers, saunas and rooms with floor drains."
+        },
+        "soyaComfort": {
+          "name": "Sōya Comfort SEAL (9.1 mm)",
+          "summary": "Soft, quiet click vinyl on a swell-resistant HDF board with built-in cork and 24-hour water resistance.",
+          "layers": [
+            {
+              "n": "1",
+              "title": "Transparent PU coating",
+              "text": "Protects the surface and simplifies everyday cleaning."
+            },
+            {
+              "n": "2",
+              "title": "Embossed wear layer",
+              "text": "0.55 mm wear layer carrying realistic surface embossing."
+            },
+            {
+              "n": "3",
+              "title": "Printed decor layer",
+              "text": "Detailed wood-grain reproduction."
+            },
+            {
+              "n": "4",
+              "title": "LVT middle layer",
+              "text": "Adds soft, warm underfoot comfort without phthalates."
+            },
+            {
+              "n": "5",
+              "title": "HDF baseboard",
+              "text": "Aqua-protected core (24 h) featuring CLICKitEASY Pro."
+            },
+            {
+              "n": "6",
+              "title": "Integrated cork insulation",
+              "text": "Cuts impact sound by 20 dB with no extra underlay."
+            }
+          ],
+          "properties": [
+            "9.1 mm vinyl on HDF baseboard",
+            "Patented CLICKitEASY Pro joint",
+            "Usage class 23/33",
+            "24-hour water resistance (no bathrooms)",
+            "Built-in cork: 20 dB reduction",
+            "VOC A+ and PEFC · 20-yr warranty (home)"
+          ],
+          "note": "Standing water must be wiped within 24 hours. Underfloor heating up to 27 °C; electric and cooling systems require appropriate control units."
+        },
+        "soyaPerform": {
+          "name": "Sōya Perform (6 mm)",
+          "summary": "Multilayer waterproof SPC vinyl combining a rigid core, integrated cork backing and LOCKitEASY installation.",
+          "layers": [
+            {
+              "n": "1",
+              "title": "Transparent PU coating",
+              "text": "Shields the top surface for straightforward upkeep."
+            },
+            {
+              "n": "2",
+              "title": "Embossed wear layer",
+              "text": "0.55 mm layer resisting scratches and daily wear."
+            },
+            {
+              "n": "3",
+              "title": "Printed decor layer",
+              "text": "Wood or stone decor, including herringbone and chevron options."
+            },
+            {
+              "n": "4",
+              "title": "LVT middle layer",
+              "text": "Vinyl comfort layer made with soya-oil plasticiser."
+            },
+            {
+              "n": "5",
+              "title": "Rigid SPC baseboard",
+              "text": "Adds stability and houses the LOCKitEASY click joint."
+            },
+            {
+              "n": "6",
+              "title": "LVT stabilising layer",
+              "text": "Balances board tension to keep planks flat."
+            },
+            {
+              "n": "7",
+              "title": "Integrated cork insulation",
+              "text": "Cuts impact sound by 18 dB without extra underlay."
+            }
+          ],
+          "properties": [
+            "6 mm multilayer SPC",
+            "Simple LOCKitEASY click joint",
+            "Usage class 23/34",
+            "Waterproof, suitable for bathrooms",
+            "Built-in cork: 18 dB reduction",
+            "VOC A+ · 20-yr warranty (home)"
+          ],
+          "note": "Underfloor heating up to 27 °C; cooling systems require dew-point control. Excluded from showers, saunas and rooms with floor drains."
+        },
+        "soyaSolid": {
+          "name": "Sōya Solid (6 mm)",
+          "summary": "Five-layer waterproof SPC vinyl with integrated IXPE sound insulation and heavy commercial class 23/34.",
+          "layers": [
+            {
+              "n": "1",
+              "title": "Transparent PU coating",
+              "text": "Resists stains and keeps regular cleaning easy."
+            },
+            {
+              "n": "2",
+              "title": "Embossed wear layer",
+              "text": "0.55 mm protective layer for heavy everyday traffic."
+            },
+            {
+              "n": "3",
+              "title": "Printed decor layer",
+              "text": "Realistic wood or stone decor reproduction."
+            },
+            {
+              "n": "4",
+              "title": "Multilayer SPC core",
+              "text": "Rigid waterproof baseboard made with soya-oil plasticiser."
+            },
+            {
+              "n": "5",
+              "title": "Integrated IXPE insulation",
+              "text": "Cuts impact sound by 15 dB without separate underlay."
+            }
+          ],
+          "properties": [
+            "6 mm multilayer SPC",
+            "Simple LOCKitEASY click joint",
+            "Usage class 23/34",
+            "Waterproof, suitable for bathrooms",
+            "Built-in IXPE: 15 dB reduction",
+            "VOC A+ · 20-yr warranty (home)"
+          ],
+          "note": "Underfloor heating up to 27 °C; cooling systems require dew-point control. Excluded from showers, saunas and rooms with floor drains."
+        }
+      },
+      "tabsLabel": "Floor ranges",
+      "captions": {
+        "coreSmoked": "except core-smoked models",
+        "exceptEstateNoblesse": "except Estate & Noblesse collections",
+        "onlyEstate": "Estate collection only",
+        "onlyPlanks": "planks and extra-wide planks only"
+      }
+    },
+    "logos": {
+      "emission-a-plus": "VOC A+ (French indoor air emissions label)",
+      "pefc": "PEFC",
+      "epd-ibu": "EPD (IBU, Institut Bauen und Umwelt)",
+      "blue-angel-uz176": "Blue Angel DE-UZ 176",
+      "fsc": "FSC",
+      "eco-institut-parquet": "eco-INSTITUT tested product",
+      "eco-institut-hywood": "eco-INSTITUT tested product",
+      "eco-institut-dureco-iko": "eco-INSTITUT tested product",
+      "real-wood": "Real Wood",
+      "carb2": "CARB 2 / U.S. EPA TSCA Title VI",
+      "made-in-germany": "Made in Germany, since 1959",
+      "floorscore": "FloorScore",
+      "plastic-free-100": "100% plastic free",
+      "water-stop-48h": "48h Water Stop",
+      "greenguard-gold": "UL GREENGUARD Gold",
+      "hpd": "Published HPD (Health Product Declaration)",
+      "indoor-air-comfort-gold": "Eurofins Indoor Air Comfort GOLD",
+      "phthalate-free-soya": "Phthalate free",
+      "scs-verified-epd": "SCS Global Services verified EPD",
+      "scs-verified-hpd": "SCS Global Services verified HPD",
+      "ul-certified-epd": "UL certified EPD",
+      "ibu-mark": "IBU, Institut Bauen und Umwelt",
+      "talcusan": "Talcusan",
+      "hywood-badge-evo-protec": "Nature Protec EVO",
+      "hywood-badge-olio-protec": "Nature Protec OLIO",
+      "hywood-badge-wood-powder": "Wood Powder",
+      "hywood-badge-aqua-seal": "Aqua Seal"
+    },
+    "pictograms": {
+      "warranty-30-years-domestic": "30-year warranty, home use",
+      "warranty-20-years-domestic": "20-year warranty, home use",
+      "warranty-lifetime-domestic": "Lifetime warranty, home use",
+      "click-it-easy": "CLICKitEASY joint",
+      "click-it-easy-pro": "CLICKitEASY Pro joint",
+      "click-it-easy-hb": "CLICKitEASY HB joint for herringbone",
+      "lock-it-easy": "LOCKitEASY joint",
+      "tongue-and-groove-herringbone": "Tongue and groove for herringbone",
+      "underfloor-heating": "Suitable for underfloor heating",
+      "swell-protected": "Swell protected",
+      "robust": "Robust",
+      "water-resistant-48h": "Water resistant for 48 hours",
+      "smart-connect-pro-aqua": "SmartConnect Pro Aqua joint",
+      "usage-class-23": "Usage class 23",
+      "usage-class-32": "Usage class 32",
+      "usage-class-33": "Usage class 33",
+      "usage-class-34": "Usage class 34",
+      "usage-class-42": "Usage class 42",
+      "anti-static": "Anti-static",
+      "glue-down-optional": "Gluing is optional",
+      "glue-down": "Glue-down fitting",
+      "suitable-for-bathrooms": "Suitable for bathrooms",
+      "anti-slip-r10": "Anti-slip R10",
+      "quiet": "Quiet underfoot"
     }
   }
 }

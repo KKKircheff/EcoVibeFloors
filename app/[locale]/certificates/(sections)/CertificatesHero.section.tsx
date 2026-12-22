@@ -4,9 +4,10 @@ import { getTranslations } from 'next-intl/server';
 import Breadcrumb from '@/components/molecules/breadcrumb/Breadcrumb';
 import PrimaryActionButton from '@/components/atoms/buttons/PrimaryActionButton';
 import GrayActionButton from '@/components/atoms/buttons/GrayActionButton';
-import airImage from '../../../../public/images/certificates/air.webp';
+import sunsetDining from '../../../../public/images/ter-hurne/photos/sunset-dining.webp';
 import { Band } from './Band.section';
 import { IllustrationSplit } from './IllustrationSplit.section';
+import { leadSx } from './textStyles';
 
 interface CertificatesHeroProps {
     certCount: number;
@@ -18,7 +19,7 @@ export async function CertificatesHero({ certCount, techCount }: CertificatesHer
 
     return (
         <Band bg="white">
-            <IllustrationSplit image={airImage} alt={t('certificatesPage.images.air')} preload>
+            <IllustrationSplit image={sunsetDining} alt={t('certificatesPage.images.sunsetDining')} fit="stretch" preload>
                 <Stack>
                     <Breadcrumb
                         items={[
@@ -35,7 +36,7 @@ export async function CertificatesHero({ certCount, techCount }: CertificatesHer
                     >
                         {t('certificatesPage.hero.title')}
                     </Typography>
-                    <Typography variant="body1" color="text.secondary" sx={{ maxWidth: '65ch', lineHeight: 1.7, pb: 4 }}>
+                    <Typography variant="body1" color="text.secondary" sx={{ ...leadSx, pb: 4 }}>
                         {t('certificatesPage.hero.intro')}
                     </Typography>
                     <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>

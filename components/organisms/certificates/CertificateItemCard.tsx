@@ -4,11 +4,12 @@ import { Box, Stack, Typography } from '@mui/material';
 import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/navigation';
+import { LogoImage } from '@/components/atoms/media/LogoImage';
 import { BlogContent } from '@/components/atoms/typography/BlogContent';
 import { ReadMore } from '@/components/molecules/disclosure/ReadMore';
 import { certificateIcon } from '@/components/organisms/certificates/certificateIcons';
 import { certScrollMargin } from '@/components/organisms/certificates/CertificatesBlock';
-import type { CertificateImage } from '@/components/organisms/certificates/certificateImages';
+import type { CertificateMedia } from '@/components/organisms/certificates/certificateMedia';
 import type { CertOrTechId, CertUsage } from '@/lib/products/certificates';
 import { borderRadius } from '@/lib/styles/borderRadius';
 import { caveat } from '@/lib/styles/theme';
@@ -16,10 +17,11 @@ import { caveat } from '@/lib/styles/theme';
 interface CertificateItemCardProps {
     id: CertOrTechId;
     namespace: 'certificates' | 'technologies';
-    /** Colour of the band the card sits on: the card takes the contrasting fill (no outline). */
+    /** Colour of the band the card sits on: the card takes the contrasting fill (no outline, square corners). */
     band: 'white' | 'grey';
     usage: CertUsage[];
-    image?: CertificateImage | null;
+    /** Real Ter Hürne logo (replaces the line icon) and layer render (card picture). An id with neither keeps the icon. */
+    media?: CertificateMedia;
 }
 
 // Copy is written by hand: a wrong shape renders nothing, not a crash.
@@ -28,9 +30,11 @@ function asStrings(value: unknown): string[] {
 }
 
 /** One certificate or technology: icon, name, short text, in-place long text, where to find it. */
-export async function CertificateItemCard({ id, namespace, band, usage, image }: CertificateItemCardProps) {
+export async function CertificateItemCard({ id, namespace, band, usage, media }: CertificateItemCardProps) {
     const t = await getTranslations();
     const key = `${namespace}.${id}`;
+    const fill = band === 'grey' ? 'common.white' : 'grey.50';
+    const logoAlt = media?.logoKey ? t(`certificatesPage.logos.${media.logoKey}`) : '';
 
     const paragraphs = t.has(`${key}.long`) ? asStrings(t.raw(`${key}.long`)) : [];
     const isCertificate = namespace === 'certificates';
@@ -45,28 +49,32 @@ export async function CertificateItemCard({ id, namespace, band, usage, image }:
                 height: '100%',
                 overflow: 'hidden',
                 scrollMarginTop: certScrollMargin,
-                bgcolor: band === 'grey' ? 'common.white' : 'grey.50',
-                borderRadius: borderRadius.md,
+                bgcolor: fill,
+                borderRadius: borderRadius.no,
             }}
         >
-            {image && (
-                <Box position="relative" sx={{ height: { xs: 180, md: 220 }, flexShrink: 0 }}>
+            {media?.render && (
+                // Every render sits on the same light plate, so the cards share one family of colours.
+                <Box position="relative" sx={{ height: { xs: 180, md: 220 }, flexShrink: 0, bgcolor: 'grey.50' }}>
                     <Image
-                        src={image.src}
-                        alt={image.alt}
+                        src={media.render}
+                        alt={t('certificatesPage.images.render')}
                         fill
                         quality={90}
-                        loading="eager"
-                        sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 100vw"
-                        style={{ objectFit: 'cover' }}
+                        sizes="(min-width: 1200px) 400px, (min-width: 900px) 45vw, 100vw"
+                        style={{ objectFit: 'contain', padding: 12 }}
                     />
                 </Box>
             )}
 
             <Stack spacing={2} alignItems="center" textAlign="center" sx={{ p: { xs: 3, md: 4 }, flexGrow: 1 }}>
-                <Typography component="div" color="primary.main" sx={{ lineHeight: 0 }}>
-                    {certificateIcon(id)}
-                </Typography>
+                {media?.logo ? (
+                    <LogoImage src={media.logo} alt={logoAlt} height={80} />
+                ) : (
+                    <Typography component="div" color="primary.main" sx={{ lineHeight: 0 }}>
+                        {certificateIcon(id)}
+                    </Typography>
+                )}
 
                 <Typography variant="h3" component="h3" fontFamily={caveat.style.fontFamily} color="info.500">
                     {t(`${key}.name`)}

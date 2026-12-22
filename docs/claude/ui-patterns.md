@@ -50,9 +50,16 @@ Reuse these before you design anything new. A new visual pattern or a new look n
   `components/layout/ArticleSidebarLayout`, `components/molecules/toc/TocCard` / `TocChipRow` (blog only).
 
 ## Certificates page (`/certificates`)
-- Band page, not an article: split hero (text + illustration, two jump buttons), group tiles (`FeatureIconCard` with `href`) that
-  jump to group bands, filled item cards `components/organisms/certificates/CertificateItemCard.tsx` (no outline, `borderRadius.md`,
-  white on grey band / `grey.50` on white band), in-place "read more" `components/molecules/disclosure/ReadMore.tsx`.
+- Band page, not an article. Only real Ter Hürne media (logos, layer renders, pictograms, chapter photos in
+  `public/images/ter-hurne/`; the file map is `components/organisms/certificates/thMedia.ts`). No generated illustrations.
+- Split hero (text + photo, two jump buttons), then a calm white **logo wall** of the 5 certificates (`CertLogoWall.section.tsx`,
+  each logo jumps to its card). Groups: photo beside stacked cards. Paragraphs use `leadSx` (max 960 px).
+- Item cards `components/organisms/certificates/CertificateItemCard.tsx`: filled, **square corners** (`borderRadius.no`), no outline
+  (white on grey band / `grey.50` on white band). Shows the official logo (or the line icon when none) and, for technologies, a render
+  on a light plate. Which media belongs to which id: `certificateMedia.ts`. In-place "read more": `components/molecules/disclosure/ReadMore.tsx`.
+- "How the floor is built": `FloorStructures.section.tsx`. All 8 product lines render on the server; `StructureTabs.tsx` (the only
+  client part) only shows one. Pictograms and logos per line: `structureMedia.ts`.
+- Logo or pictogram at a fixed height: atom `components/atoms/media/LogoImage.tsx`.
 
 ## Images
 - Main = close view, hover = room photo (`displayImages`). Big photos `quality={90}`; `sizes` = real rendered width.
