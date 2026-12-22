@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/navigation';
 import { BlogTitle } from '@/components/atoms/typography/BlogTitle';
+import { CERT_BLOCK_ID } from '@/components/atoms/typography/CertLinkedText';
 import { certificateIcon } from '@/components/organisms/certificates/certificateIcons';
 import { navbarHeight } from '@/lib/styles/navbarHeight';
 import type { CertificateId, TechnologyId } from '@/lib/products/certificates';
@@ -52,7 +53,7 @@ export async function CertificatesBlock({ certificateIds, technologyIds }: Certi
                 <Grid container spacing={3}>
                     {ids.map((id) => (
                         <Grid key={id} size={{ xs: 12, sm: 6, md: 4 }}>
-                            <Stack id={`cert-${id}`} direction="row" spacing={2} sx={{ scrollMarginTop: certScrollMargin }}>
+                            <Stack direction="row" spacing={2}>
                                 <Typography component="div" color="primary.500" sx={{ flexShrink: 0 }}>
                                     {certificateIcon(id, 40)}
                                 </Typography>
@@ -65,7 +66,7 @@ export async function CertificatesBlock({ certificateIds, technologyIds }: Certi
                                             {t(`${namespace}.${id}.short`)}
                                         </Typography>
                                     )}
-                                    <Link href={`/certificates#${id}`} style={{ textDecoration: 'none' }}>
+                                    <Link href="/certificates" style={{ textDecoration: 'none' }}>
                                         <Typography variant="body2" color="primary" sx={{ '&:hover': { textDecoration: 'underline' } }}>
                                             {t('certificatesBlock.learnMore')}
                                         </Typography>
@@ -78,8 +79,9 @@ export async function CertificatesBlock({ certificateIds, technologyIds }: Certi
             </Stack>
         );
 
+    // Links in the product text scroll here, to the section title, so the visitor always sees the whole block.
     return (
-        <Stack spacing={4}>
+        <Stack id={CERT_BLOCK_ID} spacing={4} sx={{ scrollMarginTop: certScrollMargin }}>
             <BlogTitle component="h2">{t('certificatesBlock.title')}</BlogTitle>
             {renderGroup(t('certificatesBlock.certificates'), 'certificates', certIds)}
             {renderGroup(t('certificatesBlock.technologies'), 'technologies', techIds)}

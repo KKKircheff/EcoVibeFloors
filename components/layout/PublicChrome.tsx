@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import Navbar from '@/components/organisms/navbar/Navbar';
 import UnderNavBar from '@/components/organisms/navbar/UnderNavBar';
 import { FloatingChatButton } from '@/components/organisms/chat/FloatingChatButton';
+import { ScrollToTopButton } from '@/components/atoms/buttons/ScrollToTopButton';
 import { SampleBasketProvider } from '@/lib/contexts/SampleBasketContext';
 import type { Locale } from '@/i18n/routing';
 
@@ -31,6 +32,7 @@ export function PublicChrome({ locale, children }: PublicChromeProps) {
             <Navbar locale={locale} />
             <UnderNavBar />
             {children}
+            <ScrollToTopButton />
             <FloatingChatButton />
         </SampleBasketProvider>
     );
