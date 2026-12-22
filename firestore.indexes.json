@@ -46,6 +46,23 @@
           }
         }
       ]
+    },
+    {
+      "collectionGroup": "chat-knowledge",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "locale",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "embedding",
+          "vectorConfig": {
+            "dimension": 1024,
+            "flat": {}
+          }
+        }
+      ]
     }
   ],
   "fieldOverrides": []

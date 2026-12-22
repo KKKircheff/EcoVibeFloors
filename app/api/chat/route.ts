@@ -1,6 +1,6 @@
 import {streamText, convertToModelMessages} from 'ai';
 import {getFirestoreAdmin} from '@/lib/firebase/firebase-admin';
-import {chatModel, embedText} from '@/lib/ai/config';
+import {chatModel, embedText, KNOWLEDGE_COLLECTION} from '@/lib/ai/config';
 import type {VectorSearchResult} from '@/lib/chat-ai-assistant/types';
 import {validateMessage} from '@/lib/security/input-validator';
 
@@ -56,7 +56,7 @@ async function searchKnowledge(
     limit: number = 5
 ): Promise<VectorSearchResult[]> {
     try {
-        const vectorQuery = db.collection('project-knowledge').where('locale', '==', locale).findNearest({
+        const vectorQuery = db.collection(KNOWLEDGE_COLLECTION).where('locale', '==', locale).findNearest({
             vectorField: 'embedding',
             queryVector: queryEmbedding,
             limit,
@@ -225,12 +225,10 @@ IMPORTANT:
         const locale = (req.headers.get('x-locale') || 'bg') as 'en' | 'bg';
         const t = translations[locale];
 
-        return new Response(
-            JSON.stringify({
-                error: t.errors.processingFailed,
-                details: error instanceof Error ? error.message : 'Unknown error',
-            }),
-            {status: 500, headers: {'Content-Type': 'application/json'}}
-        );
+        // The real error stays in the log above. The visitor gets only the plain message.
+        return new Response(JSON.stringify({error: t.errors.processingFailed}), {
+            status: 500,
+            headers: {'Content-Type': 'application/json'},
+        });
     }
 }

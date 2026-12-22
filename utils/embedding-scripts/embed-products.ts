@@ -1,216 +1,261 @@
 /**
- * Product Embedding Generation Script
+ * Builds the chat knowledge chunks for products (module, called by embed-knowledge.ts).
  *
- * This script:
- * 1. Reads products from Firestore (the single runtime source)
- * 2. Converts products to natural language descriptions (single chunk per product)
- * 3. Generates 1536-dim embeddings with Azure OpenAI (text-embedding-3-small model)
- * 4. Uploads to Firestore with native vector fields
- *
- * Usage:
- *   npx tsx utils/embedding-scripts/embed-products.ts
- *   npx tsx utils/embedding-scripts/embed-products.ts --dry-run
- *   npx tsx utils/embedding-scripts/embed-products.ts --collection=hybrid-wood
- *   npx tsx utils/embedding-scripts/embed-products.ts --delay=1000
- *   npx tsx utils/embedding-scripts/embed-products.ts --skip-existing
- *   npx tsx utils/embedding-scripts/embed-products.ts --skip-existing --delay=1000
+ * Reads Firestore `products` (the single runtime source), keeps only public products, and writes
+ * one text per product and locale. NO price goes into the text or the chunk: the chat must not know prices.
  */
 
-import 'dotenv/config'; // Load environment variables
-import {initializeFirebaseAdmin, getFirestoreAdmin} from '@/lib/firebase/firebase-admin';
-import type {ChunkMetadata} from '@/lib/chat-ai-assistant/types';
-import {parseCommonArgs, printScriptHeader, printSummary, uploadChunk, sleep} from './shared/embedding-utils';
-import {getStorageUrl} from '@/lib/utils/getStorageUrl';
-
+import type {Firestore} from 'firebase-admin/firestore';
 import {Timestamp} from 'firebase-admin/firestore';
+import type {ChunkMetadata} from '@/lib/chat-ai-assistant/types';
+import type {Product} from '@/types/products';
+import {isValidPattern} from '@/types/products';
+import {isPublicStatus, isRetiredProduct} from '@/lib/products/visibility';
+import {
+    isCataloguePattern,
+    isCatalogueCollection,
+    isParquetPattern,
+    isParquetSource,
+    toRouteCollection,
+} from '@/lib/products/catalogue';
+import {nameWithVariant} from '@/lib/products/displayName';
+import {resolveOrigin} from '@/lib/products/origin';
+import {productCertificates, productTechnologies} from '@/lib/products/certificates';
+import {getStorageUrl} from '@/lib/utils/getStorageUrl';
+import {knowledgeDocId} from './shared/embedding-utils';
+import en from '@/messages/en.json';
+import bg from '@/messages/bg.json';
 
-// Parse command line arguments
-const args = process.argv.slice(2);
-const commonArgs = parseCommonArgs(args);
-const collectionFilter = args.find((arg) => arg.startsWith('--collection='))?.split('=')[1];
+type Locale = 'en' | 'bg';
+export const LOCALES: Locale[] = ['bg', 'en'];
 
-// Admin SDK is always needed: products are read from Firestore, even in a dry run.
-// Writes are still skipped in dry run (uploadChunk gets a null db then).
-initializeFirebaseAdmin();
-const readDb = getFirestoreAdmin();
-const db: ReturnType<typeof getFirestoreAdmin> | null = commonArgs.isDryRun ? null : readDb;
+// Labels live here, in the language of the chunk, so the model gets one clean language per text.
+const LABELS: Record<Locale, Record<string, string>> = {
+    en: {
+        product: 'Product',
+        brand: 'Brand',
+        line: 'Product line',
+        category: 'Category',
+        pattern: 'Pattern',
+        installation: 'Installation',
+        size: 'Size (L × W × T)',
+        wear: 'Wear layer',
+        usage: 'Usage class',
+        wet: 'Suitable for wet rooms',
+        heating: 'Underfloor heating',
+        warranty: 'Warranty',
+        origin: 'Made in',
+        certs: 'Certificates',
+        tech: 'Technologies',
+        features: 'Key features',
+        yes: 'yes',
+        no: 'no',
+        years: 'years',
+        residential: 'residential',
+        commercial: 'commercial',
+    },
+    bg: {
+        product: 'Продукт',
+        brand: 'Марка',
+        line: 'Серия',
+        category: 'Категория',
+        pattern: 'Подредба',
+        installation: 'Монтаж',
+        size: 'Размер (дължина × ширина × дебелина)',
+        wear: 'Износващ слой',
+        usage: 'Клас на натоварване',
+        wet: 'Подходящ за влажни помещения',
+        heating: 'Подово отопление',
+        warranty: 'Гаранция',
+        origin: 'Произход',
+        certs: 'Сертификати',
+        tech: 'Технологии',
+        features: 'Основни характеристики',
+        yes: 'да',
+        no: 'не',
+        years: 'години',
+        residential: 'жилищно',
+        commercial: 'търговско',
+    },
+};
 
-/**
- * Read every product from Firestore, grouped by collection.
- * `lib/firebase/admin-products.ts` is `server-only` and cannot run under tsx,
- * so the Timestamp strip (seededAt) is repeated here: Timestamps would break JSON.stringify(product).
- */
-async function loadProductsByCollection(): Promise<Record<string, any[]>> {
-    const snap = await readDb.collection('products').get();
-    const grouped: Record<string, any[]> = {};
-    for (const d of snap.docs) {
-        const data = Object.fromEntries(Object.entries(d.data()).filter(([, v]) => !(v instanceof Timestamp)));
-        const product = {...data, slug: d.id};
-        (grouped[(product as any).collection] ??= []).push(product);
-    }
-    return grouped;
+const BRAND: Record<string, string> = {
+    'ter-hurne': 'Ter Hürne',
+    dig: 'Dutch Interior Group',
+    hywood: 'Hywood',
+};
+const INSTALL: Record<Locale, Record<string, string>> = {
+    en: {click: 'click', glue: 'glued', 'glue-down': 'glued', mounted: 'mounted'},
+    bg: {click: 'клик', glue: 'лепене', 'glue-down': 'лепене', mounted: 'монтаж'},
+};
+const ORIGIN: Record<Locale, Record<string, string>> = {
+    en: {de: 'Germany', nl: 'the Netherlands'},
+    bg: {de: 'Германия', nl: 'Нидерландия'},
+};
+const CERT_NAMES: Record<string, string> = {
+    'voc-a-plus': 'VOC A+',
+    pefc: 'PEFC',
+    epd: 'EPD',
+    fsc: 'FSC',
+};
+const CERT_BLUE_ANGEL: Record<Locale, string> = {en: 'Blue Angel', bg: 'Син ангел'};
+const TECH_NAMES: Record<string, string> = {
+    'nature-protec-evo': 'Nature Protec EVO',
+    'nature-protec-olio': 'Nature Protec OLIO',
+    clickiteasy: 'CLICKitEASY',
+    'clickiteasy-pro': 'CLICKitEASY Pro',
+    'clickiteasy-hb': 'CLICKitEASY HB',
+    lockiteasy: 'LOCKitEASY',
+    'smartconnect-pro-aqua': 'SmartConnect Pro Aqua',
+    'multisense-protec': 'MultiSense Protec',
+    talcusan: 'Talcusan',
+    'aqua-seal': 'Aqua Seal',
+    'wood-powder': 'Wood Powder',
+};
+const TECH_CORUNDUM: Record<Locale, string> = {en: 'Corundum surface', bg: 'Повърхност с корунд'};
+
+const MESSAGES = {en, bg} as unknown as Record<Locale, {collections?: {names?: Record<string, string>}; patterns?: Record<string, string>}>;
+
+const yesNo = (v: unknown): boolean | undefined => {
+    const s = String(v ?? '').trim().toLowerCase();
+    if (/^(yes|ja|true|да)$/.test(s)) return true;
+    if (/^(no|nein|false|не)$/.test(s)) return false;
+    return undefined;
+};
+
+const num = (v: unknown): string | undefined => {
+    const n = Number(v);
+    return Number.isFinite(n) && n > 0 ? String(n) : undefined;
+};
+
+/** Does a public page exist for this product? Same rules as app/sitemap.ts and the route folders. */
+function hasPage(p: Product): boolean {
+    if (isParquetSource(p.collection)) return isParquetPattern(p.pattern);
+    if (isCatalogueCollection(p.collection)) return isCataloguePattern(p.collection, p.pattern);
+    if (p.collection === 'hybrid-wood') return isValidPattern(p.pattern);
+    return false;
 }
 
-
-/**
- * Convert product to natural language description for embedding
- */
-function productToNaturalLanguage(product: any, locale: 'en' | 'bg'): string {
-    const localizedData = product.i18n[locale];
-    const parts: string[] = [];
-
-    // Header with basic info
-    parts.push(`Product: ${localizedData.name} (SKU: ${product.sku})`);
-    parts.push(`Price: €${product.price}`);
-    parts.push(`Category: ${product.collection}`);
-    parts.push(`Installation: ${product.installationSystem}`);
-    parts.push('');
-
-    // Description
-    if (localizedData.description) {
-        parts.push(localizedData.description);
-        parts.push('');
-    }
-
-    // Features
-    if (localizedData.features && localizedData.features.length > 0) {
-        parts.push(`Key Features:`);
-        localizedData.features.forEach((feature: string) => {
-            parts.push(`• ${feature}`);
-        });
-        parts.push('');
-    }
-
-    // Specifications (if available)
-    if (product.specifications) {
-        const specs = product.specifications;
-
-        // Dimensions
-        if (specs.dimensions) {
-            parts.push('Specifications:');
-            if (specs.dimensions.length) parts.push(`• Length: ${specs.dimensions.length} mm`);
-            if (specs.dimensions.width) parts.push(`• Width: ${specs.dimensions.width} mm`);
-            if (specs.dimensions.thickness) parts.push(`• Thickness: ${specs.dimensions.thickness} mm`);
-        }
-
-        // Performance
-        if (specs.performance) {
-            if (specs.performance.underfloorHeatingCode) {
-                parts.push(`• Underfloor heating: ${specs.performance.underfloorHeatingCode}`);
-            }
-            if (specs.performance.waterResistanceCode) {
-                parts.push(`• Water resistance: ${specs.performance.waterResistanceCode}`);
-            }
-        }
-
-        // Certifications
-        if (specs.certifications) {
-            if (specs.certifications.warranty) {
-                const warranty =
-                    typeof specs.certifications.warranty === 'string'
-                        ? specs.certifications.warranty
-                        : `${specs.certifications.warranty.residential} (residential), ${specs.certifications.warranty.commercial} (commercial)`;
-                parts.push(`• Warranty: ${warranty}`);
-            }
-            if (specs.certifications.countryCode) {
-                parts.push(`• Made in: ${specs.certifications.countryCode}`);
-            }
-        }
-    }
-
-    return parts.join('\n').trim();
-}
-
-/**
- * Create single chunk metadata for a product
- */
-function createProductChunk(product: any, locale: 'en' | 'bg'): ChunkMetadata {
-    const localizedData = product.i18n[locale];
-    const text = productToNaturalLanguage(product, locale);
-
-    return {
-        text,
-        locale,
-        contentType: 'product',
-        category: product.collection,
-        sourceId: product.sku,
-        sourceUrl: `/${locale}/${product.collection}/${product.pattern}/${product.slug}`,
-        sourceTitle: localizedData.name,
-        productSku: product.sku,
-        price: product.price,
-        imageUrl: getStorageUrl(product.collection, product.pattern, product.sku, product.images[0]).full,
-        productData: JSON.stringify(product),
+function productText(p: Product, locale: Locale): string {
+    const L = LABELS[locale];
+    const content = p.i18n[locale];
+    const g = p.specifications?.general ?? {};
+    const lines: string[] = [];
+    const add = (label: string, value: string | undefined) => {
+        if (value) lines.push(`${label}: ${value}`);
     };
+
+    add(L.product, nameWithVariant(content));
+    add(L.brand, p.brand ? BRAND[p.brand] ?? p.brand : undefined);
+    add(L.line, [p.productLine, p.series, g.Collection].filter(Boolean).join(' / ') || undefined);
+
+    const route = toRouteCollection(p.collection);
+    add(L.category, MESSAGES[locale].collections?.names?.[route] ?? route);
+    add(L.pattern, MESSAGES[locale].patterns?.[p.pattern] ?? p.pattern);
+
+    const connection = g.Connection ?? p.specifications?.installation?.clickSystem;
+    add(
+        L.installation,
+        [INSTALL[locale][p.installationSystem], connection].filter(Boolean).join(', ') || undefined
+    );
+
+    const d = p.specifications?.dimensions;
+    const len = num(d?.length ?? p.dimensions?.length);
+    const wid = num(d?.width ?? p.dimensions?.width);
+    const thk = num(d?.thickness ?? p.dimensions?.thickness);
+    add(L.size, len || wid || thk ? `${len ?? '?'} × ${wid ?? '?'} × ${thk ?? '?'} mm` : undefined);
+
+    const wear = num(g['Wear layer approx. (mm)'] ?? p.topLayer);
+    add(L.wear, wear ? `${wear} mm` : undefined);
+    add(L.usage, g['usage class']);
+
+    const wet = yesNo(g['wetroom-safe']);
+    add(L.wet, wet === undefined ? undefined : wet ? L.yes : L.no);
+
+    const heatingRaw = g['suitable for underfloor heating'];
+    const heating =
+        yesNo(heatingRaw) ??
+        (p.specifications?.performance?.underfloorHeatingCode
+            ? p.specifications.performance.underfloorHeatingCode === 'suitable'
+            : undefined);
+    add(L.heating, heating === undefined ? undefined : heating ? L.yes : L.no);
+
+    const w = p.specifications?.certifications?.warranty ?? p.i18n[locale].specifications?.certifications?.warranty;
+    const years = num(g['Warranty (years)']);
+    add(
+        L.warranty,
+        years
+            ? `${years} ${L.years}`
+            : typeof w === 'string'
+              ? w
+              : w
+                ? `${w.residential} (${L.residential}), ${w.commercial} (${L.commercial})`
+                : undefined
+    );
+
+    const origin = resolveOrigin(p);
+    add(L.origin, origin ? ORIGIN[locale][origin] : undefined);
+
+    const certs = productCertificates(p).map((id) => (id === 'blue-angel' ? CERT_BLUE_ANGEL[locale] : CERT_NAMES[id]));
+    add(L.certs, certs.join(', ') || undefined);
+    const techs = productTechnologies(p).map((id) => (id === 'corundum-surface' ? TECH_CORUNDUM[locale] : TECH_NAMES[id]));
+    add(L.tech, techs.filter(Boolean).join(', ') || undefined);
+
+    if (content.description) lines.push('', content.description);
+    if (content.features?.length) {
+        lines.push('', `${L.features}:`, ...content.features.map((f) => `• ${f}`));
+    }
+    return lines.join('\n').trim();
 }
 
-/**
- * Main execution
- */
-async function main() {
-    printScriptHeader('Product Embedding Generation', commonArgs, {
-        'Collection filter': collectionFilter || 'ALL',
-    });
+export interface ProductBuild {
+    chunks: ChunkMetadata[];
+    /** route category → locale → number of chunks */
+    counts: Record<string, Record<string, number>>;
+    skipped: string[];
+}
 
-    let totalChunks = 0;
-    let uploadedCount = 0;
-    let skippedCount = 0;
+export async function buildProductChunks(db: Firestore): Promise<ProductBuild> {
+    const snap = await db.collection('products').get();
+    const chunks: ChunkMetadata[] = [];
+    const counts: ProductBuild['counts'] = {};
+    const skipped: string[] = [];
 
-    console.log('📦 Processing Product Collections...\n');
+    for (const doc of snap.docs) {
+        // Timestamps are dropped: they are not needed in the text and would break plain-object use.
+        const data = Object.fromEntries(Object.entries(doc.data()).filter(([, v]) => !(v instanceof Timestamp)));
+        const p = {...data, slug: doc.id} as unknown as Product;
 
-    const grouped = await loadProductsByCollection();
-    const allCollections = ['hybrid-wood', 'oak'].map((name) => ({
-        name,
-        products: grouped[name] ?? [],
-    }));
-
-    for (const collection of allCollections) {
-        // Skip if collection filter is set and doesn't match
-        if (collectionFilter && collection.name !== collectionFilter) {
+        // NODE_ENV 'production' on purpose: drafts must never reach the chat, whatever the shell has set.
+        if (!isPublicStatus(p.metadata?.status, {NODE_ENV: 'production'})) continue;
+        if (isRetiredProduct(p)) continue;
+        if (!hasPage(p)) {
+            skipped.push(`${p.sku ?? doc.id} (${p.collection}/${p.pattern}): no public page`);
+            continue;
+        }
+        if (!p.i18n?.bg || !p.i18n?.en) {
+            skipped.push(`${p.sku ?? doc.id}: missing bg or en text`);
             continue;
         }
 
-        console.log(`  Collection: ${collection.name} (${collection.products.length} products)`);
+        const route = toRouteCollection(p.collection);
+        const image = p.images?.[0] ? getStorageUrl(p.collection, p.pattern, p.sku, p.images[0]).full : undefined;
 
-        for (const product of collection.products) {
-            // Create single chunk per locale (2 chunks per product)
-            const enChunk = createProductChunk(product, 'en');
-            const bgChunk = createProductChunk(product, 'bg');
-
-            // Upload both language versions
-            const enUploaded = await uploadChunk(
-                db,
-                enChunk,
-                totalChunks + 1,
-                commonArgs.isDryRun,
-                commonArgs.skipExisting,
-            );
-            totalChunks++;
-            if (enUploaded) uploadedCount++;
-            else if (commonArgs.skipExisting) skippedCount++;
-
-            const bgUploaded = await uploadChunk(
-                db,
-                bgChunk,
-                totalChunks + 1,
-                commonArgs.isDryRun,
-                commonArgs.skipExisting,
-            );
-            totalChunks++;
-            if (bgUploaded) uploadedCount++;
-            else if (commonArgs.skipExisting) skippedCount++;
-
-            // Delay to avoid rate limits (configurable via --delay flag)
-            await sleep(commonArgs.delayMs);
+        for (const locale of LOCALES) {
+            chunks.push({
+                id: knowledgeDocId(locale, `product-${p.slug}`, 0),
+                text: productText(p, locale),
+                locale,
+                contentType: 'product',
+                category: route,
+                sourceId: p.slug,
+                sourceUrl: `/${locale}/${route}/${p.pattern}/${p.slug}`,
+                sourceTitle: nameWithVariant(p.i18n[locale]),
+                imageUrl: image,
+            });
+            counts[route] ??= {};
+            counts[route][locale] = (counts[route][locale] ?? 0) + 1;
         }
-
-        console.log();
     }
-
-    printSummary(totalChunks, uploadedCount, skippedCount, commonArgs.isDryRun, commonArgs.skipExisting);
+    return {chunks, counts, skipped};
 }
-
-// Run the script
-main().catch((error) => {
-    console.error('\n❌ Error:', error);
-    process.exit(1);
-});

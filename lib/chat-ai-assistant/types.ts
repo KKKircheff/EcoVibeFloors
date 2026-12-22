@@ -7,29 +7,28 @@ import { Timestamp } from 'firebase-admin/firestore';
 export interface KnowledgeChunk {
   id: string;
   text: string;
-  embedding: number[]; // 1536-dimensional vector
+  embedding: number[]; // 1024-dimensional vector (mistral-embed)
 
   // Metadata for filtering
   locale: 'en' | 'bg';
   contentType: 'product' | 'page' | 'document';
-  category: 'hybrid-wood' | 'oak' | 'general';
+  category: string;
 
   // Source tracking
   sourceId: string;
   sourceUrl: string;
   sourceTitle: string;
 
-  // Product-specific metadata (if contentType === 'product')
-  productSku?: string | null;
-  price?: number | null;
+  // Product-specific metadata (if contentType === 'product'). Never a price: the chat must not know prices.
   imageUrl?: string | null;
 
   // Timestamps
-  createdAt: Timestamp;
   updatedAt?: Timestamp;
 }
 
 export interface ChunkMetadata {
+  /** Stable Firestore doc id: a second run overwrites the doc and never makes a double. */
+  id: string;
   text: string;
   locale: 'en' | 'bg';
   contentType: 'product' | 'page' | 'document';
@@ -37,16 +36,15 @@ export interface ChunkMetadata {
   sourceId: string;
   sourceUrl: string;
   sourceTitle: string;
-  productSku?: string;
-  price?: number;
   imageUrl?: string;
-  productData?: string; // Full product object as JSON string (for AI assistant reference)
 }
 
 export interface PageToScrape {
+  /** Unique per page (not per locale): part of the stable doc id. */
+  key: string;
   url: string;
   locale: 'en' | 'bg';
-  type: 'home' | 'collection' | 'educational';
+  type: 'home' | 'category' | 'educational' | 'certificates' | 'contact';
   category?: string;
 }
 

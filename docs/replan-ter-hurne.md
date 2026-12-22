@@ -123,7 +123,7 @@ Verified on 8 logged-in product pages (founder screenshots), exact to the cent:
 3. **Closed lists:** `CollectionType`, `ProductPattern`, `isValidPattern`, zod `installationSystem`, `generateStaticParams` pattern lists, `messages.patterns` keys, admin dropdowns, storage path maps (3 copies: `lib/utils/getStorageUrl.ts`, `ProductImageManager.tsx`, `StorageImagePicker.tsx`).
 4. **Floer removal touches:** BlogSidebar (`spc-lvt` → `/click-vinyl`), `getProducts.ts` + `utils/products/hybrid-wood.ts` import `json-backup/hybrid-wood.ts` (19 old Floer hybrid items still shown), `getCollections.ts` FLR SKUs, Homecards, `i18n/routing.ts` navRoutes/PathNames, sitemap, `pages-to-scrape.ts`, `public/llms.txt`, chat prompt, localStorage sample baskets with Floer patterns, 301s in `next.config.ts`.
 5. **Two seed scripts:** `utils/seed-firestore.ts` (doc ID = slug, correct) vs `scripts/seed-products-to-firestore.ts` (doc ID = sku, creates duplicates) → delete or align the second.
-6. AI chat embeddings (`project-knowledge`) will keep Floer data until re-embedded.
+6. AI chat embeddings: done 2026-12-22. New collection `chat-knowledge` (Mistral). The old `project-knowledge` (Floer data) is no longer read.
 - No tests cover products/routes. Safety net = `npx tsc --noEmit` + `npm run build`.
 
 ## Bulgarian description quality

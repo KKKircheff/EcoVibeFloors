@@ -44,14 +44,14 @@ import {initializeFirebaseAdmin, getFirestoreAdmin} from '@/lib/firebase/firebas
 import {RecursiveCharacterTextSplitter} from '@langchain/textsplitters';
 import {Document} from '@langchain/core/documents';
 import type {ChunkMetadata} from '@/lib/chat-ai-assistant/types';
-import {parseCommonArgs, printScriptHeader, printSummary, uploadChunk, sleep} from './shared/embedding-utils';
+import {knowledgeDocId, parseArgs, printHeader, writeKnowledge} from './shared/embedding-utils';
 import * as path from 'path';
 import * as fs from 'fs/promises';
 import {PDFParse} from 'pdf-parse';
 
 // Parse command line arguments
 const args = process.argv.slice(2);
-const commonArgs = parseCommonArgs(args);
+const commonArgs = parseArgs(args);
 const filePattern = args.find((arg) => arg.startsWith('--file='))?.split('=')[1];
 const localeOverride = args.find((arg) => arg.startsWith('--locale='))?.split('=')[1] as 'en' | 'bg' | undefined;
 
@@ -64,7 +64,7 @@ if (!filePattern) {
 
 // Initialize Firebase Admin SDK (only if not dry run)
 let db: ReturnType<typeof getFirestoreAdmin> | null = null;
-if (!commonArgs.isDryRun) {
+if (!commonArgs.dryRun) {
     initializeFirebaseAdmin();
     db = getFirestoreAdmin();
 }
@@ -213,10 +213,10 @@ async function loadAndChunkDocument(filePath: string): Promise<ChunkMetadata[]> 
         // Convert to ChunkMetadata
         return chunks.map((chunk, index) => {
             const baseId = path.basename(filename, ext);
-            const isPDF = ext === '.pdf';
-            const sourceId = isPDF ? `doc-${baseId}-pdf-chunk-${index}` : `doc-${baseId}-${index}`;
+            const sourceId = `doc-${baseId}${ext === '.pdf' ? '-pdf' : ''}`;
 
             const metadata: ChunkMetadata = {
+                id: knowledgeDocId(locale, sourceId, index),
                 text: chunk.pageContent,
                 locale,
                 contentType: 'document' as const,
@@ -268,11 +268,8 @@ async function findDocuments(): Promise<string[]> {
  * Main execution
  */
 async function main() {
-    printScriptHeader('Document Embedding Generation', commonArgs, {
-        'File pattern': filePattern || 'N/A',
-        'Locale': localeOverride || 'auto-detect',
-        'Docs directory': DOCS_DIR,
-    });
+    printHeader('Document Embedding Generation', commonArgs);
+    console.log(`File pattern: ${filePattern}  Locale: ${localeOverride || 'auto-detect'}  Docs: ${DOCS_DIR}\n`);
 
     // Find matching documents
     const documentPaths = await findDocuments();
@@ -286,35 +283,21 @@ async function main() {
     console.log(`📄 Found ${documentPaths.length} document(s) to process\n`);
 
     let totalChunks = 0;
-    let uploadedCount = 0;
-    let skippedCount = 0;
 
-    // Process each document
+    // Same id on a second run = overwrite, so no doubles. No cleanup: other documents are not touched.
     for (const docPath of documentPaths) {
         const chunks = await loadAndChunkDocument(docPath);
-
         console.log(`  Generated ${chunks.length} chunks`);
-
-        for (const chunk of chunks) {
-            const uploaded = await uploadChunk(
-                db,
-                chunk,
-                totalChunks + 1,
-                commonArgs.isDryRun,
-                commonArgs.skipExisting
-            );
-            totalChunks++;
-            if (uploaded) uploadedCount++;
-            else if (commonArgs.skipExisting) skippedCount++;
-
-            // Delay to avoid rate limits (configurable via --delay flag)
-            await sleep(commonArgs.delayMs);
-        }
-
+        totalChunks += chunks.length;
+        if (!commonArgs.dryRun) await writeKnowledge(db!, chunks);
         console.log();
     }
 
-    printSummary(totalChunks, uploadedCount, skippedCount, commonArgs.isDryRun, commonArgs.skipExisting);
+    console.log(
+        commonArgs.dryRun
+            ? `Dry run: ${totalChunks} chunks would be written. Nothing was embedded.`
+            : `Done: ${totalChunks} chunks written.`
+    );
 }
 
 // Run the script

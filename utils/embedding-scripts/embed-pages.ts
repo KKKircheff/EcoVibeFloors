@@ -1,45 +1,14 @@
 /**
- * Website Page Embedding Generation Script
- *
- * This script:
- * 1. Scrapes website pages with Jina.ai Reader API (with retry logic)
- * 2. Chunks content with LangChain RecursiveCharacterTextSplitter
- * 3. Generates 1536-dim embeddings with Azure OpenAI (text-embedding-3-small model)
- * 4. Uploads to Firestore with native vector fields
- *
- * Usage:
- *   npx tsx utils/embedding-scripts/embed-pages.ts
- *   npx tsx utils/embedding-scripts/embed-pages.ts --dry-run
- *   npx tsx utils/embedding-scripts/embed-pages.ts --delay=2000
- *   npx tsx utils/embedding-scripts/embed-pages.ts --skip-existing
+ * Builds the chat knowledge chunks for website pages (module, called by embed-knowledge.ts).
+ * Scrapes the public live site with Jina, splits the text, and returns chunks with stable ids.
+ * A page that fails or is empty goes into `errors`: the caller must stop the run and show the list.
  */
 
-import 'dotenv/config'; // Load environment variables
-import {initializeFirebaseAdmin, getFirestoreAdmin} from '@/lib/firebase/firebase-admin';
 import {RecursiveCharacterTextSplitter} from '@langchain/textsplitters';
 import type {ChunkMetadata, PageToScrape} from '@/lib/chat-ai-assistant/types';
-import {PAGES_TO_SCRAPE} from './pages-to-scrape';
-import {
-    parseCommonArgs,
-    printScriptHeader,
-    printSummary,
-    uploadChunk,
-    sleep,
-} from './shared/embedding-utils';
+import {PAGES_TO_SCRAPE, assertRoutesExist} from './pages-to-scrape';
+import {knowledgeDocId, sleep} from './shared/embedding-utils';
 
-// Parse command line arguments
-const args = process.argv.slice(2);
-const commonArgs = parseCommonArgs(args);
-
-// Initialize Firebase Admin SDK (only if not dry run)
-let db: ReturnType<typeof getFirestoreAdmin> | null = null;
-if (!commonArgs.isDryRun) {
-    initializeFirebaseAdmin();
-    db = getFirestoreAdmin();
-}
-
-
-// Initialize text splitter for pages
 const textSplitter = new RecursiveCharacterTextSplitter({
     chunkSize: 2000,
     chunkOverlap: 300,
@@ -47,115 +16,83 @@ const textSplitter = new RecursiveCharacterTextSplitter({
 });
 
 /**
- * Scrape a page with Jina.ai and chunk with LangChain (with retry logic)
+ * Keeps only the page's own text. Product cards, image links and repeated labels are dropped:
+ * every product has its own chunk, and a list of cards would push the real products out of the search top 5.
  */
-async function scrapeAndChunkPage(page: PageToScrape, maxRetries = 3): Promise<ChunkMetadata[]> {
-    console.log(`  Scraping: ${page.url}`);
+export function cleanPageMarkdown(markdown: string): string {
+    const lines = markdown
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+        .split('\n')
+        .map((line) => line.trim());
 
-    for (let attempt = 1; attempt <= maxRetries; attempt++) {
-        try {
-            // Scrape with Jina.ai Reader API
-            const jinaUrl = `https://r.jina.ai/${page.url}`;
-            const response = await fetch(jinaUrl, {
-                headers: {
-                    'Authorization': `Bearer ${process.env.JINA_API_KEY}`,
-                    'Accept': 'application/json',
-                },
-            });
-
-            if (!response.ok) {
-                const is429 = response.status === 429;
-
-                if (is429 && attempt < maxRetries) {
-                    const backoffDelay = Math.min(5000 * Math.pow(2, attempt), 60000);
-                    console.log(
-                        `  ⏳ Rate limit hit (Jina.ai), retrying in ${backoffDelay}ms (attempt ${attempt}/${maxRetries})...`
-                    );
-                    await sleep(backoffDelay);
-                    continue;
-                }
-
-                throw new Error(`Jina.ai API error: ${response.status}`);
-            }
-
-            const data = await response.json();
-            const markdown = data.data.content;
-            const title = data.data.title;
-
-            // Split with LangChain
-            const docs = await textSplitter.createDocuments([markdown]);
-
-            return docs.map((doc: any, index: number) => ({
-                text: doc.pageContent,
-                locale: page.locale,
-                contentType: 'page' as const,
-                category: page.category || 'general',
-                sourceId: `${page.type}-${page.locale}-${index}`,
-                sourceUrl: page.url.replace('https://ecovibefloors.com', ''),
-                sourceTitle: title,
-            }));
-        } catch (error: any) {
-            const is429 = error.message?.includes('429') || error.message?.includes('rate limit');
-
-            if (is429 && attempt < maxRetries) {
-                const backoffDelay = Math.min(5000 * Math.pow(2, attempt), 60000);
-                console.log(
-                    `  ⏳ Rate limit hit (Jina.ai), retrying in ${backoffDelay}ms (attempt ${attempt}/${maxRetries})...`
-                );
-                await sleep(backoffDelay);
-                continue;
-            }
-
-            console.error(`  ✗ Failed to scrape ${page.url}:`, error);
-            return [];
+    const kept: string[] = [];
+    for (const line of lines) {
+        // A card ends with its price line: remove everything back to the card title ("### Name").
+        if (/^(Цена|Price)\s*:/i.test(line)) {
+            const start = kept.findLastIndex((l) => /^### /.test(l));
+            if (start >= 0) kept.length = start;
+            continue;
         }
+        if (/^#+ EcoVibe floors$/i.test(line) || /^(Немско|Нидерландско|Холандско) качество$|^(German|Dutch) quality$/i.test(line)) continue;
+        kept.push(line);
     }
-
-    return [];
+    return kept.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
-/**
- * Main execution
- */
-async function main() {
-    printScriptHeader('Website Page Embedding Generation', commonArgs, {
-        'Pages to process': PAGES_TO_SCRAPE.length.toString(),
-    });
+async function scrapeAndChunkPage(page: PageToScrape, maxTries = 4): Promise<ChunkMetadata[]> {
+    for (let attempt = 1; ; attempt++) {
+        // No API key on purpose: Jina Reader is free without one. A key without credit answers 402.
+        const response = await fetch(`https://r.jina.ai/${page.url}`, {headers: {Accept: 'application/json'}});
 
-    let totalChunks = 0;
-    let uploadedCount = 0;
-    let skippedCount = 0;
+        if (response.status === 429 && attempt < maxTries) {
+            const wait = Math.min(5000 * 2 ** attempt, 60000);
+            console.log(`  ⏳ Jina rate limit, retry in ${wait}ms (try ${attempt}/${maxTries})`);
+            await sleep(wait);
+            continue;
+        }
+        if (!response.ok) throw new Error(`Jina answered ${response.status}`);
 
-    console.log('📄 Processing Website Pages...\n');
+        const {data} = await response.json();
+        const markdown = cleanPageMarkdown(data?.content ?? '');
+        if (markdown.trim().length < 200) throw new Error('page text is empty or too short');
+
+        const docs = await textSplitter.createDocuments([markdown]);
+        return docs.map((doc, index) => ({
+            id: knowledgeDocId(page.locale, `page-${page.key}`, index),
+            text: doc.pageContent,
+            locale: page.locale,
+            contentType: 'page' as const,
+            category: page.category || 'general',
+            sourceId: page.key,
+            sourceUrl: new URL(page.url).pathname,
+            sourceTitle: markdown.match(/^#{1,2} (.+)$/m)?.[1] || data?.title || page.key,
+        }));
+    }
+}
+
+export interface PageBuild {
+    chunks: ChunkMetadata[];
+    /** locale → number of pages that worked */
+    pagesOk: Record<string, number>;
+    errors: string[];
+}
+
+export async function buildPageChunks(): Promise<PageBuild> {
+    const errors = assertRoutesExist();
+    const chunks: ChunkMetadata[] = [];
+    const pagesOk: Record<string, number> = {};
+    if (errors.length) return {chunks, pagesOk, errors};
 
     for (const page of PAGES_TO_SCRAPE) {
-        const chunks = await scrapeAndChunkPage(page);
-
-        for (const chunk of chunks) {
-            const uploaded = await uploadChunk(
-                db,
-                chunk,
-                totalChunks + 1,
-                commonArgs.isDryRun,
-                commonArgs.skipExisting
-            );
-            totalChunks++;
-            if (uploaded) uploadedCount++;
-            else if (commonArgs.skipExisting) skippedCount++;
-
-            // Delay to avoid rate limits (configurable via --delay flag)
-            await sleep(commonArgs.delayMs);
+        try {
+            console.log(`  Scraping: ${page.url}`);
+            chunks.push(...(await scrapeAndChunkPage(page)));
+            pagesOk[page.locale] = (pagesOk[page.locale] ?? 0) + 1;
+        } catch (error) {
+            errors.push(`${page.url}: ${error instanceof Error ? error.message : String(error)}`);
         }
-
-        // Additional delay between pages
-        await sleep(commonArgs.delayMs * 2);
+        await sleep(300);
     }
-
-    printSummary(totalChunks, uploadedCount, skippedCount, commonArgs.isDryRun, commonArgs.skipExisting);
+    return {chunks, pagesOk, errors};
 }
-
-// Run the script
-main().catch((error) => {
-    console.error('\n❌ Error:', error);
-    process.exit(1);
-});

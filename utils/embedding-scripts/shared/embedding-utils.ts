@@ -1,171 +1,111 @@
 import type {Firestore} from 'firebase-admin/firestore';
 import {FieldValue} from 'firebase-admin/firestore';
 import type {ChunkMetadata} from '@/lib/chat-ai-assistant/types';
-import {embedText, EMBEDDING_DIMENSIONS} from '@/lib/ai/config';
+import {embedTexts, EMBEDDING_DIMENSIONS, EMBEDDING_MODEL_NAME, KNOWLEDGE_COLLECTION} from '@/lib/ai/config';
+
+const EMBED_BATCH = 32; // mistral-embed accepts at most 32 texts per call
+const WRITE_BATCH = 100;
 
 export async function sleep(ms: number): Promise<void> {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-export async function generateEmbeddingWithRetry(text: string, maxRetries = 3): Promise<number[]> {
-    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+/**
+ * Doc id from locale + source + part. Stable on purpose: a second run overwrites the same doc.
+ * Firestore ids cannot hold "/", so any unsafe character becomes "-".
+ */
+export function knowledgeDocId(locale: string, source: string, part: string | number): string {
+    const safe = (s: string | number) => String(s).replace(/[^A-Za-z0-9_.-]+/g, '-');
+    return [locale, safe(source), safe(part)].join('__');
+}
+
+function isRateLimit(error: unknown): boolean {
+    const e = error as {statusCode?: number; message?: string};
+    return e?.statusCode === 429 || /429|rate limit|capacity/i.test(e?.message ?? '');
+}
+
+async function embedWithRetry(texts: string[], maxTries = 5): Promise<number[][]> {
+    for (let attempt = 1; ; attempt++) {
         try {
-            return await embedText(text);
-        } catch (error: any) {
-            const is429 =
-                error.message?.includes('429') ||
-                error.message?.includes('rate limit') ||
-                error.message?.includes('capacity exceeded');
-
-            if (is429 && attempt < maxRetries) {
-                const backoffDelay = Math.min(1000 * Math.pow(2, attempt), 30000);
-                console.log(`  ⏳ Rate limit hit, retrying in ${backoffDelay}ms (attempt ${attempt}/${maxRetries})...`);
-                await sleep(backoffDelay);
-                continue;
-            }
-
-            throw error;
+            return await embedTexts(texts);
+        } catch (error) {
+            if (!isRateLimit(error) || attempt >= maxTries) throw error;
+            const wait = Math.min(2000 * 2 ** attempt, 30000);
+            console.log(`  ⏳ Rate limit, retry in ${wait}ms (try ${attempt}/${maxTries})`);
+            await sleep(wait);
         }
-    }
-
-    throw new Error('Failed to generate embedding after retries');
-}
-
-export async function embeddingExists(
-    db: Firestore,
-    sourceId: string,
-    locale: string,
-    skipExisting: boolean
-): Promise<boolean> {
-    if (!skipExisting) return false;
-
-    try {
-        const snapshot = await db
-            .collection('project-knowledge')
-            .where('sourceId', '==', sourceId)
-            .where('locale', '==', locale)
-            .limit(1)
-            .get();
-
-        return !snapshot.empty;
-    } catch (error) {
-        console.error(`  ⚠️  Failed to check if embedding exists:`, error);
-        return false;
     }
 }
 
-export async function uploadChunk(
-    db: Firestore | null,
-    chunk: ChunkMetadata,
-    batchIndex: number,
-    isDryRun: boolean,
-    skipExisting: boolean
-): Promise<boolean> {
-    try {
-        if (skipExisting && db && (await embeddingExists(db, chunk.sourceId, chunk.locale, skipExisting))) {
-            console.log(`  ⊙ Skipped (exists): ${chunk.sourceTitle.substring(0, 50)}...`);
-            return false;
-        }
+/** Embeds in batches of 32. Returns vectors in the same order as the texts. */
+export async function embedBatched(texts: string[]): Promise<number[][]> {
+    const out: number[][] = [];
+    for (let i = 0; i < texts.length; i += EMBED_BATCH) {
+        out.push(...(await embedWithRetry(texts.slice(i, i + EMBED_BATCH))));
+        if (i + EMBED_BATCH < texts.length) await sleep(200);
+    }
+    return out;
+}
 
-        const embedding = await generateEmbeddingWithRetry(chunk.text);
-
-        if (isDryRun) {
-            console.log(
-                `  [DRY RUN] Would upload: ${chunk.sourceTitle.substring(0, 50)}... (${embedding.length} dims)`
-            );
-            return false;
-        }
-
-        await db!.collection('project-knowledge').add({
-            text: chunk.text,
-            embedding: FieldValue.vector(embedding),
-            locale: chunk.locale,
-            contentType: chunk.contentType,
-            category: chunk.category,
-            sourceId: chunk.sourceId,
-            sourceUrl: chunk.sourceUrl,
-            sourceTitle: chunk.sourceTitle,
-            productSku: chunk.productSku || null,
-            price: chunk.price || null,
-            imageUrl: chunk.imageUrl || null,
-            productData: chunk.productData || null,
-            createdAt: FieldValue.serverTimestamp(),
+/** Embeds the chunks, then writes them with set() so an existing doc with the same id is overwritten. */
+export async function writeKnowledge(db: Firestore, chunks: ChunkMetadata[]): Promise<number> {
+    let written = 0;
+    for (let i = 0; i < chunks.length; i += WRITE_BATCH) {
+        const slice = chunks.slice(i, i + WRITE_BATCH);
+        const vectors = await embedBatched(slice.map((c) => c.text));
+        const batch = db.batch();
+        slice.forEach((c, idx) => {
+            batch.set(db.collection(KNOWLEDGE_COLLECTION).doc(c.id), {
+                text: c.text,
+                embedding: FieldValue.vector(vectors[idx]),
+                locale: c.locale,
+                contentType: c.contentType,
+                category: c.category,
+                sourceId: c.sourceId,
+                sourceUrl: c.sourceUrl,
+                sourceTitle: c.sourceTitle,
+                imageUrl: c.imageUrl ?? null,
+                updatedAt: FieldValue.serverTimestamp(),
+            });
         });
-
-        console.log(`  ✓ Uploaded (${batchIndex}): ${chunk.sourceTitle.substring(0, 50)}...`);
-        return true;
-    } catch (error) {
-        console.error(`  ✗ Failed to upload chunk:`, error);
-        throw error;
+        await batch.commit();
+        written += slice.length;
+        console.log(`  ✓ Written ${written}/${chunks.length}`);
     }
+    return written;
 }
 
-export interface EmbeddingScriptArgs {
-    isDryRun: boolean;
-    skipExisting: boolean;
-    delayMs: number;
-    verbose: boolean;
+/**
+ * Deletes docs of one content type whose id is not in `keepIds`.
+ * Only touches KNOWLEDGE_COLLECTION, and only runs after the new docs are written.
+ */
+export async function removeStale(db: Firestore, contentType: string, keepIds: Set<string>): Promise<number> {
+    const snap = await db.collection(KNOWLEDGE_COLLECTION).where('contentType', '==', contentType).select().get();
+    const stale = snap.docs.filter((d) => !keepIds.has(d.id));
+    for (let i = 0; i < stale.length; i += 400) {
+        const batch = db.batch();
+        stale.slice(i, i + 400).forEach((d) => batch.delete(d.ref));
+        await batch.commit();
+    }
+    return stale.length;
 }
 
-export function parseCommonArgs(args: string[]): EmbeddingScriptArgs {
+export interface ScriptArgs {
+    dryRun: boolean;
+    only?: 'products' | 'pages';
+}
+
+export function parseArgs(args: string[]): ScriptArgs {
+    const only = args.find((a) => a.startsWith('--only='))?.split('=')[1];
     return {
-        isDryRun: args.includes('--dry-run'),
-        skipExisting: args.includes('--skip-existing'),
-        delayMs: parseInt(args.find((arg) => arg.startsWith('--delay='))?.split('=')[1] || '100'),
-        verbose: args.includes('--verbose'),
+        dryRun: args.includes('--dry-run'),
+        only: only === 'products' || only === 'pages' ? only : undefined,
     };
 }
 
-export function printScriptHeader(
-    scriptName: string,
-    args: EmbeddingScriptArgs,
-    additionalInfo?: Record<string, string>
-) {
-    console.log(`\n🚀 Starting ${scriptName}\n`);
-    console.log(`Mode: ${args.isDryRun ? 'DRY RUN (no uploads)' : 'LIVE (will upload to Firestore)'}`);
-    console.log(`Embedding model: gemini-embedding-001 (${EMBEDDING_DIMENSIONS} dimensions)`);
-    console.log(`Rate limit delay: ${args.delayMs}ms between requests`);
-    console.log(`Skip existing: ${args.skipExisting ? 'YES' : 'NO'}`);
-
-    if (additionalInfo) {
-        Object.entries(additionalInfo).forEach(([key, value]) => {
-            console.log(`${key}: ${value}`);
-        });
-    }
-
-    console.log('');
-}
-
-export function printSummary(
-    totalChunks: number,
-    uploadedCount: number,
-    skippedCount: number,
-    isDryRun: boolean,
-    skipExisting: boolean
-) {
-    console.log('\n' + '='.repeat(50));
-    console.log(`✅ Done! Processed ${totalChunks} chunks`);
-    console.log('='.repeat(50));
-    console.log(`\n📊 Statistics:`);
-
-    if (isDryRun) {
-        console.log(`   • Would have uploaded: ${totalChunks} chunks`);
-    } else {
-        console.log(`   • Uploaded: ${uploadedCount} chunks`);
-        if (skipExisting) {
-            console.log(`   • Skipped (already exist): ${skippedCount} chunks`);
-        }
-        console.log(`   • Total processed: ${totalChunks} chunks`);
-    }
-
-    console.log('');
-
-    if (isDryRun) {
-        console.log('To upload for real, run without --dry-run flag\n');
-    } else if (uploadedCount > 0) {
-        console.log('Next steps:');
-        console.log('1. Create Firestore vector index (see documentation)');
-        console.log('2. Wait for index to build (~5-15 minutes)');
-        console.log('3. Test vector search with test script\n');
-    }
+export function printHeader(title: string, args: ScriptArgs) {
+    console.log(`\n🚀 ${title}`);
+    console.log(`Mode: ${args.dryRun ? 'DRY RUN (no embedding calls, no writes)' : 'LIVE (writes to Firestore)'}`);
+    console.log(`Embedding model: ${EMBEDDING_MODEL_NAME} (${EMBEDDING_DIMENSIONS} dimensions)`);
+    console.log(`Target collection: ${KNOWLEDGE_COLLECTION}\n`);
 }
