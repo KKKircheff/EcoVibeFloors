@@ -23,8 +23,8 @@ const translations = {
         systemPrompt: {
             offTopicResponse:
                 'Sorry, I can only answer questions related to flooring and our products. You can ask about Ter Hürne collections, types of parquet, vinyl, laminate, installation, or maintenance. Do you have such a question?',
-            sampleBasketPage: 'the request list page /sample-basket',
-            contactPage: 'the contact page /contact',
+            sampleBasketPage: 'the request list page /en/sample-basket',
+            contactPage: 'the contact page /en/contact',
             languageName: 'English',
         },
     },
@@ -43,8 +43,8 @@ const translations = {
         systemPrompt: {
             offTopicResponse:
                 'Извинявайте, отговарям само на въпроси, свързани с подови настилки и нашите продукти. Можете да попитате за колекциите на Ter Hürne, видове паркети, винил, ламинат, монтаж или поддръжка. Имате ли такъв въпрос?',
-            sampleBasketPage: 'страницата със списъка за запитване /sample-basket',
-            contactPage: 'страницата за контакти /contact',
+            sampleBasketPage: 'страницата със списъка за запитване /bg/sample-basket',
+            contactPage: 'страницата за контакти /bg/contact',
             languageName: 'Bulgarian',
         },
     },
@@ -191,6 +191,8 @@ GUIDELINES:
 - Include relevant details like warranties, specifications, and benefits
 - When product images or links are provided in the context, include them in your response to help users visualize and access the products
 - Product images appear as markdown ![alt](url) and product links as [View Product](url) - include these in your responses
+- Copy every link exactly as it is written here. Our links start with "/${locale}/". NEVER add a domain name in front and never invent a link
+- When the context states a limit (for example: not for a shower area or a room with a floor drain), say it. Never promise more than the context does
 - If the context doesn't contain relevant information, politely say so and offer to help with related questions about flooring
 - Always maintain a luxury brand tone while being approachable
 - Use the source titles when referencing specific products or information

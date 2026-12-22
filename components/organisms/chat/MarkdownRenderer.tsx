@@ -21,12 +21,16 @@ import remarkGfm from 'remark-gfm';
 import { marked } from 'marked';
 import { Link, Box } from '@mui/material';
 
+// The model sometimes puts a wrong domain (e.g. ecovibefloors.bg) in front of our own links. Keep only the path.
+const toOwnSiteLink = (href?: string) =>
+    href?.replace(/^https?:\/\/(?:www\.)?ecovibefloors\.[a-z]+(?=\/|$)/i, '') || (href ? '/' : undefined);
+
 // Custom components for chat-friendly markdown
 const MarkdownComponents = {
     // Style links with MUI theme
     a: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
         <Link
-            href={href}
+            href={toOwnSiteLink(href)}
             target="_blank"
             rel="noopener noreferrer"
             sx={{ color: 'primary.main', textDecoration: 'underline' }}
