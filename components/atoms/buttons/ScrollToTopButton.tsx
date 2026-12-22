@@ -4,7 +4,7 @@ import { Fab, useScrollTrigger, Zoom } from '@mui/material';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import { useTranslations } from 'next-intl';
 
-/** Sits just above the chat button (56 px button + 24 px page edge + 16 px gap). Light, so chat stays the main one. */
+/** Sits just above the chat button (56 px button + 24 px page edge + 16 px gap). Same colour as chat (founder's choice). */
 export function ScrollToTopButton() {
     const t = useTranslations();
     const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 600 });
@@ -17,6 +17,7 @@ export function ScrollToTopButton() {
     return (
         <Zoom in={scrolled} unmountOnExit>
             <Fab
+                color="primary"
                 aria-label={t('scrollToTop')}
                 onClick={handleClick}
                 sx={{
@@ -24,9 +25,6 @@ export function ScrollToTopButton() {
                     bottom: 96,
                     right: 24,
                     zIndex: 1000,
-                    bgcolor: 'background.paper',
-                    color: 'primary.main',
-                    '&:hover': { bgcolor: 'grey.100' },
                 }}
             >
                 <KeyboardArrowUpIcon />
