@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import { Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import { caveat } from '@/lib/styles/theme';
 
 export interface FeatureIconCardProps {
@@ -8,6 +8,8 @@ export interface FeatureIconCardProps {
     description: string;
     iconColor?: 'primary' | 'secondary';
     iconSize?: number;
+    // Same-page jump (for example '#group-air'): the whole card becomes one link.
+    href?: string;
 }
 
 export function FeatureIconCard({
@@ -15,9 +17,10 @@ export function FeatureIconCard({
     title,
     description,
     iconColor = 'primary',
+    href,
 }: FeatureIconCardProps) {
 
-    return (
+    const card = (
         <Stack justifyContent={'center'} alignItems={'center'}>
             <Typography
                 gutterBottom textAlign={'center'}
@@ -34,5 +37,24 @@ export function FeatureIconCard({
                 {description}
             </Typography>
         </Stack>
+    );
+
+    if (!href) return card;
+
+    return (
+        <Box
+            component="a"
+            href={href}
+            sx={{
+                display: 'block',
+                height: '100%',
+                color: 'inherit',
+                textDecoration: 'none',
+                '&:hover h3, &:focus-visible h3': { color: 'primary.700' },
+                '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.500', outlineOffset: 8 },
+            }}
+        >
+            {card}
+        </Box>
     );
 }

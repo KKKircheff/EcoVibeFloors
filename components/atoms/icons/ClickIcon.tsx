@@ -1,9 +1,13 @@
+import { lineStrokePx } from '@/lib/styles/iconStroke';
+
 interface ClickIconProps {
     size?: number;
     color?: string;
+    // Visual stroke in px. Default is the site rule (see lib/styles/iconStroke.ts).
+    strokeWidth?: number;
 }
 
-export function ClickIcon({ size = 60, color = 'currentColor' }: ClickIconProps) {
+export function ClickIcon({ size = 60, color = 'currentColor', strokeWidth = lineStrokePx(size) }: ClickIconProps) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -17,7 +21,8 @@ export function ClickIcon({ size = 60, color = 'currentColor' }: ClickIconProps)
                 <path
                     className="fil0 str0"
                     stroke={color}
-                    strokeWidth="7.24"
+                    strokeWidth={strokeWidth}
+                    vectorEffect="non-scaling-stroke"
                     strokeMiterlimit="4"
                     fill="none"
                     fillRule="nonzero"
@@ -26,7 +31,8 @@ export function ClickIcon({ size = 60, color = 'currentColor' }: ClickIconProps)
                 <path
                     className="fil0 str1"
                     stroke={color}
-                    strokeWidth="7.24"
+                    strokeWidth={strokeWidth}
+                    vectorEffect="non-scaling-stroke"
                     strokeLinejoin="round"
                     strokeMiterlimit="10"
                     fill="none"

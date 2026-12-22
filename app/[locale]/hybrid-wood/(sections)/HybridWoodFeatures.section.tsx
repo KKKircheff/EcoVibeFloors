@@ -2,50 +2,45 @@ import 'server-only';
 import { Grid } from '@mui/material';
 import { getTranslations } from 'next-intl/server';
 import { FeatureIconCard } from '@/components/organisms/cards/FeatureIconCard';
-import { TreeIcon } from '@/components/atoms/icons/TreeIcon';
-import { WaterResistantIcon } from '@/components/atoms/icons/WaterResistantIcon';
-import { ScratchIcon } from '@/components/atoms/icons/ScratchIcon';
-import { HeatingIcon } from '@/components/atoms/icons/HeatingIcon';
-import { GoShieldCheck } from "react-icons/go";
-import { SlLayers } from "react-icons/sl";
-import { TbHours24 } from "react-icons/tb";
+// Same icon set and line weight as the category info sections (one source: categoryIcons.tsx).
+import { categoryIcon } from '@/components/organisms/category-info/categoryIcons';
 
 export async function HybridWoodFeatures() {
     const t = await getTranslations('hybridWood');
 
     const featuresConfig = [
         {
-            icon: <SlLayers size={52} />,
+            icon: categoryIcon('layers'),
             titleKey: 'features.revolutionaryTech.title',
             descriptionKey: 'features.revolutionaryTech.description',
             iconColor: 'primary' as const
         },
         {
-            icon: <TbHours24 size={56} />,
+            icon: categoryIcon('water24'),
             titleKey: 'features.waterResistance.title',
             descriptionKey: 'features.waterResistance.description',
             iconColor: 'primary' as const
         },
         {
-            icon: <ScratchIcon size={68} />,
+            icon: categoryIcon('scratch'),
             titleKey: 'features.scratchResistance.title',
             descriptionKey: 'features.scratchResistance.description',
             iconColor: 'primary' as const
         },
         {
-            icon: <GoShieldCheck size={52} />,
+            icon: categoryIcon('warranty'),
             titleKey: 'features.warranty.title',
             descriptionKey: 'features.warranty.description',
             iconColor: 'primary' as const
         },
         {
-            icon: <HeatingIcon size={50} />,
+            icon: categoryIcon('heating'),
             titleKey: 'features.underfloorHeating.title',
             descriptionKey: 'features.underfloorHeating.description',
             iconColor: 'primary' as const
         },
         {
-            icon: <TreeIcon size={56} />,
+            icon: categoryIcon('eco'),
             titleKey: 'features.ecoFriendly.title',
             descriptionKey: 'features.ecoFriendly.description',
             iconColor: 'primary' as const

@@ -1,45 +1,44 @@
 import 'server-only';
-import Image from 'next/image';
-import { Box, Stack, Typography } from '@mui/material';
+import type { ReactNode } from 'react';
+import { Grid, Stack, Typography } from '@mui/material';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { buildAlternates } from '@/lib/seo';
-import { Link } from '@/i18n/navigation';
 import PageLayoutContainer from '@/components/layout/PageLayoutContainer';
-import { ArticleSidebarLayout } from '@/components/layout/ArticleSidebarLayout';
-import { ArticleHeader } from '@/components/organisms/article/ArticleHeader';
 import Footer from '@/components/organisms/footer/Footer';
-import { HeroImage } from '@/components/molecules/media/HeroImage';
-import { TocCard, type TocItem } from '@/components/molecules/toc/TocCard';
-import { TocChipRow } from '@/components/molecules/toc/TocChipRow';
 import { MobileShowroomCta } from '@/components/molecules/cta/MobileShowroomCta';
-import PrimaryActionButton from '@/components/atoms/buttons/PrimaryActionButton';
 import { BlogTitle } from '@/components/atoms/typography/BlogTitle';
-import { BlogContent } from '@/components/atoms/typography/BlogContent';
-import { certificateIcon } from '@/components/organisms/certificates/certificateIcons';
+import { FeatureIconCard } from '@/components/organisms/cards/FeatureIconCard';
+import { CertificateItemCard } from '@/components/organisms/certificates/CertificateItemCard';
+import { certificateGroupIcon } from '@/components/organisms/certificates/certificateIcons';
 import { certificateImage } from '@/components/organisms/certificates/certificateImages';
 import { certScrollMargin } from '@/components/organisms/certificates/CertificatesBlock';
-import { CERTIFICATES, certUsageByCategory, type CertOrTechId, type TechnologyId } from '@/lib/products/certificates';
-import { pickShowcaseProduct, roomImageIndex, showcaseImageNames } from '@/lib/products/showcase';
+import { certUsageByCategory, type CertOrTechId } from '@/lib/products/certificates';
 import { getAllProducts } from '@/lib/firebase/admin-products';
-import { getStorageUrl } from '@/lib/utils/getStorageUrl';
+import forestImage from '../../../public/images/certificates/forest.webp';
+import layersImage from '../../../public/images/certificates/layers.webp';
+import { Band } from './(sections)/Band.section';
+import { CertificatesHero } from './(sections)/CertificatesHero.section';
+import { IllustrationSplit } from './(sections)/IllustrationSplit.section';
 
 interface CertificatesPageProps {
     params: Promise<{ locale: string }>;
 }
 
-// Groups as in the technologies fact sheet. A group with no copy yet is hidden.
-const TECHNOLOGY_GROUPS: { key: 'surface' | 'joints' | 'core'; ids: readonly TechnologyId[] }[] = [
+type GroupKey = 'air' | 'wood' | 'data' | 'surface' | 'joints' | 'core';
+
+// Groups follow the technologies fact sheet. A group with no copy yet is hidden.
+const CERT_GROUPS: { key: GroupKey; ids: readonly CertOrTechId[] }[] = [
+    { key: 'air', ids: ['voc-a-plus', 'blue-angel'] },
+    { key: 'wood', ids: ['fsc', 'pefc'] },
+    { key: 'data', ids: ['epd'] },
+];
+const TECH_GROUPS: { key: GroupKey; ids: readonly CertOrTechId[] }[] = [
     { key: 'surface', ids: ['nature-protec-evo', 'nature-protec-olio', 'multisense-protec', 'corundum-surface'] },
     { key: 'joints', ids: ['clickiteasy', 'clickiteasy-pro', 'clickiteasy-hb', 'lockiteasy', 'smartconnect-pro-aqua'] },
     { key: 'core', ids: ['wood-powder', 'aqua-seal', 'talcusan'] },
 ];
-
-// Copy is written by hand: a wrong shape renders nothing, not a crash.
-function asArray<T>(value: unknown): T[] {
-    return Array.isArray(value) ? (value as T[]) : [];
-}
 
 export async function generateMetadata({ params }: CertificatesPageProps): Promise<Metadata> {
     const { locale } = await params;
@@ -77,170 +76,153 @@ export default async function CertificatesPage({ params }: CertificatesPageProps
     const products = await getAllProducts();
     const usage = certUsageByCategory(products);
 
-    // Hero: a room photo of one Ter Hürne parquet, from our own Storage.
-    const heroProduct = pickShowcaseProduct(
-        products.filter((p) => p.collection === 'parquet' && p.brand === 'ter-hurne' && roomImageIndex(p) >= 0)
-    );
-    const heroName = heroProduct ? showcaseImageNames(heroProduct).roomName : undefined;
-    const heroSrc =
-        heroProduct && heroName
-            ? getStorageUrl(heroProduct.collection, heroProduct.pattern, heroProduct.sku, heroName).full
-            : null;
-
     // Deploy guard: no copy, no item.
     const hasCopy = (namespace: 'certificates' | 'technologies', id: string) => t.has(`${namespace}.${id}.name`);
+    const visible = (namespace: 'certificates' | 'technologies', groups: typeof CERT_GROUPS) =>
+        groups
+            .map((g) => ({ ...g, ids: g.ids.filter((id) => hasCopy(namespace, id)) }))
+            .filter((g) => g.ids.length > 0);
 
-    const card = (namespace: 'certificates' | 'technologies', id: CertOrTechId) => {
-        const paragraphs = t.has(`${namespace}.${id}.long`) ? asArray<string>(t.raw(`${namespace}.${id}.long`)) : [];
-        const hasOfficial = namespace === 'certificates' && t.has(`certificates.${id}.url`);
-        const image = namespace === 'technologies' ? certificateImage(id, products, locale) : null;
-        const foundIn = (usage.get(id) ?? []).filter((u) => t.has(`collections.names.${u.route}`));
+    const certGroups = visible('certificates', CERT_GROUPS);
+    const techGroups = visible('technologies', TECH_GROUPS);
+    const certCount = certGroups.reduce((n, g) => n + g.ids.length, 0);
+    const techCount = techGroups.reduce((n, g) => n + g.ids.length, 0);
 
-        return (
-            <Stack
-                key={id}
-                id={id}
-                spacing={2}
-                sx={{
-                    scrollMarginTop: certScrollMargin,
-                    border: '1px solid',
-                    borderColor: 'divider',
-                    borderRadius: 2,
-                    p: { xs: 3, md: 4 },
-                }}
-            >
-                <Stack direction="row" spacing={2} alignItems="center">
-                    <Typography component="div" color="primary.500" sx={{ flexShrink: 0 }}>
-                        {certificateIcon(id)}
-                    </Typography>
-                    <BlogTitle component="h3">{t(`${namespace}.${id}.name`)}</BlogTitle>
-                </Stack>
-
-                {image && (
-                    <Box position="relative" sx={{ height: { xs: 180, md: 240 }, borderRadius: 2, overflow: 'hidden' }}>
-                        <Image
-                            src={image.src}
-                            alt={image.alt}
-                            fill
-                            quality={90}
-                            sizes="(min-width: 1200px) 40vw, 90vw"
-                            style={{ objectFit: 'cover' }}
-                        />
-                    </Box>
-                )}
-
-                {paragraphs.map((text, i) => (
-                    <BlogContent key={i}>{text}</BlogContent>
-                ))}
-
-                {namespace === 'certificates' && t.has(`certificates.${id}.issuer`) && (
-                    <Typography variant="body2" color="info.400">
-                        <strong>{t('certificatesPage.issuer')}:</strong> {t(`certificates.${id}.issuer`)}
-                    </Typography>
-                )}
-
-                {hasOfficial && (
-                    <Stack alignItems="flex-start">
-                        <PrimaryActionButton
-                            variant="outlined"
-                            href={t(`certificates.${id}.url`)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            {t('certificatesPage.officialSite')}
-                        </PrimaryActionButton>
-                    </Stack>
-                )}
-
-                {foundIn.length > 0 && (
-                    <Typography variant="body2" color="info.400">
-                        <strong>{t('certificatesPage.foundIn')}:</strong>{' '}
-                        {foundIn.map((u, i) => (
-                            <span key={u.route}>
-                                {i > 0 && ' · '}
-                                <Link href={`/${u.route}`} style={{ color: 'inherit' }}>
-                                    {t(`collections.names.${u.route}`)} ({u.count})
-                                </Link>
-                            </span>
-                        ))}
-                    </Typography>
-                )}
-            </Stack>
-        );
-    };
-
-    const certIds = CERTIFICATES.filter((id) => hasCopy('certificates', id));
-    const groups = TECHNOLOGY_GROUPS.map((g) => ({ ...g, ids: g.ids.filter((id) => hasCopy('technologies', id)) })).filter(
-        (g) => g.ids.length > 0
+    // Only surface technologies get a photo; the rest resolve to null at once.
+    const images = new Map(
+        await Promise.all(
+            techGroups.flatMap((g) => g.ids).map(async (id) => [id, await certificateImage(id, products, locale)] as const)
+        )
     );
 
-    const tocItems: TocItem[] = [
-        ...certIds.map((id) => ({ text: t(`certificates.${id}.name`), anchor: id })),
-        ...groups.flatMap((g) => g.ids.map((id) => ({ text: t(`technologies.${id}.name`), anchor: id }))),
-    ];
-    const tocLabel = t('certificatesPage.contents');
+    const card = (namespace: 'certificates' | 'technologies', id: CertOrTechId, band: 'white' | 'grey') => (
+        <CertificateItemCard
+            id={id}
+            namespace={namespace}
+            band={band}
+            usage={usage.get(id) ?? []}
+            image={images.get(id)}
+        />
+    );
 
-    const main = (
-        <Stack spacing={5}>
-            <Box display={{ xs: 'block', lg: 'none' }}>
-                <TocChipRow items={tocItems} label={tocLabel} />
-            </Box>
+    const tiles = (groups: { key: GroupKey }[]) => (
+        <Grid container spacing={{ xs: 6, md: 4 }}>
+            {groups.map((g) => (
+                <Grid key={g.key} size={{ xs: 12, md: 4 }}>
+                    <FeatureIconCard
+                        icon={certificateGroupIcon(g.key)}
+                        title={t(`certificatesPage.groups.${g.key}.title`)}
+                        description={t(`certificatesPage.groups.${g.key}.tile`)}
+                        href={`#group-${g.key}`}
+                    />
+                </Grid>
+            ))}
+        </Grid>
+    );
 
-            {heroSrc && heroProduct && (
-                <HeroImage
-                    src={heroSrc}
-                    alt={heroProduct.i18n[locale as 'bg' | 'en']?.name ?? heroProduct.i18n.en.name}
-                    sizes="(min-width: 1200px) 60vw, 100vw"
-                />
-            )}
-
-            {certIds.length > 0 && (
-                <Stack spacing={3}>
-                    <BlogTitle component="h2">{t('certificatesPage.certificatesTitle')}</BlogTitle>
-                    {certIds.map((id) => card('certificates', id))}
-                </Stack>
-            )}
-
-            {groups.length > 0 && (
-                <Stack spacing={5}>
-                    <BlogTitle component="h2">{t('certificatesPage.technologiesTitle')}</BlogTitle>
-                    {groups.map((g) => (
-                        <Stack key={g.key} spacing={3}>
-                            <Typography variant="h5" component="h3" fontWeight={600} color="info.500">
-                                {t(`certificatesPage.groups.${g.key}`)}
-                            </Typography>
-                            {g.ids.map((id) => card('technologies', id))}
-                        </Stack>
-                    ))}
-                </Stack>
-            )}
+    const groupHeading = (key: GroupKey) => (
+        <Stack spacing={2} pb={{ xs: 3, md: 5 }}>
+            <BlogTitle component="h2">{t(`certificatesPage.groups.${key}.title`)}</BlogTitle>
+            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: '65ch', lineHeight: 1.7 }}>
+                {t(`certificatesPage.groups.${key}.lead`)}
+            </Typography>
         </Stack>
     );
 
+    // Cards of a group: 2 per row for 2 or 4 items, otherwise 3 per row.
+    const cardGrid = (namespace: 'certificates' | 'technologies', ids: readonly CertOrTechId[], band: 'white' | 'grey') => (
+        <Grid container spacing={3}>
+            {ids.map((id) => (
+                <Grid key={id} size={{ xs: 12, md: ids.length % 3 === 0 || ids.length === 5 ? 4 : 6 }}>
+                    {card(namespace, id, band)}
+                </Grid>
+            ))}
+        </Grid>
+    );
+
+    // Group bands alternate colour, starting white after each grey part band.
+    const groupBand = (
+        namespace: 'certificates' | 'technologies',
+        g: { key: GroupKey; ids: readonly CertOrTechId[] },
+        index: number
+    ): ReactNode => {
+        const bg = index % 2 === 0 ? 'white' : 'grey';
+        const cardBand = bg;
+
+        // Wood: the forest picture beside two stacked cards. Data: one card beside its heading.
+        if (g.key === 'wood') {
+            return (
+                <Band key={g.key} bg={bg} id={`group-${g.key}`}>
+                    <IllustrationSplit image={forestImage} alt={t('certificatesPage.images.forest')} imageSide="left" fit="stretch">
+                        {groupHeading(g.key)}
+                        <Stack spacing={3}>{g.ids.map((id) => <div key={id}>{card(namespace, id, cardBand)}</div>)}</Stack>
+                    </IllustrationSplit>
+                </Band>
+            );
+        }
+        if (g.key === 'data') {
+            return (
+                <Band key={g.key} bg={bg} id={`group-${g.key}`}>
+                    <Grid container spacing={{ xs: 4, md: 8 }} alignItems="center">
+                        <Grid size={{ xs: 12, md: 5 }}>{groupHeading(g.key)}</Grid>
+                        <Grid size={{ xs: 12, md: 7 }}>{card(namespace, g.ids[0], cardBand)}</Grid>
+                    </Grid>
+                </Band>
+            );
+        }
+        return (
+            <Band key={g.key} bg={bg} id={`group-${g.key}`}>
+                {groupHeading(g.key)}
+                {cardGrid(namespace, g.ids, cardBand)}
+            </Band>
+        );
+    };
+
+    // The closing CTA band takes the colour opposite to the last group band.
+    const lastGroupCount = techGroups.length || certGroups.length;
+    const lastGroupWhite = lastGroupCount % 2 === 1;
+
     return (
         <Stack>
-            <ArticleSidebarLayout
-                header={
-                    <ArticleHeader
-                        breadcrumbItems={[
-                            { label: t('breadcrumb.home'), href: '/' },
-                            { label: t('certificatesPage.breadcrumb') },
-                        ]}
-                        title={t('certificatesPage.title')}
-                        subtitle={t('certificatesPage.intro')}
-                    />
-                }
-                main={main}
-                sidebar={
-                    <Box display={{ xs: 'none', lg: 'block' }}>
-                        <TocCard items={tocItems} label={tocLabel} />
-                    </Box>
-                }
-            >
-                <PageLayoutContainer bgcolor="grey.50" py={{ xs: 6, md: 10 }}>
-                    <MobileShowroomCta />
-                </PageLayoutContainer>
-            </ArticleSidebarLayout>
+            <CertificatesHero certCount={certCount} techCount={techCount} />
+
+            {certGroups.length > 0 && (
+                <>
+                    <Band bg="grey" id="certificates-part">
+                        <Stack spacing={3} pb={{ xs: 5, md: 7 }}>
+                            <BlogTitle component="h2">{t('certificatesPage.certificatesPart.title')}</BlogTitle>
+                            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: '65ch', lineHeight: 1.7 }}>
+                                {t('certificatesPage.certificatesPart.intro')}
+                            </Typography>
+                        </Stack>
+                        {tiles(certGroups)}
+                    </Band>
+                    {certGroups.map((g, i) => groupBand('certificates', g, i))}
+                </>
+            )}
+
+            {techGroups.length > 0 && (
+                <>
+                    <Band bg="grey" id="technologies-part">
+                        <Stack spacing={{ xs: 5, md: 7 }}>
+                            <IllustrationSplit image={layersImage} alt={t('certificatesPage.images.layers')}>
+                                <Stack spacing={3}>
+                                    <BlogTitle component="h2">{t('certificatesPage.technologiesPart.title')}</BlogTitle>
+                                    <Typography variant="body1" color="text.secondary" sx={{ maxWidth: '65ch', lineHeight: 1.7 }}>
+                                        {t('certificatesPage.technologiesPart.intro')}
+                                    </Typography>
+                                </Stack>
+                            </IllustrationSplit>
+                            {tiles(techGroups)}
+                        </Stack>
+                    </Band>
+                    {techGroups.map((g, i) => groupBand('technologies', g, i))}
+                </>
+            )}
+
+            <PageLayoutContainer bgcolor={lastGroupWhite ? 'grey.50' : 'common.white'} py={{ xs: 6, md: 10 }}>
+                <MobileShowroomCta />
+            </PageLayoutContainer>
 
             <PageLayoutContainer pt={10} bgcolor="info.800">
                 <Footer />

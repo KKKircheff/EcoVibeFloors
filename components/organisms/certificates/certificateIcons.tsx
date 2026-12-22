@@ -1,36 +1,48 @@
 import type { ReactNode } from 'react';
-import { GoShieldCheck } from 'react-icons/go';
-import { SlLayers } from 'react-icons/sl';
-import { TbDroplet, TbFileCertificate, TbPuzzle, TbWind } from 'react-icons/tb';
+import { TbDroplet, TbFileCertificate, TbPuzzle, TbShieldCheck, TbStack2, TbWind } from 'react-icons/tb';
 import { TreeIcon } from '@/components/atoms/icons/TreeIcon';
 import { WaterResistantIcon } from '@/components/atoms/icons/WaterResistantIcon';
 import { ScratchIcon } from '@/components/atoms/icons/ScratchIcon';
+import { LINE_ICON_SIZE, TABLER_STROKE } from '@/lib/styles/iconStroke';
 
 // Our own neutral icons on purpose: official FSC / PEFC / Blue Angel logos need a licence.
 // One place for the icon of each id: swap an entry here when official Ter Hürne icons are allowed.
-const SIZE = 36;
-
-const CERTIFICATE_ICONS: Record<string, ReactNode> = {
-    'voc-a-plus': <TbWind size={SIZE} />,
-    pefc: <TreeIcon size={SIZE} />,
-    fsc: <TreeIcon size={SIZE} />,
-    epd: <TbFileCertificate size={SIZE} />,
-    'blue-angel': <GoShieldCheck size={SIZE} />,
-    'nature-protec-evo': <ScratchIcon size={SIZE} />,
-    'multisense-protec': <ScratchIcon size={SIZE} />,
-    'corundum-surface': <ScratchIcon size={SIZE} />,
-    'nature-protec-olio': <TbDroplet size={SIZE} />,
-    clickiteasy: <TbPuzzle size={SIZE} />,
-    'clickiteasy-pro': <TbPuzzle size={SIZE} />,
-    'clickiteasy-hb': <TbPuzzle size={SIZE} />,
-    lockiteasy: <TbPuzzle size={SIZE} />,
-    'smartconnect-pro-aqua': <WaterResistantIcon size={SIZE} />,
-    'aqua-seal': <WaterResistantIcon size={SIZE} />,
-    talcusan: <SlLayers size={SIZE} />,
-    'wood-powder': <SlLayers size={SIZE} />,
+// Every entry is a thin line icon with the shared stroke rule (lib/styles/iconStroke.ts): no filled icons.
+const CERTIFICATE_ICONS: Record<string, (size: number) => ReactNode> = {
+    'voc-a-plus': (s) => <TbWind size={s} strokeWidth={TABLER_STROKE} />,
+    pefc: (s) => <TreeIcon size={s} />,
+    fsc: (s) => <TreeIcon size={s} />,
+    epd: (s) => <TbFileCertificate size={s} strokeWidth={TABLER_STROKE} />,
+    'blue-angel': (s) => <TbShieldCheck size={s} strokeWidth={TABLER_STROKE} />,
+    'nature-protec-evo': (s) => <ScratchIcon size={s} />,
+    'multisense-protec': (s) => <ScratchIcon size={s} />,
+    'corundum-surface': (s) => <ScratchIcon size={s} />,
+    'nature-protec-olio': (s) => <TbDroplet size={s} strokeWidth={TABLER_STROKE} />,
+    clickiteasy: (s) => <TbPuzzle size={s} strokeWidth={TABLER_STROKE} />,
+    'clickiteasy-pro': (s) => <TbPuzzle size={s} strokeWidth={TABLER_STROKE} />,
+    'clickiteasy-hb': (s) => <TbPuzzle size={s} strokeWidth={TABLER_STROKE} />,
+    lockiteasy: (s) => <TbPuzzle size={s} strokeWidth={TABLER_STROKE} />,
+    'smartconnect-pro-aqua': (s) => <WaterResistantIcon size={s} />,
+    'aqua-seal': (s) => <WaterResistantIcon size={s} />,
+    talcusan: (s) => <TbStack2 size={s} strokeWidth={TABLER_STROKE} />,
+    'wood-powder': (s) => <TbStack2 size={s} strokeWidth={TABLER_STROKE} />,
 };
 
 /** Unknown id → neutral shield, so a new id never breaks the page. */
-export function certificateIcon(id: string): ReactNode {
-    return CERTIFICATE_ICONS[id] ?? <GoShieldCheck size={SIZE} />;
+export function certificateIcon(id: string, size: number = LINE_ICON_SIZE): ReactNode {
+    return (CERTIFICATE_ICONS[id] ?? ((s: number) => <TbShieldCheck size={s} strokeWidth={TABLER_STROKE} />))(size);
+}
+
+// Icons of the group tiles on /certificates (one per group, same line rule).
+const GROUP_ICONS: Record<string, (size: number) => ReactNode> = {
+    air: (s) => <TbWind size={s} strokeWidth={TABLER_STROKE} />,
+    wood: (s) => <TreeIcon size={s} />,
+    data: (s) => <TbFileCertificate size={s} strokeWidth={TABLER_STROKE} />,
+    surface: (s) => <ScratchIcon size={s} />,
+    joints: (s) => <TbPuzzle size={s} strokeWidth={TABLER_STROKE} />,
+    core: (s) => <TbStack2 size={s} strokeWidth={TABLER_STROKE} />,
+};
+
+export function certificateGroupIcon(group: string, size: number = LINE_ICON_SIZE): ReactNode {
+    return (GROUP_ICONS[group] ?? GROUP_ICONS.air)(size);
 }

@@ -1,9 +1,13 @@
+import { lineStrokePx } from '@/lib/styles/iconStroke';
+
 interface WaterResistantIconProps {
     size?: number;
     color?: string;
+    // Visual stroke in px. Default is the site rule (see lib/styles/iconStroke.ts).
+    strokeWidth?: number;
 }
 
-export function WaterResistantIcon({ size = 60, color = 'currentColor' }: WaterResistantIconProps) {
+export function WaterResistantIcon({ size = 60, color = 'currentColor', strokeWidth = lineStrokePx(size) }: WaterResistantIconProps) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -16,7 +20,8 @@ export function WaterResistantIcon({ size = 60, color = 'currentColor' }: WaterR
                 {/* First wave line */}
                 <path
                     stroke={color}
-                    strokeWidth="3.09"
+                    strokeWidth={strokeWidth}
+                    vectorEffect="non-scaling-stroke"
                     strokeMiterlimit="10"
                     fill="none"
                     fillRule="nonzero"
@@ -25,7 +30,8 @@ export function WaterResistantIcon({ size = 60, color = 'currentColor' }: WaterR
                 {/* Second wave line */}
                 <path
                     stroke={color}
-                    strokeWidth="3.09"
+                    strokeWidth={strokeWidth}
+                    vectorEffect="non-scaling-stroke"
                     strokeMiterlimit="10"
                     fill="none"
                     fillRule="nonzero"
@@ -34,7 +40,8 @@ export function WaterResistantIcon({ size = 60, color = 'currentColor' }: WaterR
                 {/* Water droplet */}
                 <path
                     stroke={color}
-                    strokeWidth="3.09"
+                    strokeWidth={strokeWidth}
+                    vectorEffect="non-scaling-stroke"
                     strokeMiterlimit="10"
                     fill="none"
                     fillRule="nonzero"

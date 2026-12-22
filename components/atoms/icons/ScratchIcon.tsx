@@ -1,9 +1,13 @@
+import { lineStrokePx } from '@/lib/styles/iconStroke';
+
 interface ScratchIconProps {
     size?: number;
     color?: string;
+    // Visual stroke in px. Default is the site rule (see lib/styles/iconStroke.ts).
+    strokeWidth?: number;
 }
 
-export function ScratchIcon({ size = 60, color = 'currentColor' }: ScratchIconProps) {
+export function ScratchIcon({ size = 60, color = 'currentColor', strokeWidth = lineStrokePx(size) }: ScratchIconProps) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -15,7 +19,8 @@ export function ScratchIcon({ size = 60, color = 'currentColor' }: ScratchIconPr
             <g>
                 <path
                     stroke={color}
-                    strokeWidth="25.01"
+                    strokeWidth={strokeWidth}
+                    vectorEffect="non-scaling-stroke"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeMiterlimit="10"

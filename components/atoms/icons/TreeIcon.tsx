@@ -1,9 +1,13 @@
+import { lineStrokePx } from '@/lib/styles/iconStroke';
+
 interface TreeIconProps {
     size?: number;
     color?: string;
+    // Visual stroke in px. Default is the site rule (see lib/styles/iconStroke.ts).
+    strokeWidth?: number;
 }
 
-export function TreeIcon({ size = 60, color = 'currentColor' }: TreeIconProps) {
+export function TreeIcon({ size = 60, color = 'currentColor', strokeWidth = lineStrokePx(size) }: TreeIconProps) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -15,7 +19,8 @@ export function TreeIcon({ size = 60, color = 'currentColor' }: TreeIconProps) {
             <g>
                 <path
                     stroke={color}
-                    strokeWidth="5.98"
+                    strokeWidth={strokeWidth}
+                    vectorEffect="non-scaling-stroke"
                     strokeMiterlimit="10"
                     fill="none"
                     fillRule="nonzero"
@@ -23,7 +28,8 @@ export function TreeIcon({ size = 60, color = 'currentColor' }: TreeIconProps) {
                 />
                 <path
                     stroke={color}
-                    strokeWidth="5.98"
+                    strokeWidth={strokeWidth}
+                    vectorEffect="non-scaling-stroke"
                     strokeMiterlimit="10"
                     fill="none"
                     fillRule="nonzero"
@@ -31,7 +37,8 @@ export function TreeIcon({ size = 60, color = 'currentColor' }: TreeIconProps) {
                 />
                 <path
                     stroke={color}
-                    strokeWidth="5.98"
+                    strokeWidth={strokeWidth}
+                    vectorEffect="non-scaling-stroke"
                     strokeMiterlimit="10"
                     fill="none"
                     fillRule="nonzero"
@@ -39,7 +46,8 @@ export function TreeIcon({ size = 60, color = 'currentColor' }: TreeIconProps) {
                 />
                 <path
                     stroke={color}
-                    strokeWidth="5.98"
+                    strokeWidth={strokeWidth}
+                    vectorEffect="non-scaling-stroke"
                     strokeMiterlimit="10"
                     fill="none"
                     fillRule="nonzero"

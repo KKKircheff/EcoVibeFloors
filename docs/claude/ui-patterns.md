@@ -25,6 +25,14 @@ Reuse these before you design anything new. A new visual pattern or a new look n
 ## Category landing pages
 - **Type cards (2 columns, hover photo):** `ProductCollectionGrid` + `ProductCollectionCard`.
 - **Collection cards:** `CollectionCardsGrid` + `CollectionCard` (`/collections`).
+- **Icon style (everywhere):** big thin-line icons in the brand colour (`primary.main`), NO circle or background behind them,
+  centred above a Caveat heading (`info.500`) and centred grey `subtitle2` text (see `HomeFeatures`, `FeatureIconCard`).
+- **Icon line weight (one rule):** every line icon is drawn with a visual stroke of `size / 28` px, so **2 px at 56 px**
+  (the thin, even look of the home PNG icons). Default size 56 (`LINE_ICON_SIZE` in `lib/styles/iconStroke.ts`).
+  Tabler icons (`react-icons/tb`) get `strokeWidth={TABLER_STROKE}`. Our own SVG atoms (`components/atoms/icons/*`) use
+  `vectorEffect="non-scaling-stroke"` and `lineStrokePx(size)`, so the viewBox size no longer changes the line.
+  No filled icons (no `GoShieldCheck`, `SlLayers`). Icons come from `categoryIcon()` / `certificateIcon()`. Proof sheet:
+  `npx tsx tmp/scripts/icon-contact-sheet.tsx` → `tmp/design/icons/contact-sheet.html`.
 - **Icon feature cards:** `components/organisms/cards/FeatureIconCard.tsx` in a 3-per-row grid (Hywood features).
 - **Specs table:** `components/organisms/product-sections/ProductSpecs.tsx`.
 - **Text sections:** `BlogTitle` + `BlogContent` atoms (Hywood Sustainability, Oak sections).
@@ -39,7 +47,12 @@ Reuse these before you design anything new. A new visual pattern or a new look n
 
 ## Articles
 - Blog article layout: `components/organisms/article/ArticleHeader`, `components/molecules/media/HeroImage`,
-  `components/layout/ArticleSidebarLayout`, `components/molecules/toc/TocCard` / `TocChipRow`. `/certificates` uses the same.
+  `components/layout/ArticleSidebarLayout`, `components/molecules/toc/TocCard` / `TocChipRow` (blog only).
+
+## Certificates page (`/certificates`)
+- Band page, not an article: split hero (text + illustration, two jump buttons), group tiles (`FeatureIconCard` with `href`) that
+  jump to group bands, filled item cards `components/organisms/certificates/CertificateItemCard.tsx` (no outline, `borderRadius.md`,
+  white on grey band / `grey.50` on white band), in-place "read more" `components/molecules/disclosure/ReadMore.tsx`.
 
 ## Images
 - Main = close view, hover = room photo (`displayImages`). Big photos `quality={90}`; `sizes` = real rendered width.

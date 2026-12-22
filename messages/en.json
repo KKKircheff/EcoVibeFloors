@@ -2655,23 +2655,68 @@
     "learnMore": "Learn more"
   },
   "certificatesPage": {
-    "title": "Certificates & technologies",
-    "intro": "What the marks and systems on our floors mean.",
-    "certificatesTitle": "Certificates",
-    "technologiesTitle": "Technologies",
-    "issuer": "Issued by",
-    "officialSite": "Official website",
-    "breadcrumb": "Certificates",
     "meta": {
       "title": "Certificates & technologies | EcoVibeFloors",
       "description": "What PEFC, FSC, Blue Angel, VOC A+ and EPD mean, and how Ter Hürne systems work."
     },
-    "contents": "Contents",
-    "foundIn": "You'll find it in",
+    "breadcrumb": "Certificates",
+    "hero": {
+      "title": "Certificates and technologies",
+      "intro": "What you breathe at home, where the wood comes from and how the floor locks together. Here is every Ter Hürne label and system explained in plain words.",
+      "certButton": "Certificates ({count})",
+      "techButton": "Technologies ({count})"
+    },
+    "certificatesPart": {
+      "title": "Independent certificates",
+      "intro": "Five third-party checks covering indoor air emissions, timber origin and measured environmental impact."
+    },
+    "technologiesPart": {
+      "title": "Ter Hürne technologies",
+      "intro": "The finishes, joints and cores that decide how tough, quiet and water-tolerant a floor is."
+    },
     "groups": {
-      "surface": "Surface protection",
-      "joints": "Click and joint systems",
-      "core": "Core and material"
+      "air": {
+        "title": "Cleaner indoor air",
+        "tile": "Low room emissions",
+        "lead": "VOC A+ and Blue Angel measure what a floor releases into room air after it is installed. Lower emissions mean peace of mind in bedrooms, living rooms and children's rooms."
+      },
+      "wood": {
+        "title": "Traceable wood origin",
+        "tile": "Audited forests and supply",
+        "lead": "FSC and PEFC trace timber from forest to finished product through independent audits. They apply strictly to the wood content, not to plastic or metal parts."
+      },
+      "data": {
+        "title": "Transparent data",
+        "tile": "Measured facts, not slogans",
+        "lead": "An EPD publishes verified life-cycle figures for a product, including CO₂. It is a neutral technical datasheet rather than a marketing stamp."
+      },
+      "surface": {
+        "title": "Surface protection",
+        "tile": "Against scratches and stains",
+        "lead": "Matt lacquer, triple plant oil, MultiSense Protec and corundum mineral guard the look of your floor. Each finish suits a different routine and level of wear."
+      },
+      "joints": {
+        "title": "Joints and click systems",
+        "tile": "Tight fitting, less hassle",
+        "lead": "The joint decides how fast a floor goes down, whether it can float and how well seams hold back spills. On Dureco it seals edges for up to 48 hours."
+      },
+      "core": {
+        "title": "Core and materials",
+        "tile": "What sits under the decor",
+        "lead": "Beneath the visible surface lies the core that gives stability, dent resistance and moisture behaviour. It separates real hybrid wood like Hywood from PVC-free Avatara."
+      }
+    },
+    "images": {
+      "air": "Sunny living room with a light wooden floor",
+      "forest": "Oak leaves and acorns in a forest",
+      "layers": "Stacked layers of wooden flooring"
+    },
+    "labels": {
+      "whereToFind": "Found in",
+      "readMore": "Read more",
+      "readLess": "Show less",
+      "officialSite": "Official site",
+      "issuer": "Issued by"
     }
   }
 }

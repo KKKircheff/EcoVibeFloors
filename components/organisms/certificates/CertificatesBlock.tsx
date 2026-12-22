@@ -54,7 +54,7 @@ export async function CertificatesBlock({ certificateIds, technologyIds }: Certi
                         <Grid key={id} size={{ xs: 12, sm: 6, md: 4 }}>
                             <Stack id={`cert-${id}`} direction="row" spacing={2} sx={{ scrollMarginTop: certScrollMargin }}>
                                 <Typography component="div" color="primary.500" sx={{ flexShrink: 0 }}>
-                                    {certificateIcon(id)}
+                                    {certificateIcon(id, 40)}
                                 </Typography>
                                 <Stack spacing={0.5}>
                                     <Typography variant="subtitle1" fontWeight={600} component="h4">
