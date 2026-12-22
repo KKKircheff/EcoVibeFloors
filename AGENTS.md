@@ -120,7 +120,8 @@ Read these before working in the relevant area:
 | Translation terminology & market context | `docs/translation-context/` |
 | Product specs and content | `docs/ter-hurne/`, `docs/DIG/` |
 | Brand voice, copy, glossary, banned words | `docs/brand/`, `docs/copywriting/` |
-| Firebase Storage, deployment | `docs/deployment/` |
+| **Deploying the site** (read first, do not research again) | `docs/deployment/firebase-app-hosting-guide.md` |
+| Firebase Storage, Admin SDK | `docs/deployment/` |
 
 ## Browser Testing — Playwright CLI
 
