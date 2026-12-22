@@ -1,0 +1,45 @@
+# UI patterns already on the site
+
+Reuse these before you design anything new. A new visual pattern or a new look needs the founder's OK first
+(propose 2 options in plain words, with a reference to the page where a similar pattern lives).
+
+## Page structure
+- **Bands:** every page is a stack of full-width `PageLayoutContainer` bands with alternating contrast backgrounds:
+  `grey.50`, `white` / `background.paper`, `primary.main` (CTA band, light text), `info.800` (footer).
+  Sections get their separation from the band colour, not from borders.
+- **No outlined cards.** Cards sit on a contrasting band background or have their own fill; no `variant="outlined"`,
+  no 1 px border boxes around content cards.
+- **Page header:** breadcrumb + centred h1 + one-line intro (category pages), or a hero (`components/organisms/hero/*`,
+  `HybridWoodHero`, `OakHero`).
+
+## Home page (`app/[locale]/page.tsx`, `app/[locale]/home/`)
+- **Zig-zag group blocks:** `components/organisms/grids/ImageTextGrid.tsx` — title, text, two buttons
+  (`GrayActionButton` + `PrimaryActionButton`), 1 large + 2 small photos, alternating sides (`mirror`).
+- **Feature image cards:** `HomeFeatures.section.tsx` → `components/organisms/cards/FeatureImageCard.tsx`.
+- **Quotes:** `Quotes.section.tsx` → `components/atoms/typography/Quote`.
+- **FAQ: two-column accordion** (`HomeFAQ.section.tsx`): MUI `Grid` 2 columns, filled `primary.500` question bars,
+  white answer panel with a light `primary.100` edge, first item open, FAQPage JSON-LD. Spacing comes from the Grid gap,
+  so opening an item never removes the space above it. This is THE FAQ look for every page.
+
+## Category landing pages
+- **Type cards (2 columns, hover photo):** `ProductCollectionGrid` + `ProductCollectionCard`.
+- **Collection cards:** `CollectionCardsGrid` + `CollectionCard` (`/collections`).
+- **Icon feature cards:** `components/organisms/cards/FeatureIconCard.tsx` in a 3-per-row grid (Hywood features).
+- **Specs table:** `components/organisms/product-sections/ProductSpecs.tsx`.
+- **Text sections:** `BlogTitle` + `BlogContent` atoms (Hywood Sustainability, Oak sections).
+- **Info sections (shared):** `components/organisms/category-info/CategoryInfoSections.tsx` (data from `categoryInfo.<category>`).
+- **CTA:** `MobileShowroomCta` (grey band) and the `primary.main` CTA bands (`HybridWoodCTA`, `OakCTA`).
+- **All products + filters:** `components/organisms/filters/CategoryProducts` — always the last band before the footer.
+
+## Product pages
+- Gallery `ProductImageGallery` + zoom `ImageModal` (quality 90).
+- Info chips under the name: `ProductInfoRow variant="chips"` (same look as the DIG finish chip).
+- Certificates & technologies block: `components/organisms/certificates/CertificatesBlock.tsx`.
+
+## Articles
+- Blog article layout: `components/organisms/article/ArticleHeader`, `components/molecules/media/HeroImage`,
+  `components/layout/ArticleSidebarLayout`, `components/molecules/toc/TocCard` / `TocChipRow`. `/certificates` uses the same.
+
+## Images
+- Main = close view, hover = room photo (`displayImages`). Big photos `quality={90}`; `sizes` = real rendered width.
+- Ter Hürne photos only next to Ter Hürne products (partner agreement). DIG pages use DIG/own photos.

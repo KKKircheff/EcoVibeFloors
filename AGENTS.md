@@ -69,6 +69,8 @@ Components follow a strict **Atoms → Molecules → Organisms** hierarchy:
 
 ## Reuse first (components)
 
+Before writing UI, read `docs/claude/ui-patterns.md` and name the existing site pattern you reuse (home, Hywood, blog, category pages).
+A new look or a new visual pattern needs the founder's OK first: propose it, do not build it.
 Before writing UI, look in `components/` for a part that fits.
 1. A part fits → use it. Never copy it or rebuild it with raw MUI.
 2. A part almost fits → extend it with a prop. Do not fork it.
@@ -113,6 +115,7 @@ Read these before working in the relevant area:
 | Writing pages/layouts or using next-intl | `docs/claude/nextjs-patterns.md` |
 | Product data architecture (Firestore, seed, revalidation) | `docs/claude/firebase-products.md` |
 | MUI components, comments, imports, coding style | `docs/claude/coding-standards.md` |
+| Existing UI patterns to reuse (read before any UI work) | `docs/claude/ui-patterns.md` |
 | Bulgarian translations (rules, tools, workflow) | `docs/claude/translation-system.md` |
 | Translation terminology & market context | `docs/translation-context/` |
 | Product specs and content | `docs/ter-hurne/`, `docs/DIG/` |
