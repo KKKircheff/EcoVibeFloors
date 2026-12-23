@@ -27,7 +27,7 @@ export function ProductGrid({ products, emptyMessage, emptyAction, showPriceUnit
     return (
         <Grid container spacing={{ xs: 2, md: 3, xl: 4 }}>
             {products.map((product) => (
-                <Grid size={{ xs: 12, sm: 6, md: 4, xl: 3 }} key={product.sku}>
+                <Grid size={{ xs: 12, sm: 6, md: 4 }} key={product.sku}>
                     <ProductCard product={product} showPriceUnit={showPriceUnit} />
                 </Grid>
             ))}
