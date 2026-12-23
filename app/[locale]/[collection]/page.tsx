@@ -124,17 +124,19 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 )}
             </PageLayoutContainer>
 
-            <CategoryInfoSections category={collection} introImage={introImage} />
-
-            <PageLayoutContainer bgcolor="grey.50" py={{ xs: 6, md: 10 }}>
-                <MobileShowroomCta />
-            </PageLayoutContainer>
-
+            {/* The list comes right after the type cards. Info texts, FAQ and the showroom block follow it;
+                the home page still links to #info (first info band). */}
             {products.length > 0 && (
                 <PageLayoutContainer bgcolor="white" py={{ xs: 6, md: 10 }} id="products">
                     <CategoryProducts category={collection} products={sortedProducts} showPriceUnit />
                 </PageLayoutContainer>
             )}
+
+            <CategoryInfoSections category={collection} introImage={introImage} />
+
+            <PageLayoutContainer bgcolor="grey.50" py={{ xs: 6, md: 10 }}>
+                <MobileShowroomCta />
+            </PageLayoutContainer>
 
             <PageLayoutContainer pt={10} bgcolor="info.800">
                 <Footer />

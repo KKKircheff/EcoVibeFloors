@@ -2376,6 +2376,8 @@
     "clear": "Clear filters",
     "empty": "No products match the selected filters.",
     "openFilters": "Filters",
+    "showMore": "Show more",
+    "removeFilter": "Remove {name}",
     "mm": "{value} mm",
     "labels": {
       "origin": "Origin",
@@ -2428,12 +2430,18 @@
       "length": {
         "lt1000": "Under 1 m",
         "1000-1999": "1–2 m",
+        "1000-1399": "1–1.4 m",
+        "1400-1999": "1.4–2 m",
         "gte2000": "2 m and more"
       },
       "width": {
         "lt150": "Under 15 cm",
         "150-199": "15–20 cm",
-        "gte200": "20 cm and more"
+        "gte200": "20 cm and more",
+        "lt200": "Under 20 cm",
+        "200-239": "20–24 cm",
+        "240-299": "24–30 cm",
+        "gte300": "30 cm and more"
       },
       "brand": {
         "soya": "Sōya",

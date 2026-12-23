@@ -46,10 +46,10 @@ export type Facet = { key: FilterKey; options: FacetOption[]; visible: boolean }
 
 export const CATEGORY_FILTERS: Record<FilterCategory, readonly FilterKey[]> = {
     parquet: ['origin', 'wood', 'finish', 'grade', 'system', 'thickness', 'length', 'width'],
-    spc: ['brand', 'series', 'look', 'system', 'thickness'],
-    lvt: ['brand', 'series', 'look', 'system', 'thickness'],
+    spc: ['brand', 'series', 'look', 'system', 'thickness', 'width', 'length'],
+    lvt: ['brand', 'series', 'look', 'system', 'thickness', 'width', 'length'],
     'hybrid-wood': ['collection', 'finish', 'look'],
-    dureco: ['version', 'look', 'collection'],
+    dureco: ['version', 'look', 'collection', 'width', 'length'],
     'wall-panels': ['type', 'wood', 'colour', 'format'],
     'room-divider': ['decor', 'type'],
 };
@@ -69,6 +69,7 @@ const GRADE_UNIFY: Record<string, string> = {
 };
 const GRADES = ['premium-select', 'select', 'rustic', 'bold-rustic', 'light-rustic', 'natural'];
 const SERIES = ['pro', 'comfort', 'perform', 'solid'];
+const HARD_FLOOR_COLLECTIONS = ['spc', 'lvt', 'dureco'];
 
 function dimension(p: Product, k: 'length' | 'width' | 'thickness'): number | undefined {
     const n = Number(p.specifications?.dimensions?.[k] ?? p.dimensions?.[k]);
@@ -118,11 +119,21 @@ function valueOf(p: Product, key: FilterKey): string | undefined {
         }
         case 'length': {
             const n = dimension(p, 'length');
-            return n === undefined ? undefined : n < 1000 ? 'lt1000' : n < 2000 ? '1000-1999' : 'gte2000';
+            if (n === undefined) return undefined;
+            // Parquet planks are 1-2 m+; resilient floors have many sizes between 1.2 and 1.9 m, so they split finer.
+            if (HARD_FLOOR_COLLECTIONS.includes(p.collection)) {
+                return n < 1000 ? 'lt1000' : n < 1400 ? '1000-1399' : n < 2000 ? '1400-1999' : 'gte2000';
+            }
+            return n < 1000 ? 'lt1000' : n < 2000 ? '1000-1999' : 'gte2000';
         }
         case 'width': {
             const n = dimension(p, 'width');
-            return n === undefined ? undefined : n < 150 ? 'lt150' : n < 200 ? '150-199' : 'gte200';
+            if (n === undefined) return undefined;
+            // Resilient floors: 145-253 mm planks and 330-610 mm tiles. Parquet bands do not fit this data.
+            if (HARD_FLOOR_COLLECTIONS.includes(p.collection)) {
+                return n < 200 ? 'lt200' : n < 240 ? '200-239' : n < 300 ? '240-299' : 'gte300';
+            }
+            return n < 150 ? 'lt150' : n < 200 ? '150-199' : 'gte200';
         }
         case 'brand':
             return lower(p.productLine).startsWith('soya') ? 'soya' : lower(p.productLine) === 'avatara' ? 'avatara' : undefined;
@@ -297,8 +308,8 @@ const VALUE_ORDER: Partial<Record<FilterKey, string[]>> = {
     finish: ['lacquered', 'oiled', 'unfinished', 'stained'],
     grade: ['premium-select', 'select', 'rustic', 'bold-rustic', 'light-rustic', 'natural'],
     system: ['click', 'glue'],
-    length: ['lt1000', '1000-1999', 'gte2000'],
-    width: ['lt150', '150-199', 'gte200'],
+    length: ['lt1000', '1000-1399', '1000-1999', '1400-1999', 'gte2000'],
+    width: ['lt150', '150-199', 'gte200', 'lt200', '200-239', '240-299', 'gte300'],
     series: SERIES,
     version: ['strong', 'silent'],
     look: ['plank', 'tile', 'herringbone', 'chevron', 'wood', 'stone'],

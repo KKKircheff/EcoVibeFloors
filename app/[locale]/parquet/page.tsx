@@ -70,6 +70,12 @@ export default async function OakPage({ params }: OakPageProps) {
                 <OakPatterns />
             </PageLayoutContainer>
 
+            {products.length > 0 && (
+                <PageLayoutContainer bgcolor='white' py={{ xs: 6, md: 10 }} id='parquet-products'>
+                    <CategoryProducts category='parquet' products={products} />
+                </PageLayoutContainer>
+            )}
+
             <PageLayoutContainer bgcolor='grey.50' py={{ xs: 6, md: 10 }}>
                 <OakFeatures />
             </PageLayoutContainer>
@@ -81,12 +87,6 @@ export default async function OakPage({ params }: OakPageProps) {
             <PageLayoutContainer bgcolor='primary.main' py={{ xs: 6, md: 10 }}>
                 <OakCTA />
             </PageLayoutContainer>
-
-            {products.length > 0 && (
-                <PageLayoutContainer bgcolor='white' py={{ xs: 6, md: 10 }} id='parquet-products'>
-                    <CategoryProducts category='parquet' products={products} />
-                </PageLayoutContainer>
-            )}
 
             <PageLayoutContainer pt={10} bgcolor='info.800'>
                 <Footer />

@@ -38,7 +38,7 @@ Reuse these before you design anything new. A new visual pattern or a new look n
 - **Text sections:** `BlogTitle` + `BlogContent` atoms (Hywood Sustainability, Oak sections).
 - **Info sections (shared):** `components/organisms/category-info/CategoryInfoSections.tsx` (data from `categoryInfo.<category>`).
 - **CTA:** `MobileShowroomCta` (grey band) and the `primary.main` CTA bands (`HybridWoodCTA`, `OakCTA`).
-- **All products + filters:** `components/organisms/filters/CategoryProducts` — always the last band before the footer.
+- **All products + filters:** `components/organisms/filters/CategoryProducts` — the band right after the type cards (info texts, FAQ and showroom block come after it). Also used on every pattern page (`showTitle={false}`). 24 cards + "Show more", sticky filter column (md+), sticky phone button, active-filter chips.
 
 ## Product pages
 - Gallery `ProductImageGallery` + zoom `ImageModal` (quality 90).

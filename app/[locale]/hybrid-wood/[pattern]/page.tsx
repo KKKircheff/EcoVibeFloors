@@ -10,7 +10,7 @@ import Breadcrumb from '@/components/molecules/breadcrumb/Breadcrumb';
 import { isValidPattern, ProductPattern } from '@/types/products';
 import { routing } from '@/i18n/routing';
 import { Messages } from '@/global';
-import { toCardProduct } from '@/lib/products/filters';
+import { CategoryProducts } from '@/components/organisms/filters/CategoryProducts';
 import { ProductGrid } from '@/components/organisms/grids/ProductGrid';
 import { getProductsByCollectionAndPattern } from '@/lib/firebase/admin-products';
 import { buildAlternates } from '@/lib/seo';
@@ -116,10 +116,11 @@ export default async function HybridWoodPatternPage({ params }: PatternPageProps
             </PageLayoutContainer>
 
             <PageLayoutContainer bgcolor="primary.contrastText" py={{ xs: 6, md: 10 }}>
-                <ProductGrid
-                    products={products.map(toCardProduct)}
-                    emptyMessage={tProducts('noProductsFound')}
-                />
+                {products.length > 0 ? (
+                    <CategoryProducts category="hybrid-wood" products={products} showTitle={false} />
+                ) : (
+                    <ProductGrid products={[]} emptyMessage={tProducts('noProductsFound')} />
+                )}
             </PageLayoutContainer>
 
             <PageLayoutContainer pt={10} bgcolor="info.800">

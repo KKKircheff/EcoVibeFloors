@@ -1,14 +1,16 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { Button, Drawer, Grid, Stack, Typography } from '@mui/material';
+import { Box, Button, Drawer, Grid, Stack, Typography } from '@mui/material';
 
 import PrimaryActionButton from '@/components/atoms/buttons/PrimaryActionButton';
 import { FilterGroup } from '@/components/molecules/filters/FilterGroup';
+import { ActiveFilterChips } from '@/components/molecules/filters/ActiveFilterChips';
 import { MobileShowroomCta } from '@/components/molecules/cta/MobileShowroomCta';
 import { ProductGrid } from '@/components/organisms/grids/ProductGrid';
+import { navbarHeight } from '@/lib/styles/navbarHeight';
 import {
     CATEGORY_FILTERS,
     buildFacets,
@@ -30,6 +32,25 @@ interface FilterableProductGridProps {
 }
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
+
+const PAGE_SIZE = 24;
+const MAX_LIMIT = 5000;
+
+// How many cards were shown is kept in the browser's history entry of this list page. Back from a product
+// page restores that exact entry, a fresh visit by link has none (so it starts at 24), and a filter click makes a new entry.
+// It is only used when the stored filter query equals the current one.
+function readLimit(query: string): number {
+    const stored = window.history.state?.filterLimit as { query?: string; limit?: number } | undefined;
+    const limit = stored?.limit;
+    return stored?.query === query && Number.isInteger(limit) && limit! >= PAGE_SIZE && limit! <= MAX_LIMIT
+        ? limit!
+        : PAGE_SIZE;
+}
+
+// Next keeps its own data in history.state, so the old object is copied and only our key is added.
+function writeLimit(query: string, limit: number) {
+    window.history.replaceState({ ...window.history.state, filterLimit: { query, limit } }, '');
+}
 
 // The page is static. The filter choice lives in the URL query and is read here in the browser,
 // so a link keeps the filters and the back button undoes a click. No server request per click.
@@ -55,9 +76,43 @@ export function FilterableProductGrid({ category, items, showPriceUnit }: Filter
     );
     const activeCount = Object.values(selected).reduce((sum, codes) => sum + (codes?.length ?? 0), 0);
 
+    // The shown count belongs to one filter query. A different query (e.g. the browser's back button)
+    // never inherits it. Filter clicks reset it explicitly in applySelection, so an old "48" cannot return.
+    const query = toFilterQuery(selected);
+    const [view, setView] = useState(() => ({ query, limit: readLimit(query) }));
+    const limit = view.query === query ? view.limit : PAGE_SIZE;
+
+    // A filter click can make the list much shorter. Someone far down the list would then land in the texts below it,
+    // so after the new list is on screen the page goes back to the start of the list.
+    const listRef = useRef<HTMLDivElement>(null);
+    const filterClicked = useRef(false);
+    const backToListStart = () => {
+        if (!filterClicked.current) return;
+        filterClicked.current = false;
+        const list = listRef.current;
+        if (list && list.getBoundingClientRect().top < 0) list.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    // Closing the phone drawer gives focus back to the filter button, which pulls the page down to it again.
+    // So with an open drawer the jump waits until it is fully closed (onExited).
+    useEffect(() => {
+        if (!drawerOpen) backToListStart();
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new filter query may start the jump
+    }, [query]);
+
     const applySelection = (next: FilterSelection) => {
-        const query = toFilterQuery(next);
-        window.history.pushState(null, '', query ? `?${query}` : window.location.pathname);
+        const nextQuery = toFilterQuery(next);
+        // Reset the count for every filter change (tick, chip x, clear all): the old entry now says 24 too,
+        // and the new history entry has no stored count at all, so an old "48" can never come back.
+        filterClicked.current = true;
+        setView({ query: nextQuery, limit: PAGE_SIZE });
+        writeLimit(query, PAGE_SIZE);
+        window.history.pushState(null, '', nextQuery ? `?${nextQuery}` : window.location.pathname);
+    };
+
+    const showMore = () => {
+        const next = Math.min(limit + PAGE_SIZE, MAX_LIMIT);
+        setView({ query, limit: next });
+        writeLimit(query, next);
     };
 
     const toggle = (key: FilterKey, code: string) => {
@@ -69,21 +124,35 @@ export function FilterableProductGrid({ category, items, showPriceUnit }: Filter
         applySelection(next);
     };
 
+    const valueLabel = (key: FilterKey, code: string) => {
+        const word = describeFilterValue(category, key, code, locale);
+        return translate(word.path, word.values);
+    };
+
+    const chips = keys.flatMap((key) =>
+        (selected[key] ?? []).map((code) => {
+            const name = `${translate(filterLabelPath(key))}: ${valueLabel(key, code)}`;
+            return { id: `${key}|${code}`, label: name, removeLabel: t('removeFilter', { name }) };
+        })
+    );
+
+    const removeChip = (id: string) => {
+        const [key, code] = id.split('|') as [FilterKey, string];
+        toggle(key, code);
+    };
+
     const panel = (
         <Stack spacing={3}>
             {facets.map((facet) => (
                 <FilterGroup
                     key={facet.key}
                     label={translate(filterLabelPath(facet.key))}
-                    options={facet.options.map((o) => {
-                        const word = describeFilterValue(category, facet.key, o.code, locale);
-                        return {
-                            code: o.code,
-                            label: translate(word.path, word.values),
-                            count: o.count,
-                            checked: (selected[facet.key] ?? []).includes(o.code),
-                        };
-                    })}
+                    options={facet.options.map((o) => ({
+                        code: o.code,
+                        label: valueLabel(facet.key, o.code),
+                        count: o.count,
+                        checked: (selected[facet.key] ?? []).includes(o.code),
+                    }))}
                     onToggle={(code) => toggle(facet.key, code)}
                 />
             ))}
@@ -93,58 +162,100 @@ export function FilterableProductGrid({ category, items, showPriceUnit }: Filter
     const hasFilters = facets.length > 0;
 
     return (
-        <Stack spacing={3}>
-            <Stack
-                direction="row"
-                justifyContent="space-between"
-                alignItems="center"
-                flexWrap="wrap"
-                spacing={2}
-            >
-                <Typography variant="subtitle1" role="status">
-                    {t('resultCount', { count: filtered.length, total: items.length })}
-                </Typography>
-                <Stack direction="row" spacing={1}>
-                    {activeCount > 0 && (
-                        <Button variant="text" onClick={() => applySelection({})}>
-                            {t('clear')}
-                        </Button>
-                    )}
-                    {hasFilters && (
-                        <Button
-                            variant="outlined"
-                            onClick={() => setDrawerOpen(true)}
-                            sx={{ display: { xs: 'inline-flex', md: 'none' } }}
-                        >
-                            {t('openFilters')} ({activeCount})
-                        </Button>
-                    )}
-                </Stack>
-            </Stack>
+        <Stack
+            ref={listRef}
+            spacing={3}
+            sx={{ scrollMarginTop: { xs: `calc(${navbarHeight.xs} + 16px)`, md: `calc(${navbarHeight.md} + 16px)` } }}
+        >
+            <Typography variant="subtitle1" role="status">
+                {t('resultCount', { count: filtered.length, total: items.length })}
+            </Typography>
+
+            <ActiveFilterChips
+                chips={chips}
+                clearLabel={t('clear')}
+                onRemove={removeChip}
+                onClear={() => applySelection({})}
+            />
 
             <Grid container spacing={{ xs: 2, md: 4 }}>
                 {hasFilters && (
                     <Grid size={{ xs: 12, md: 3 }} sx={{ display: { xs: 'none', md: 'block' } }}>
-                        {panel}
+                        {/* Sticky needs no scrolling parent: html/body use overflow-x: clip, which keeps it working. */}
+                        <Box
+                            sx={{
+                                position: 'sticky',
+                                top: `calc(${navbarHeight.md} + 16px)`,
+                                maxHeight: `calc(100vh - ${navbarHeight.md} - 32px)`,
+                                overflowY: 'auto',
+                                pr: 1,
+                            }}
+                        >
+                            {panel}
+                        </Box>
                     </Grid>
                 )}
                 <Grid size={{ xs: 12, md: hasFilters ? 9 : 12 }}>
-                    <ProductGrid
-                        products={filtered}
-                        showPriceUnit={showPriceUnit}
-                        emptyMessage={t('empty')}
-                        emptyAction={<MobileShowroomCta />}
-                    />
+                    <Stack spacing={4}>
+                        <ProductGrid
+                            products={filtered.slice(0, limit)}
+                            showPriceUnit={showPriceUnit}
+                            emptyMessage={t('empty')}
+                            emptyAction={<MobileShowroomCta />}
+                        />
+                        {filtered.length > limit && (
+                            <Stack alignItems="center">
+                                <PrimaryActionButton variant="outlined" onClick={showMore}>
+                                    {t('showMore')}
+                                </PrimaryActionButton>
+                            </Stack>
+                        )}
+                        {hasFilters && (
+                            // Sticky at the bottom of the viewport while the list is on screen. It keeps clear of the
+                            // chat and back-to-top buttons (fixed, right 24 px, 56 px wide) by leaving 96 px on the right.
+                            <Box
+                                sx={{
+                                    display: { xs: 'block', md: 'none' },
+                                    position: 'sticky',
+                                    bottom: 24,
+                                    zIndex: 999,
+                                    alignSelf: 'flex-start',
+                                    maxWidth: 'calc(100% - 96px)',
+                                }}
+                            >
+                                <PrimaryActionButton
+                                    onClick={() => setDrawerOpen(true)}
+                                    sx={{ py: 1.25, px: 3, boxShadow: 3 }}
+                                >
+                                    {t('openFilters')}
+                                    {activeCount > 0 && ` (${activeCount})`}
+                                </PrimaryActionButton>
+                            </Box>
+                        )}
+                    </Stack>
                 </Grid>
             </Grid>
 
-            <Drawer anchor="bottom" open={drawerOpen} onClose={() => setDrawerOpen(false)}>
-                <Stack spacing={3} p={3} sx={{ maxHeight: '85vh', overflowY: 'auto' }}>
+            <Drawer
+                anchor="bottom"
+                open={drawerOpen}
+                onClose={() => setDrawerOpen(false)}
+                slotProps={{ transition: { onExited: () => requestAnimationFrame(backToListStart) } }}
+            >
+                <Stack spacing={3} px={3} pt={3} sx={{ maxHeight: '85vh', overflowY: 'auto' }}>
                     <Typography variant="h5" component="h2" fontWeight={600}>
                         {t('title')}
                     </Typography>
                     {panel}
-                    <Stack direction="row" spacing={1} justifyContent="space-between">
+                    {/* Stays visible: the filter list is longer than the phone screen. */}
+                    <Stack
+                        direction="row"
+                        spacing={1}
+                        justifyContent="space-between"
+                        py={2}
+                        bgcolor="background.paper"
+                        sx={{ position: 'sticky', bottom: 0, zIndex: 1 }}
+                    >
                         {activeCount > 0 ? (
                             <Button variant="text" onClick={() => applySelection({})}>
                                 {t('clear')}
