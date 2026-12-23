@@ -14,7 +14,7 @@ export function ProductCollectionGrid({ title, styles }: ProductCollectionProps)
                 {title}
             </Typography> */}
 
-            <Grid container spacing={8}>
+            <Grid container spacing={{ xs: 3, md: 8 }}>
                 {styles.map((style, index) => (
                     <Grid key={index} size={{ xs: 12, md: 6 }}>
                         <ProductCollectionCard {...style} />

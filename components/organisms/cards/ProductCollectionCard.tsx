@@ -124,7 +124,7 @@ export function ProductCollectionCard({
                 </Box>
 
                 <CardContent>
-                    <Stack spacing={1} sx={{ p: 2 }}>
+                    <Stack spacing={1} sx={{ p: { xs: 0, md: 2 } }}>
                         <Typography variant="h4" component="h3" gutterBottom sx={{ flexGrow: 1 }}>
                             {title}
                         </Typography>
