@@ -31,6 +31,7 @@ Use it in:
 - Product page: "Certificates & technologies" (`CertificatesBlock.tsx`), one slider per group.
 - `/certificates`: layer points under the floor picture (`FloorStructures.section.tsx`), the 3 technology intro cards,
   and the certificate and technology cards in each group (`CertificateItemCard`). Phone page is 25,500 px (30 screens) today.
+  On phones these cards show the short text and a "Прочети още" / "Read more" button that opens the long text (founder, 2026-12-23). Desktop: full text, no button.
 
 **Not** in: type cards on category pages, home page icon cards, product list, home group blocks, FAQ (founder).
 
