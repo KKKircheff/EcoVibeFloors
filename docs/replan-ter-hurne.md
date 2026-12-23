@@ -65,7 +65,7 @@ Add:
 ## Pricing
 
 ```
-shop price (incl. VAT) = (buying price × (1 + surcharge %) + transport per unit) × margin × 1.20
+shop price (incl. VAT) = (buying price × (1 + surcharge %) × margin + transport per unit) × 1.20
 ```
 
 - Settings: surcharge % (now 4.9%), transport per unit type (€/m², €/piece), margin (global + optional per-category override).

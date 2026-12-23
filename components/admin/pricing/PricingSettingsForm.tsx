@@ -95,9 +95,9 @@ export function PricingSettingsForm({ settings, onSaved }: Props) {
                     {field('surchargePct', t('surchargePct'), t('surchargeHelp'))}
                     {field('vatPct', t('vatPct'))}
                     {field('defaultMargin', t('defaultMargin'), t('marginHelp'))}
-                    {field('m2', t('transportM2'))}
-                    {field('piece', t('transportPiece'))}
-                    {field('pack', t('transportPack'))}
+                    {field('m2', t('transportM2'), t('transportHelp'))}
+                    {field('piece', t('transportPiece'), t('transportHelp'))}
+                    {field('pack', t('transportPack'), t('transportHelp'))}
                 </Grid>
                 <Typography variant="subtitle2">{t('categoryMargins')}</Typography>
                 <Grid container spacing={2}>

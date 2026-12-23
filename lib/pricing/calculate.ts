@@ -40,7 +40,7 @@ export const DEFAULT_PRICING_SETTINGS: PricingSettings = {
     vatPct: 20,
     defaultMargin: 1.5,
     categoryMargins: {},
-    transport: { m2: 0, piece: 0, pack: 0 },
+    transport: { m2: 5, piece: 0, pack: 0 },
     discountGroups: { standard: 35, accessories: 42, divisio: 23 },
 };
 
@@ -93,7 +93,11 @@ export function marginFor(settings: PricingSettings, collection: string): number
     return settings.categoryMargins[collection] ?? settings.defaultMargin;
 }
 
-/** Shop price incl. VAT, rounded to 2 decimals (no "nice" rounding yet). */
+/**
+ * Shop price incl. VAT, rounded to 2 decimals (no "nice" rounding yet).
+ * Transport comes after the margin: the customer pays the real transport cost, we take no profit on it.
+ * VAT is on everything: goods, our margin and transport.
+ */
 export function calculateShopPrice(
     cost: Pick<ProductCost, 'net' | 'priceUnit'>,
     settings: PricingSettings,
@@ -101,8 +105,7 @@ export function calculateShopPrice(
 ): number {
     const transport = settings.transport[getPriceUnit(cost)] ?? 0;
     const raw =
-        (cost.net * (1 + settings.surchargePct / 100) + transport) *
-        marginFor(settings, collection) *
+        (cost.net * (1 + settings.surchargePct / 100) * marginFor(settings, collection) + transport) *
         (1 + settings.vatPct / 100);
     return Math.round(raw * 100) / 100;
 }

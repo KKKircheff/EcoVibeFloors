@@ -1345,6 +1345,7 @@
       "transportM2": "Transport per m² (€)",
       "transportPiece": "Transport per piece (€)",
       "transportPack": "Transport per pack (€)",
+      "transportHelp": "Without VAT. Added after the margin.",
       "categoryMargins": "Margin per collection (optional)",
       "marginBlank": "Blank = default margin",
       "discountGroups": "Discount groups (%)",

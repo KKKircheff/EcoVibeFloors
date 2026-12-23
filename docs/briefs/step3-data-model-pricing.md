@@ -32,7 +32,7 @@ Prepare the code so Ter Hürne products can be added in step 4, and add the pric
 Formula (decided with the founder):
 
 ```
-shop price incl. VAT = (net × (1 + surchargePct/100) + transport[priceUnit]) × margin × (1 + vatPct/100)
+shop price incl. VAT = (net × (1 + surchargePct/100) × margin + transport[priceUnit]) × (1 + vatPct/100)   (changed 2026-12-23: transport after the margin, default 5 €/m²)
 ```
 
 - `net` = Ter Hürne "net from (PU) 1" buying price (the smaller discount).
