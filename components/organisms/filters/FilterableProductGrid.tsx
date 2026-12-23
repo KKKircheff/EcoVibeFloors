@@ -189,6 +189,12 @@ export function FilterableProductGrid({ category, items, showPriceUnit }: Filter
                                 maxHeight: `calc(100vh - ${navbarHeight.md} - 32px)`,
                                 overflowY: 'auto',
                                 pr: 1,
+                                // No visible scrollbar (founder). The fade at the bottom shows that more filters follow;
+                                // the bottom padding keeps the last filter clear of the fade.
+                                scrollbarWidth: 'none',
+                                '&::-webkit-scrollbar': { display: 'none' },
+                                pb: 5,
+                                maskImage: 'linear-gradient(to bottom, #000 calc(100% - 40px), transparent)',
                             }}
                         >
                             {panel}
