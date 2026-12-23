@@ -468,6 +468,17 @@
       "mm": "mm"
     },
     "specValues": {
+      "text": {
+        "years": "{count} {count, plural, one {year} other {years}}",
+        "lifetime": "Lifetime",
+        "4-sided-micro-bevel": "4-sided micro bevel",
+        "4-sided-v-groove": "4-sided V-groove",
+        "4-sided-v-bevel": "4-sided V-bevel",
+        "4-sided-round-bevel": "4-sided round bevel",
+        "bevelled": "Bevelled edges",
+        "no-joint-0-mm": "No joint (0 mm)",
+        "2-sides": "2-sided bevel"
+      },
       "appearance": {
         "color": {
           "natural-oak": "Natural Oak",
@@ -2368,6 +2379,9 @@
       "contact": "Write to us"
     }
   },
+  "phoneSlider": {
+    "label": "Swipe sideways to see more"
+  },
   "filters": {
     "title": "Filters",
     "allProducts": "All products",
@@ -2725,7 +2739,9 @@
     "labels": {
       "whereToFind": "Found in",
       "officialSite": "Official site",
-      "issuer": "Issued by"
+      "issuer": "Issued by",
+      "readMore": "Read more",
+      "readLess": "Show less"
     },
     "structures": {
       "section": {

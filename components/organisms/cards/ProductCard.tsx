@@ -168,7 +168,8 @@ export function ProductCard({ product, showPriceUnit = false }: ProductCardProps
                     </Typography>
                     <Stack direction="column" spacing={0.5}>
                         <ProductInfoRow labels={infoLabels} />
-                        <Typography variant="subtitle2">
+                        {/* The page already names the category, so phones drop this word (desktop keeps it). */}
+                        <Typography variant="subtitle2" sx={{ display: { xs: 'none', md: 'block' } }}>
                             {t(`collections.names.${product.collection}`)}
                         </Typography>
                         <Typography variant='subtitle2'>

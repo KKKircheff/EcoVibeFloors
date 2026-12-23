@@ -1,6 +1,7 @@
 import React, { ReactNode } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
 import { caveat } from '@/lib/styles/theme';
+import { LINE_ICON_SIZE } from '@/lib/styles/iconStroke';
 
 export interface FeatureIconCardProps {
     icon: ReactNode;
@@ -17,19 +18,27 @@ export function FeatureIconCard({
     title,
     description,
     iconColor = 'primary',
+    iconSize,
     href,
 }: FeatureIconCardProps) {
 
     const card = (
-        <Stack justifyContent={'center'} alignItems={'center'}>
-            <Typography
-                gutterBottom textAlign={'center'}
+        // flex-start: inside a stretched slider cell, "center" would push short cards down and misalign the titles in a row.
+        <Stack justifyContent={'flex-start'} alignItems={'center'}>
+            {/* Fixed-height box: icons of different heights would push the titles in one row out of line. */}
+            <Box
+                aria-hidden
                 sx={{
+                    height: iconSize ?? LINE_ICON_SIZE,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    lineHeight: 0,
+                    mb: 0.7,
                     color: `${iconColor}.500`,
                 }}>
-
                 {icon}
-            </Typography>
+            </Box>
             <Typography variant="h2" component="h3" textAlign={'center'} fontFamily={caveat.style.fontFamily} color='info.500' pb={{ xs: 1, md: 2 }}>
                 {title}
             </Typography>

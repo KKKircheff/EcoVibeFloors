@@ -22,6 +22,7 @@ import { Messages } from '@/global';
 import { getStorageUrl, shareImageUrl } from '@/lib/utils/getStorageUrl';
 import { getAllProducts, getProductBySlug } from '@/lib/firebase/admin-products';
 import { productCertificates, productTechnologies } from '@/lib/products/certificates';
+import { localizeSpecValue } from '@/lib/products/specValueText';
 import { CertLinkedText } from '@/components/atoms/typography/CertLinkedText';
 import { CertificatesBlock, visibleCertIds } from '@/components/organisms/certificates/CertificatesBlock';
 
@@ -238,7 +239,7 @@ export default async function HybridWoodProductPage({ params }: ProductDetailPag
             });
         }
         if (specs.installation?.vGroove) {
-            appearanceSpecs.push({ label: tProducts('vGroove'), value: specs.installation.vGroove });
+            appearanceSpecs.push({ label: tProducts('vGroove'), value: localizeSpecValue(specs.installation.vGroove, tProducts) });
         }
 
         if (appearanceSpecs.length > 0) {
@@ -269,8 +270,8 @@ export default async function HybridWoodProductPage({ params }: ProductDetailPag
         if (localizedSpecs?.certifications?.warranty) {
             const warranty = localizedSpecs.certifications.warranty;
             const warrantyValue = typeof warranty === 'string'
-                ? warranty
-                : `${warranty.residential} (residential), ${warranty.commercial} (commercial)`;
+                ? localizeSpecValue(warranty, tProducts)
+                : `${localizeSpecValue(String(warranty.residential), tProducts)} (residential), ${localizeSpecValue(String(warranty.commercial), tProducts)} (commercial)`;
 
             performanceSpecs.push({
                 label: tProducts('warranty'),

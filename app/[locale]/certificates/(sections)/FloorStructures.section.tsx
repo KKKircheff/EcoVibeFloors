@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { Box, Grid, Stack, Typography } from '@mui/material';
 import { getTranslations } from 'next-intl/server';
 
+import { PhoneSlider } from '@/components/atoms/layout/PhoneSlider';
 import { LogoImage } from '@/components/atoms/media/LogoImage';
 import { BlogTitle } from '@/components/atoms/typography/BlogTitle';
 import { STRUCTURE_LINES, type StructureLine } from '@/components/organisms/certificates/structureMedia';
@@ -68,38 +69,45 @@ export async function FloorStructures({ bg }: { bg: 'white' | 'grey' }) {
                         />
                     </Grid>
                     <Grid size={{ xs: 12, md: 6 }}>
-                        <Stack component="ol" spacing={2.5} sx={{ listStyle: 'none', m: 0, p: 0 }}>
-                            {layers.map((layer) => (
-                                <Stack component="li" key={layer.n} direction="row" spacing={2} alignItems="flex-start">
-                                    <Box
-                                        aria-hidden
-                                        sx={{
-                                            flexShrink: 0,
-                                            width: 36,
-                                            height: 36,
-                                            borderRadius: '50%',
-                                            bgcolor: 'primary.main',
-                                            color: 'common.white',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            justifyContent: 'center',
-                                            fontWeight: 700,
-                                            fontSize: '0.9rem',
-                                        }}
-                                    >
-                                        {layer.n}
-                                    </Box>
-                                    <Stack spacing={0.25}>
-                                        <Typography variant="subtitle1" component="h4" fontWeight={600}>
-                                            {layer.title}
-                                        </Typography>
-                                        <Typography variant="body2" color="text.secondary">
-                                            {layer.text}
-                                        </Typography>
+                        <PhoneSlider
+                            component="ol"
+                            ariaLabel={t(`${base}.name`)}
+                            columns={{ md: 1 }}
+                            gap={{ xs: 3, md: 2.5 }}
+                            items={layers.map((layer) => ({
+                                key: layer.n,
+                                node: (
+                                    <Stack direction="row" spacing={2} alignItems="flex-start">
+                                        <Box
+                                            aria-hidden
+                                            sx={{
+                                                flexShrink: 0,
+                                                width: 36,
+                                                height: 36,
+                                                borderRadius: '50%',
+                                                bgcolor: 'primary.main',
+                                                color: 'common.white',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                fontWeight: 700,
+                                                fontSize: '0.9rem',
+                                            }}
+                                        >
+                                            {layer.n}
+                                        </Box>
+                                        <Stack spacing={0.25}>
+                                            <Typography variant="subtitle1" component="h4" fontWeight={600}>
+                                                {layer.title}
+                                            </Typography>
+                                            <Typography variant="body2" color="text.secondary">
+                                                {layer.text}
+                                            </Typography>
+                                        </Stack>
                                     </Stack>
-                                </Stack>
-                            ))}
-                        </Stack>
+                                ),
+                            }))}
+                        />
                     </Grid>
                 </Grid>
 

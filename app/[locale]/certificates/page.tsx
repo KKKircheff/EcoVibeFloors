@@ -8,6 +8,7 @@ import { buildAlternates } from '@/lib/seo';
 import PageLayoutContainer from '@/components/layout/PageLayoutContainer';
 import Footer from '@/components/organisms/footer/Footer';
 import { MobileShowroomCta } from '@/components/molecules/cta/MobileShowroomCta';
+import { PhoneSlider } from '@/components/atoms/layout/PhoneSlider';
 import { BlogTitle } from '@/components/atoms/typography/BlogTitle';
 import { FeatureIconCard } from '@/components/organisms/cards/FeatureIconCard';
 import { CertificateItemCard } from '@/components/organisms/certificates/CertificateItemCard';
@@ -109,18 +110,22 @@ export default async function CertificatesPage({ params }: CertificatesPageProps
     );
 
     const tiles = (groups: { key: GroupKey }[]) => (
-        <Grid container spacing={{ xs: 6, md: 4 }}>
-            {groups.map((g) => (
-                <Grid key={g.key} size={{ xs: 12, md: 4 }}>
+        <PhoneSlider
+            ariaLabel={t('certificatesPage.technologiesPart.title')}
+            columns={{ md: 3 }}
+            gap={{ xs: 3, md: 4 }}
+            items={groups.map((g) => ({
+                key: g.key,
+                node: (
                     <FeatureIconCard
                         icon={certificateGroupIcon(g.key)}
                         title={t(`certificatesPage.groups.${g.key}.title`)}
                         description={t(`certificatesPage.groups.${g.key}.tile`)}
                         href={`#group-${g.key}`}
                     />
-                </Grid>
-            ))}
-        </Grid>
+                ),
+            }))}
+        />
     );
 
     const groupHeading = (key: GroupKey) => (
@@ -129,16 +134,19 @@ export default async function CertificatesPage({ params }: CertificatesPageProps
         </Stack>
     );
 
-    // Cards of a group: 1 per row on phone, 2 on md, 3 on lg when the group has 3+ items.
+    // Cards of a group: a swipe row on phone, 2 per row on md, 3 on lg when the group has 3+ items.
     // Exactly 2 or 4 items stay 2 per row so no lone card is left on the last row.
-    const cardGrid = (namespace: 'certificates' | 'technologies', ids: readonly CertOrTechId[], band: Bg) => (
-        <Grid container spacing={3}>
-            {ids.map((id) => (
-                <Grid key={id} size={{ xs: 12, md: 6, lg: ids.length < 3 || ids.length === 4 ? 6 : 4 }}>
-                    {card(namespace, id, band)}
-                </Grid>
-            ))}
-        </Grid>
+    const cardGrid = (
+        namespace: 'certificates' | 'technologies',
+        g: { key: GroupKey; ids: readonly CertOrTechId[] },
+        band: Bg
+    ) => (
+        <PhoneSlider
+            ariaLabel={t(`certificatesPage.groups.${g.key}.title`)}
+            columns={{ md: 2, lg: g.ids.length < 3 || g.ids.length === 4 ? 2 : 3 }}
+            gap={{ xs: 3, md: 3 }}
+            items={g.ids.map((id) => ({ key: id, node: card(namespace, id, band) }))}
+        />
     );
 
     // A real Ter Hürne photo beside the stacked cards of a group.
@@ -150,11 +158,12 @@ export default async function CertificatesPage({ params }: CertificatesPageProps
     ) => (
         <IllustrationSplit image={photo.image} alt={photo.alt} imageSide={photo.side} fit="stretch">
             {groupHeading(g.key)}
-            <Stack spacing={3}>
-                {g.ids.map((id) => (
-                    <div key={id}>{card(namespace, id, bg)}</div>
-                ))}
-            </Stack>
+            <PhoneSlider
+                ariaLabel={t(`certificatesPage.groups.${g.key}.title`)}
+                columns={{ md: 1 }}
+                gap={{ xs: 3, md: 3 }}
+                items={g.ids.map((id) => ({ key: id, node: card(namespace, id, bg) }))}
+            />
         </IllustrationSplit>
     );
 
@@ -188,7 +197,7 @@ export default async function CertificatesPage({ params }: CertificatesPageProps
             content = (
                 <>
                     {groupHeading(g.key)}
-                    {cardGrid(namespace, g.ids, bg)}
+                    {cardGrid(namespace, g, bg)}
                 </>
             );
         }

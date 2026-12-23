@@ -7,6 +7,7 @@ import { getTranslations } from 'next-intl/server';
 import PageLayoutContainer from '@/components/layout/PageLayoutContainer';
 import { BlogTitle } from '@/components/atoms/typography/BlogTitle';
 import { BlogContent } from '@/components/atoms/typography/BlogContent';
+import { PhoneSlider } from '@/components/atoms/layout/PhoneSlider';
 import { FeatureIconCard } from '@/components/organisms/cards/FeatureIconCard';
 import { ProductSpecs } from '@/components/organisms/product-sections/ProductSpecs';
 import { FaqAccordionGrid } from '@/components/organisms/faq/FaqAccordionGrid';
@@ -40,6 +41,7 @@ export async function CategoryInfoSections({ category, introImage }: CategoryInf
     if (!tRoot.has(category)) return null;
 
     const t = await getTranslations(`categoryInfo.${category}`);
+    const tSlider = await getTranslations('phoneSlider');
     const parts: ReactNode[] = [];
 
     if (t.has('intro.title')) {
@@ -75,13 +77,15 @@ export async function CategoryInfoSections({ category, introImage }: CategoryInf
     const features = t.has('features') ? asArray<Feature>(t.raw('features')) : [];
     if (features.length > 0) {
         parts.push(
-            <Grid container spacing={{ xs: 6, md: 4 }}>
-                {features.map((f, i) => (
-                    <Grid key={i} size={{ xs: 12, md: 6, lg: 4 }}>
-                        <FeatureIconCard icon={categoryIcon(f.icon)} title={f.title} description={f.description} iconColor="primary" />
-                    </Grid>
-                ))}
-            </Grid>
+            <PhoneSlider
+                ariaLabel={tSlider('label')}
+                columns={{ md: 2, lg: 3 }}
+                gap={{ xs: 3, md: 4 }}
+                items={features.map((f, i) => ({
+                    key: String(i),
+                    node: <FeatureIconCard icon={categoryIcon(f.icon)} title={f.title} description={f.description} iconColor="primary" />,
+                }))}
+            />
         );
     }
 

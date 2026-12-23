@@ -34,7 +34,12 @@ Reuse these before you design anything new. A new visual pattern or a new look n
   No filled icons (no `GoShieldCheck`, `SlLayers`). Icons come from `categoryIcon()` / `certificateIcon()`. Proof sheet:
   `npx tsx tmp/scripts/icon-contact-sheet.tsx` → `tmp/design/icons/contact-sheet.html`.
 - **Icon feature cards:** `components/organisms/cards/FeatureIconCard.tsx` in a 3-per-row grid (Hywood features).
-- **Specs table:** `components/organisms/product-sections/ProductSpecs.tsx`.
+- **Phone slider:** `components/atoms/layout/PhoneSlider.tsx` — CSS-only swipe row below `md` (next card shows ~15%), plain grid from `md`.
+  One item = no slider. Used for: category info icon features, certificates block on product pages, and on `/certificates` the layer points,
+  technology intro cards and group cards. **Not** for type cards, home icon cards, product lists, home group blocks, FAQ.
+  `#anchor` links scroll the slider sideways by themselves.
+- **Specs table:** `components/organisms/product-sections/ProductSpecs.tsx` (hides `N/A` rows). Supplier English values are translated at display time with
+  `localizeSpecValue` (`lib/products/specValueText.ts`, keys `products.specValues.text.*`); Firestore is never changed.
 - **Text sections:** `BlogTitle` + `BlogContent` atoms (Hywood Sustainability, Oak sections).
 - **Info sections (shared):** `components/organisms/category-info/CategoryInfoSections.tsx` (data from `categoryInfo.<category>`).
 - **CTA:** `MobileShowroomCta` (grey band) and the `primary.main` CTA bands (`HybridWoodCTA`, `OakCTA`).
@@ -58,7 +63,8 @@ Reuse these before you design anything new. A new visual pattern or a new look n
   each logo jumps to its card; `space-between` on desktop, centred wrap on phone). Groups: photo beside stacked cards. Paragraphs use `leadSx` (max 960 px).
 - Item cards `components/organisms/certificates/CertificateItemCard.tsx`: filled, **square corners** (`borderRadius.no`), no outline
   (white on grey band / `grey.50` on white band). Certificates show the official logo; technologies always show our primary-colour line icon (no brand badges as icons) and a render
-  on a light plate. Which media belongs to which id: `certificateMedia.ts`. Short text, then the long paragraphs, always visible (no read-more toggle).
+  on a light plate. Which media belongs to which id: `certificateMedia.ts`. Short text, then the long paragraphs. Desktop: always visible.
+  Phone: long text is hidden by CSS (still in the HTML) behind a "Прочети още / Read more" button (`components/molecules/disclosure/PhoneReadMore.tsx`).
 - **Cards and images use 0 radius** (`borderRadius.no`), also hero/group photos and renders. Part and group headings have no lead paragraph.
 - Link colours: "Official site" in normal text colour; internal links ("Find it at" categories) in primary.
 - "How the floor is built": `FloorStructures.section.tsx`. All 8 product lines render on the server; `StructureTabs.tsx` (the only

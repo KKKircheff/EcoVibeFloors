@@ -15,6 +15,7 @@ import { ProductJsonLd } from '@/components/atoms/seo/ProductJsonLd';
 import OriginBadge from '@/components/atoms/badges/OriginBadge';
 import { resolveOrigin } from '@/lib/products/origin';
 import { isParquetPattern, isParquetSource } from '@/lib/products/catalogue';
+import { localizeSpecValue } from '@/lib/products/specValueText';
 import { CatalogueProductDetail } from '@/components/organisms/product-detail/CatalogueProductDetail';
 import { buildCatalogueProductMetadata } from '@/lib/products/catalogueProductMetadata';
 import { routing } from '@/i18n/routing';
@@ -213,7 +214,7 @@ export default async function OakProductPage({ params }: ProductPageProps) {
             });
         }
         if (specs.installation.vGroove) {
-            installationSpecs.push({ label: tProducts('vGroove'), value: specs.installation.vGroove });
+            installationSpecs.push({ label: tProducts('vGroove'), value: localizeSpecValue(specs.installation.vGroove, tProducts) });
         }
         if (specs.installation.coveragePerPack) {
             installationSpecs.push({ label: tProducts('coveragePerPack'), value: specs.installation.coveragePerPack });

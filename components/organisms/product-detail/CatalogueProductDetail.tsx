@@ -20,6 +20,7 @@ import { ProductInfoRow } from '@/components/atoms/typography/ProductInfoRow';
 import { getPriceUnit, type Product } from '@/types/products';
 import { getStorageUrl } from '@/lib/utils/getStorageUrl';
 import { buildSpecCategories } from './catalogueSpecCategories';
+import { localizeSpecValue } from '@/lib/products/specValueText';
 import { productCertificates, productTechnologies } from '@/lib/products/certificates';
 import { CertLinkedText } from '@/components/atoms/typography/CertLinkedText';
 import { CertificatesBlock, visibleCertIds } from '@/components/organisms/certificates/CertificatesBlock';
@@ -82,7 +83,11 @@ export async function CatalogueProductDetail({
     const { certIds, techIds } = await visibleCertIds(certs, techs);
     const linkIds = [...certIds, ...techIds];
 
-    const specCategories = buildSpecCategories(product, (key) => tProducts(key as 'price'));
+    const specCategories = buildSpecCategories(
+        product,
+        (key) => tProducts(key as 'price'),
+        (raw) => localizeSpecValue(raw, tProducts)
+    );
     const canonicalUrl = `https://ecovibefloors.com/${locale}/${routeCollection}/${pattern}/${slug}`;
 
     const dim = product.specifications?.dimensions ?? product.dimensions;

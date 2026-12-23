@@ -1,8 +1,9 @@
 import 'server-only';
-import { Grid, Stack, Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/navigation';
+import { PhoneSlider } from '@/components/atoms/layout/PhoneSlider';
 import { BlogTitle } from '@/components/atoms/typography/BlogTitle';
 import { CERT_BLOCK_ID } from '@/components/atoms/typography/CertLinkedText';
 import { certificateIcon } from '@/components/organisms/certificates/certificateIcons';
@@ -50,9 +51,13 @@ export async function CertificatesBlock({ certificateIds, technologyIds }: Certi
                 <Typography variant="h6" fontWeight={500} component="h3">
                     {label}
                 </Typography>
-                <Grid container spacing={3}>
-                    {ids.map((id) => (
-                        <Grid key={id} size={{ xs: 12, sm: 6, md: 4 }}>
+                <PhoneSlider
+                    ariaLabel={label}
+                    columns={{ md: 3 }}
+                    gap={{ xs: 3, md: 3 }}
+                    items={ids.map((id) => ({
+                        key: id,
+                        node: (
                             <Stack direction="row" spacing={2}>
                                 <Typography component="div" color="primary.500" sx={{ flexShrink: 0 }}>
                                     {certificateIcon(id, 40)}
@@ -73,9 +78,9 @@ export async function CertificatesBlock({ certificateIds, technologyIds }: Certi
                                     </Link>
                                 </Stack>
                             </Stack>
-                        </Grid>
-                    ))}
-                </Grid>
+                        ),
+                    }))}
+                />
             </Stack>
         );
 

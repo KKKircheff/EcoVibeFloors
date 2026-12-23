@@ -6,6 +6,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { LogoImage } from '@/components/atoms/media/LogoImage';
 import { BlogContent } from '@/components/atoms/typography/BlogContent';
+import { PhoneReadMore } from '@/components/molecules/disclosure/PhoneReadMore';
 import { certificateIcon } from '@/components/organisms/certificates/certificateIcons';
 import { certScrollMargin } from '@/components/organisms/certificates/CertificatesBlock';
 import type { CertificateMedia } from '@/components/organisms/certificates/certificateMedia';
@@ -93,11 +94,17 @@ export async function CertificateItemCard({ id, namespace, band, usage, media }:
                 )}
 
                 {paragraphs.length > 0 && (
-                    <Stack spacing={2} alignItems="stretch" sx={{ width: '100%', textAlign: 'left', mt: 3 }}>
-                        {paragraphs.map((text, i) => (
-                            <BlogContent key={i}>{text}</BlogContent>
-                        ))}
-                    </Stack>
+                    // Phones: short text + "Read more". The long text stays in the HTML (hidden by CSS) for search engines.
+                    <PhoneReadMore
+                        moreLabel={t('certificatesPage.labels.readMore')}
+                        lessLabel={t('certificatesPage.labels.readLess')}
+                    >
+                        <Stack spacing={2} alignItems="stretch" sx={{ width: '100%', textAlign: 'left', mt: 3 }}>
+                            {paragraphs.map((text, i) => (
+                                <BlogContent key={i}>{text}</BlogContent>
+                            ))}
+                        </Stack>
+                    </PhoneReadMore>
                 )}
 
                 {(officialUrl || foundIn.length > 0) && (

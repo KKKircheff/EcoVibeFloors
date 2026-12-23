@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Chip, Stack, Typography } from '@mui/material';
 
 interface ProductInfoRowProps {
@@ -27,12 +28,24 @@ export function ProductInfoRow({ labels, variant = 'text' }: ProductInfoRowProps
         );
     }
 
+    // Phone: one left-aligned row joined by "·" (fewer rows on a small card). md up: as before.
     return (
-        <Stack direction={{ xs: 'column', md: 'row' }} alignItems="center" justifyContent="space-between" columnGap={3}>
-            {labels.map((label) => (
-                <Typography key={label} variant="subtitle1">
-                    {label}
-                </Typography>
+        <Stack
+            direction="row"
+            flexWrap={{ xs: 'wrap', md: 'nowrap' }}
+            alignItems={{ xs: 'baseline', md: 'center' }}
+            justifyContent={{ xs: 'flex-start', md: 'space-between' }}
+            columnGap={{ xs: 0.75, md: 3 }}
+        >
+            {labels.map((label, i) => (
+                <Fragment key={label}>
+                    {i > 0 && (
+                        <Typography component="span" variant="subtitle1" aria-hidden sx={{ display: { xs: 'inline', md: 'none' } }}>
+                            ·
+                        </Typography>
+                    )}
+                    <Typography variant="subtitle1">{label}</Typography>
+                </Fragment>
             ))}
         </Stack>
     );

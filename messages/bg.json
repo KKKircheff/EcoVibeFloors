@@ -466,6 +466,17 @@
       "mm": "мм"
     },
     "specValues": {
+      "text": {
+        "years": "{count} {count, plural, one {година} other {години}}",
+        "lifetime": "Доживотна",
+        "4-sided-micro-bevel": "Четиристранна микрофаска",
+        "4-sided-v-groove": "Четиристранна V-фуга",
+        "4-sided-v-bevel": "Четиристранна V-фаска",
+        "4-sided-round-bevel": "Четиристранна заоблена фаска",
+        "bevelled": "Скосени ръбове",
+        "no-joint-0-mm": "Без фуга (0 мм)",
+        "2-sides": "Двустранна фаска"
+      },
       "appearance": {
         "color": {
           "natural-oak": "Естествен дъб",
@@ -2367,6 +2378,9 @@
       "contact": "Пишете ни"
     }
   },
+  "phoneSlider": {
+    "label": "Плъзнете настрани, за да видите още"
+  },
   "filters": {
     "title": "Филтри",
     "allProducts": "Всички продукти",
@@ -2724,7 +2738,9 @@
     "labels": {
       "whereToFind": "Ще го намерите при",
       "officialSite": "Официален сайт",
-      "issuer": "Издател"
+      "issuer": "Издател",
+      "readMore": "Прочети още",
+      "readLess": "Скрий"
     },
     "structures": {
       "section": {

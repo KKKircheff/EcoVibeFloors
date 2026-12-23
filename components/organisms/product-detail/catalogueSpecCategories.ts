@@ -8,7 +8,7 @@ type SpecRow = { label: string; value: string };
  * Builds the spec blocks of a Ter Hürne product page.
  * Only fixed blocks with our translated labels. Raw supplier fields (specifications.general) are not shown.
  */
-export function buildSpecCategories(product: Product, t: Translate): SpecCategory[] {
+export function buildSpecCategories(product: Product, t: Translate, localize: (raw: string) => string): SpecCategory[] {
     const specs = product.specifications;
     const categories: SpecCategory[] = [];
 
@@ -25,7 +25,7 @@ export function buildSpecCategories(product: Product, t: Translate): SpecCategor
         installRows.push({ label: t('clickSystem'), value: String(specs.installation.clickSystem) });
     }
     if (specs?.installation?.vGroove) {
-        installRows.push({ label: t('vGroove'), value: String(specs.installation.vGroove) });
+        installRows.push({ label: t('vGroove'), value: localize(String(specs.installation.vGroove)) });
     }
     if (specs?.installation?.coveragePerPack) {
         installRows.push({ label: t('coveragePerPack'), value: String(specs.installation.coveragePerPack) });
@@ -56,8 +56,8 @@ export function buildSpecCategories(product: Product, t: Translate): SpecCategor
     const warranty = cert?.warranty;
     if (warranty && typeof warranty === 'object' && (warranty.residential || warranty.commercial)) {
         const parts = [
-            warranty.residential ? `${warranty.residential} (${t('residential')})` : '',
-            warranty.commercial ? `${warranty.commercial} (${t('commercial')})` : '',
+            warranty.residential ? `${localize(String(warranty.residential))} (${t('residential')})` : '',
+            warranty.commercial ? `${localize(String(warranty.commercial))} (${t('commercial')})` : '',
         ].filter(Boolean);
         performanceRows.push({ label: t('warranty'), value: parts.join(', ') });
     }
