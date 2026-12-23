@@ -25,6 +25,8 @@ interface SampleBasketContextType {
     clearBasket: () => void;
     isInBasket: (sku: string) => boolean;
     itemCount: number;
+    // False until the saved basket was read from localStorage, so a page can show a skeleton instead of "empty".
+    isLoaded: boolean;
 }
 
 const SampleBasketContext = createContext<SampleBasketContextType | undefined>(undefined);
@@ -93,6 +95,7 @@ export function SampleBasketProvider({ children }: { children: ReactNode }) {
         clearBasket,
         isInBasket,
         itemCount: items.length,
+        isLoaded: isHydrated,
     };
 
     return <SampleBasketContext.Provider value={value}>{children}</SampleBasketContext.Provider>;

@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { Stack, Typography, Box, CardContent, Card } from '@mui/material';
 import { useRouter } from '@/i18n/navigation';
 import { borderRadius } from '@/lib/styles/borderRadius';
-import { ProductCollectionCardSkeleton } from '@/components/atoms/feedback/ProductCollectionCardSkeleton';
 
 export interface ProductCollectionCardProps {
     title: string;
@@ -28,15 +27,10 @@ export function ProductCollectionCard({
     const router = useRouter();
 
     const [isHovered, setIsHovered] = useState(false);
-    const [isLoading, setIsLoading] = useState(true);
     const [hoverImageLoaded, setHoverImageLoaded] = useState(false);
 
     const handleClick = () => {
         router.push(navigationUrl);
-    };
-
-    const handleMainImageLoad = () => {
-        setIsLoading(false);
     };
 
     const handleHoverImageLoad = () => {
@@ -49,24 +43,7 @@ export function ProductCollectionCard({
 
     return (
         <Box sx={{ position: 'relative', height: '100%' }}>
-            {/* Skeleton overlay */}
-            <Box
-                sx={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    zIndex: isLoading ? 2 : -1,
-                    opacity: isLoading ? 1 : 0,
-                    transition: 'opacity 0.3s ease-in-out',
-                    pointerEvents: isLoading ? 'auto' : 'none',
-                }}
-            >
-                <ProductCollectionCardSkeleton />
-            </Box>
-
-            {/* Actual card content */}
+            {/* Always visible: text must be in the server HTML. The grey box below shows until the photo paints. */}
             <Card
                 onClick={handleClick}
                 onMouseEnter={handleMouseEnter}
@@ -75,7 +52,6 @@ export function ProductCollectionCard({
                     cursor: 'pointer',
                     transition: 'transform 0.2s, box-shadow 0.2s',
                     height: '100%',
-                    opacity: isLoading ? 0 : 1,
                     borderRadius: borderRadius.md,
                     '&:hover': {
                         transform: 'scale(102%)',
@@ -88,7 +64,8 @@ export function ProductCollectionCard({
                         position: 'relative',
                         width: '100%',
                         paddingBottom: '66.67%', // 3:2 aspect ratio
-                        overflow: 'hidden'
+                        overflow: 'hidden',
+                        bgcolor: 'grey.200',
                     }}
                 >
                     <Image
@@ -97,7 +74,6 @@ export function ProductCollectionCard({
                         fill
                         sizes="(max-width: 900px) 100vw, 50vw"
                         loading="lazy"
-                        onLoad={handleMainImageLoad}
                         style={{
                             objectFit: 'cover',
                             opacity: isHovered && hoverImageLoaded ? 0 : 1,

@@ -23,7 +23,7 @@ interface AuthMenuProps {
 export function AuthMenu({ isScrolled, onNavigate }: AuthMenuProps) {
     const t = useTranslations('auth');
     const router = useRouter();
-    const { user, isAuthenticated, signOut } = useAuth();
+    const { user, isAuthenticated, loading, signOut } = useAuth();
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
     const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
@@ -49,9 +49,13 @@ export function AuthMenu({ isScrolled, onNavigate }: AuthMenuProps) {
         return (
             <Typography
                 variant="subtitle2"
-                onClick={handleSignInClick}
+                onClick={loading ? undefined : handleSignInClick}
+                // While the login check runs the text keeps its place but stays invisible, so a logged-in
+                // person never sees "sign in" flash and the navbar does not shift.
+                aria-hidden={loading || undefined}
                 alignSelf={'center'}
                 sx={{
+                    visibility: loading ? 'hidden' : 'visible',
                     color: isScrolled ? 'text.primary' : 'white',
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',

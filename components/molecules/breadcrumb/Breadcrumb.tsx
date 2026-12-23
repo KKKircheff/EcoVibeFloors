@@ -28,7 +28,7 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
                 aria-label="breadcrumb"
                 sx={{
                     '& .MuiBreadcrumbs-separator': {
-                        mx: 1,
+                        mx: { xs: 0.75, sm: 1 },
                     },
                 }}
             >
@@ -42,6 +42,8 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
                                 color="info.500"
                                 fontWeight={500}
                                 variant='body1'
+                                // Same size as the links. On phones the larger text broke into 2 lines until the web font loaded.
+                                fontSize={{ xs: '0.875rem', sm: '1rem' }}
                             >
                                 {item.label}
                             </Typography>

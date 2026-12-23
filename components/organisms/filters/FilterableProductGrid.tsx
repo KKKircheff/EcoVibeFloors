@@ -40,6 +40,8 @@ const MAX_LIMIT = 5000;
 // page restores that exact entry, a fresh visit by link has none (so it starts at 24), and a filter click makes a new entry.
 // It is only used when the stored filter query equals the current one.
 function readLimit(query: string): number {
+    // The same component is also rendered on the server (as the Suspense fallback), where there is no history.
+    if (typeof window === 'undefined') return PAGE_SIZE;
     const stored = window.history.state?.filterLimit as { query?: string; limit?: number } | undefined;
     const limit = stored?.limit;
     return stored?.query === query && Number.isInteger(limit) && limit! >= PAGE_SIZE && limit! <= MAX_LIMIT
@@ -52,14 +54,30 @@ function writeLimit(query: string, limit: number) {
     window.history.replaceState({ ...window.history.state, filterLimit: { query, limit } }, '');
 }
 
-// The page is static. The filter choice lives in the URL query and is read here in the browser,
+interface GridViewProps extends FilterableProductGridProps {
+    searchParams: { get(name: string): string | null };
+}
+
+// The page is static. The filter choice lives in the URL query and is read in the browser (useSearchParams),
 // so a link keeps the filters and the back button undoes a click. No server request per click.
-export function FilterableProductGrid({ category, items, showPriceUnit }: FilterableProductGridProps) {
+export function FilterableProductGrid(props: FilterableProductGridProps) {
+    return <GridView {...props} searchParams={useSearchParams()} />;
+}
+
+const NO_FILTERS = new URLSearchParams();
+
+// Suspense fallback of the page above. useSearchParams cannot run on the server of a static page, so this is the
+// same view with no filter chosen: count line, filter column and the first 24 cards. The server HTML therefore
+// has the layout of the loaded list, and nothing jumps when the browser takes over.
+export function FilterableProductGridFallback(props: FilterableProductGridProps) {
+    return <GridView {...props} searchParams={NO_FILTERS} />;
+}
+
+function GridView({ category, items, showPriceUnit, searchParams }: GridViewProps) {
     const t = useTranslations('filters');
     // Labels come from message paths built at run time, so the typed translator is widened on purpose.
     const translate = useTranslations() as unknown as Translate;
     const locale = useLocale();
-    const searchParams = useSearchParams();
     const [drawerOpen, setDrawerOpen] = useState(false);
 
     const keys = CATEGORY_FILTERS[category];

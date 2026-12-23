@@ -38,7 +38,6 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<FirebaseUser | null>(null);
     const [loading, setLoading] = useState(true);
-    const [isHydrated, setIsHydrated] = useState(false);
     const router = useRouter();
 
     // Subscribe to auth state changes
@@ -46,7 +45,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const unsubscribe = onAuthStateChangedListener((firebaseUser) => {
             setUser(firebaseUser);
             setLoading(false);
-            setIsHydrated(true);
         });
 
         // Cleanup subscription on unmount
@@ -132,11 +130,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         signOut,
     };
 
-    // Don't render children until hydrated to avoid SSR mismatch
-    if (!isHydrated) {
-        return null;
-    }
-
+    // Children always render, so the server HTML holds the page. Server and first browser render both see
+    // user=null + loading=true (no mismatch). Only the login parts (price, profile) wait on `loading`.
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

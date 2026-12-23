@@ -38,7 +38,8 @@ const SideDrawer = ({
     const router = useRouter();
     const { user } = useAuth();
     const showAdminLink = isAdminEmail(user?.email);
-    const [viewportHeight, setViewportHeight] = React.useState(typeof window !== 'undefined' ? window.innerHeight : 800);
+    // Fixed start value: server and first browser render must match. The effect below sets the real height on mount.
+    const [viewportHeight, setViewportHeight] = React.useState(800);
 
     const navigateToBasket = () => {
         setIsDrawerOpen(false);
@@ -49,6 +50,7 @@ const SideDrawer = ({
         if (typeof window === 'undefined') return;
 
         const updateHeight = () => setViewportHeight(window.innerHeight);
+        updateHeight();
         window.addEventListener('resize', updateHeight);
         return () => window.removeEventListener('resize', updateHeight);
     }, []);

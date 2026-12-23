@@ -6,7 +6,6 @@ import { useLocale, useTranslations } from 'next-intl';
 import { CardProduct, getPriceUnit } from '@/types/products';
 import { useRouter } from '@/i18n/navigation';
 import { borderRadius } from '@/lib/styles/borderRadius';
-import { ProductCardSkeleton } from '@/components/atoms/feedback/ProductCardSkeleton';
 import { getStorageUrl } from '@/lib/utils/getStorageUrl';
 import { toRouteCollection } from '@/lib/products/catalogue';
 import { AuthenticatedPrice } from '@/components/molecules/price/AuthenticatedPrice';
@@ -26,7 +25,6 @@ export function ProductCard({ product, showPriceUnit = false }: ProductCardProps
     const router = useRouter();
 
     const [isHovered, setIsHovered] = useState(false);
-    const [isLoading, setIsLoading] = useState(true);
     const [hoverImageLoaded, setHoverImageLoaded] = useState(false);
 
     const localizedContent = product.i18n[locale as keyof typeof product.i18n];
@@ -67,10 +65,6 @@ export function ProductCard({ product, showPriceUnit = false }: ProductCardProps
         router.push(`/${toRouteCollection(product.collection)}/${product.pattern}/${product.slug}`);
     };
 
-    const handleMainImageLoad = () => {
-        setIsLoading(false);
-    };
-
     const handleHoverImageLoad = () => {
         setHoverImageLoaded(true);
     };
@@ -88,24 +82,7 @@ export function ProductCard({ product, showPriceUnit = false }: ProductCardProps
     };
     return (
         <Box sx={{ position: 'relative', height: '100%' }}>
-            {/* Skeleton overlay */}
-            <Box
-                sx={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    zIndex: isLoading ? 2 : -1,
-                    opacity: isLoading ? 1 : 0,
-                    transition: 'opacity 0.3s ease-in-out',
-                    pointerEvents: isLoading ? 'auto' : 'none',
-                }}
-            >
-                <ProductCardSkeleton />
-            </Box>
-
-            {/* Actual card content */}
+            {/* Always visible: text must be in the server HTML. The grey box below shows until the photo paints. */}
             <Stack
                 onClick={handleClick}
                 onMouseEnter={handleMouseEnter}
@@ -115,7 +92,6 @@ export function ProductCard({ product, showPriceUnit = false }: ProductCardProps
                     cursor: 'pointer',
                     transition: 'transform 0.2s',
                     height: '100%',
-                    opacity: isLoading ? 0 : 1,
                     '&:hover': {
                         transform: 'scale(102%)',
                     },
@@ -123,7 +99,7 @@ export function ProductCard({ product, showPriceUnit = false }: ProductCardProps
             >
                 <Box
                     borderRadius={borderRadius.sm}
-                    sx={{ position: 'relative', width: '100%', paddingBottom: '120%' }}>
+                    sx={{ position: 'relative', width: '100%', paddingBottom: '120%', bgcolor: 'grey.200' }}>
                     <OriginBadge
                         origin={resolveOrigin(product)}
                         sx={{ position: 'absolute', top: 8, left: 8, zIndex: 1 }}
@@ -134,7 +110,6 @@ export function ProductCard({ product, showPriceUnit = false }: ProductCardProps
                         fill
                         loading="lazy"
                         sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        onLoad={handleMainImageLoad}
                         style={{
                             borderRadius: borderRadius.md,
                             objectFit: 'cover',

@@ -8,7 +8,6 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { useRouter } from '@/i18n/navigation';
 import PrimaryActionButton from '@/components/atoms/buttons/PrimaryActionButton';
 import { borderRadius } from '@/lib/styles/borderRadius';
-import { CollectionCardSkeleton } from '@/components/atoms/feedback/CollectionCardSkeleton';
 
 export interface CollectionCardProps {
     collectionId: CollectionType;
@@ -31,7 +30,6 @@ export function CollectionCard({
     const router = useRouter();
 
     const [isHovered, setIsHovered] = useState(false);
-    const [isLoading, setIsLoading] = useState(true);
     const [hoverImageLoaded, setHoverImageLoaded] = useState(false);
 
     // Default placeholder image if none provided
@@ -40,10 +38,6 @@ export function CollectionCard({
 
     const handleExploreClick = () => {
         router.push(`/${collectionId}`);
-    };
-
-    const handleMainImageLoad = () => {
-        setIsLoading(false);
     };
 
     const handleHoverImageLoad = () => {
@@ -56,24 +50,7 @@ export function CollectionCard({
 
     return (
         <Box sx={{ position: 'relative', height: '100%' }}>
-            {/* Skeleton overlay */}
-            <Box
-                sx={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    zIndex: isLoading ? 2 : -1,
-                    opacity: isLoading ? 1 : 0,
-                    transition: 'opacity 0.3s ease-in-out',
-                    pointerEvents: isLoading ? 'auto' : 'none',
-                }}
-            >
-                <CollectionCardSkeleton />
-            </Box>
-
-            {/* Actual card content */}
+            {/* Always visible: text must be in the server HTML. The grey box below shows until the photo paints. */}
             <Card
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={() => setIsHovered(false)}
@@ -84,7 +61,6 @@ export function CollectionCard({
                     height: '100%',
                     display: 'flex',
                     flexDirection: 'column',
-                    opacity: isLoading ? 0 : 1,
                     borderRadius: borderRadius.md,
                     '&:hover': {
                         transform: 'scale(102%)',
@@ -96,7 +72,8 @@ export function CollectionCard({
                         position: 'relative',
                         width: '100%',
                         paddingBottom: '75%',
-                        overflow: 'hidden'
+                        overflow: 'hidden',
+                        bgcolor: 'grey.200',
                     }}
                 >
                     <Image
@@ -105,7 +82,6 @@ export function CollectionCard({
                         fill
                         sizes="(max-width: 1200px) 100vw, (max-width: 1920px) 50vw, 960px"
                         loading="lazy"
-                        onLoad={handleMainImageLoad}
                         style={{
                             objectFit: 'cover',
                             opacity: isHovered && hoverImageLoaded ? 0 : 1,

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, Card, CardContent, CircularProgress, Stack, TextField, Typography } from '@mui/material';
+import { Button, Card, CardContent, CircularProgress, Skeleton, Stack, TextField, Typography } from '@mui/material';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import { useAuth } from '@/lib/contexts/AuthContext';
 import { subscribeToNewsletter } from '@/app/[locale]/blog/actions';
@@ -113,7 +113,10 @@ export function NewsletterCard({
                             slotProps={{ htmlInput: { maxLength: MAX_EMAIL_LENGTH } }}
                             sx={{ '& .MuiOutlinedInput-root': { bgcolor: 'white', borderRadius: 1 } }}
                         />
-                    ) : null}
+                    ) : (
+                        // Same height as the email field (small TextField), so the card does not grow when the check ends.
+                        <Skeleton variant="rounded" height={40} sx={{ borderRadius: 1 }} />
+                    )}
                     <Button
                         variant="contained"
                         color="primary"

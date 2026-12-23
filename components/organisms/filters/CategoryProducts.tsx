@@ -2,8 +2,7 @@ import { Suspense } from 'react';
 import { Stack, Typography } from '@mui/material';
 import { getTranslations } from 'next-intl/server';
 
-import { ProductGrid } from '@/components/organisms/grids/ProductGrid';
-import { FilterableProductGrid } from '@/components/organisms/filters/FilterableProductGrid';
+import { FilterableProductGrid, FilterableProductGridFallback } from '@/components/organisms/filters/FilterableProductGrid';
 import { buildFilterItems, type FilterCategory } from '@/lib/products/filters';
 import type { Product } from '@/types/products';
 
@@ -27,10 +26,10 @@ export async function CategoryProducts({ category, products, showPriceUnit, show
                     {t('allProducts')}
                 </Typography>
             )}
-            {/* useSearchParams needs a Suspense boundary on a static page. The fallback is the full list,
-                so crawlers and slow phones still get every product in the HTML. */}
+            {/* useSearchParams needs a Suspense boundary on a static page. The fallback has the same layout as the
+                loaded list (filter column, count, first 24 cards), so the HTML is complete and nothing jumps. */}
             <Suspense
-                fallback={<ProductGrid products={items.map((i) => i.product)} showPriceUnit={showPriceUnit} />}
+                fallback={<FilterableProductGridFallback category={category} items={items} showPriceUnit={showPriceUnit} />}
             >
                 <FilterableProductGrid category={category} items={items} showPriceUnit={showPriceUnit} />
             </Suspense>

@@ -1,6 +1,6 @@
 'use client';
 
-import { Stack, Typography, Button, Divider, Box } from '@mui/material';
+import { Stack, Typography, Button, Divider, Box, Skeleton } from '@mui/material';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslations } from 'next-intl';
@@ -31,7 +31,7 @@ export default function SampleBasketContent() {
     const tErrors = useTranslations('errors.contact');
     const tPatterns = useTranslations('patterns');
 
-    const { items, removeItem, clearBasket, itemCount } = useSampleBasket();
+    const { items, removeItem, clearBasket, itemCount, isLoaded } = useSampleBasket();
     const { showToast } = useToast();
     const router = useRouter();
     const [isLoading, setIsLoading] = useState(false);
@@ -139,6 +139,25 @@ export default function SampleBasketContent() {
             showToast(tErrors('submission.error'), 'error');
         }
     };
+
+    // The basket lives in localStorage, so the server cannot know it. Until it is read, show the page's shape
+    // instead of "empty", otherwise a person with items sees the empty message flash first.
+    if (!isLoaded) {
+        return (
+            // minHeight = the height of the empty state (the common case), measured at 798 px desktop / 830 px phone,
+            // so the page does not jump when the basket turns out to be empty.
+            <Stack spacing={6} aria-busy="true" sx={{ minHeight: { xs: 830, md: 798 } }}>
+                <Stack spacing={2}>
+                    <Skeleton variant="text" width="40%" height={48} />
+                    <Skeleton variant="text" width="60%" height={28} />
+                </Stack>
+                <Stack spacing={2}>
+                    <Skeleton variant="rounded" height={96} />
+                    <Skeleton variant="rounded" height={96} />
+                </Stack>
+            </Stack>
+        );
+    }
 
     // Empty basket state
     if (itemCount === 0) {

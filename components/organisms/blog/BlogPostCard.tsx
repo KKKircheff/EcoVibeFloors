@@ -25,7 +25,9 @@ function formatDate(timestamp: unknown, locale: string): string {
         ? (timestamp as { toDate: () => Date }).toDate()
         : new Date(timestamp as string);
 
+    // Fixed time zone: the server runs in UTC, the visitor does not. Without it the date can differ by a day and break hydration.
     return date.toLocaleDateString(locale === 'bg' ? 'bg-BG' : 'en-GB', {
+        timeZone: 'Europe/Sofia',
         year: 'numeric',
         month: 'long',
         day: 'numeric',
@@ -35,7 +37,6 @@ function formatDate(timestamp: unknown, locale: string): string {
 export function BlogPostCard({ post, locale }: BlogPostCardProps) {
     const router = useRouter();
     const [isHovered, setIsHovered] = useState(false);
-    const [imageLoaded, setImageLoaded] = useState(false);
 
     const translation = post.translations[locale];
     if (!translation) return null;
@@ -83,12 +84,10 @@ export function BlogPostCard({ post, locale }: BlogPostCardProps) {
                     fill
                     sizes="(max-width: 900px) 100vw, 42vw"
                     loading="lazy"
-                    onLoad={() => setImageLoaded(true)}
                     style={{
                         objectFit: 'cover',
                         transition: 'transform 0.3s ease-in-out',
                         transform: isHovered ? 'scale(105%)' : 'scale(100%)',
-                        opacity: imageLoaded ? 1 : 0,
                     }}
                 />
                 {/* Gradient for badge readability */}
