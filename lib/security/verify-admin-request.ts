@@ -26,7 +26,8 @@ export async function verifyAdminRequest(idToken: unknown): Promise<AdminCheck> 
 
     try {
         const decoded = await getAuth().verifyIdToken(idToken);
-        if (!isAdminEmail(decoded.email)) return { ok: false, error: 'forbidden' };
+        // An unverified email proves nothing: anyone can sign up with somebody else's address.
+        if (!decoded.email_verified || !isAdminEmail(decoded.email)) return { ok: false, error: 'forbidden' };
         // Same gate as AdminGuard: the Firestore role is the real source of truth.
         const user = await adminDb.collection('users').doc(decoded.uid).get();
         if (user.data()?.role !== 'admin') return { ok: false, error: 'forbidden' };
