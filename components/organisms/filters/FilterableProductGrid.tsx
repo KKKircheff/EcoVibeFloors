@@ -180,7 +180,8 @@ export function FilterableProductGrid({ category, items, showPriceUnit }: Filter
 
             <Grid container spacing={{ xs: 2, md: 4 }}>
                 {hasFilters && (
-                    <Grid size={{ xs: 12, md: 3 }} sx={{ display: { xs: 'none', md: 'block' } }}>
+                    <Grid size={{ xs: 12, md: 'auto' }} sx={{ display: { xs: 'none', md: 'block' }, width: { md: 232 } }}>
+                        {/* Fixed width: a share of the row is too wide on large screens and breaks the labels on small ones. */}
                         {/* Sticky needs no scrolling parent: html/body use overflow-x: clip, which keeps it working. */}
                         <Box
                             sx={{
@@ -201,7 +202,7 @@ export function FilterableProductGrid({ category, items, showPriceUnit }: Filter
                         </Box>
                     </Grid>
                 )}
-                <Grid size={{ xs: 12, md: hasFilters ? 9 : 12 }}>
+                <Grid size={{ xs: 12, md: hasFilters ? 'grow' : 12 }} sx={{ minWidth: 0 }}>
                     <Stack spacing={4}>
                         <ProductGrid
                             products={filtered.slice(0, limit)}
