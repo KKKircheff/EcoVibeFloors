@@ -39,8 +39,11 @@ This puts the whole Next.js site (pages, chat, server code) live on https://ecov
    npx tsx scripts/ter-hurne/publish-drafts.ts --write   # publish (needs the founder's yes)
    ```
    `--undo` hides the same products again.
-5. A new secret or env variable? See "Secrets" below. A new Firestore index? Deploy it first and wait until it is ready.
-6. The founder says yes to the deploy. Then push to GitHub, so `main` matches the live site.
+5. **New product photos?** Run `npm run images:light` (first `npm run images:light:dry`). The site shows ready 640 and
+   1200 px copies from Storage; without them a new photo is broken (404). Photos replaced under the same name: add
+   `-- --force --prefix=products/<folder>/`.
+6. A new secret or env variable? See "Secrets" below. A new Firestore index? Deploy it first and wait until it is ready.
+7. The founder says yes to the deploy. Then push to GitHub, so `main` matches the live site.
 
 Order matters: most pages are built once, during the deploy. **Change the data first, deploy second.** After a data change
 by script, deploy again to refresh the pages. (Edits in the admin panel refresh their own pages.)
@@ -61,6 +64,20 @@ Progress and logs: https://console.firebase.google.com/project/ecovibe-floors/ap
 
 Firebase console → App Hosting → `ecovibe-floors-backend` → Rollouts → pick the last good one → roll back.
 This brings back the old site code and pages. It does **not** bring back old data in Firestore.
+
+## Free limits (checked 2026-12-23)
+
+We are on the paid plan: above a limit the site keeps working and we pay for the extra use.
+
+| Service | Free | Then |
+|---|---|---|
+| Storage (`firebasestorage.app`, us-central1) | 5 GB stored, 100 GB downloads/month | about $0.02/GB stored, $0.12/GB downloaded |
+| App Hosting traffic | 10 GiB/month | $0.15–0.20/GiB |
+| Firestore | 50,000 reads/day, 20,000 writes/day | about $0.03 per 100,000 reads |
+
+- Photos come straight from Storage (`lib/images/imageLoader.ts`), not through the App Hosting optimizer: Storage has 10x more free traffic.
+- `next build` reads the product list once per build worker (`readBuildProducts` in `lib/firebase/admin-products.ts`). New page code
+  must use the functions in that file. A direct query in a page runs again for each of the 1200+ pages.
 
 ## Secrets
 

@@ -50,3 +50,4 @@ Buying prices go only to `product-costs`. Images are cached in `tmp/scraper/imag
 
 The scraper stops after 5 errors in a row. If the login expires, run `login` again, then `scrape`. Finished files stay.
 If the browser is missing: `npx playwright install chromium`.
+- After an image upload run `npm run images:light` (makes the 640 and 1200 px copies the site shows).

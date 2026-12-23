@@ -93,7 +93,7 @@ A plan for UI work lists the shared parts it reuses, the ones it extends and the
 - Never use `window.alert`, `window.confirm` or `window.prompt`. Use an MUI `Dialog`.
 - Lists and pages have loading (skeletons in the page's shape), empty and error states.
 - Check EN and BG (BG text is longer: no cut-off labels) and a phone width.
-- Product images: main = close view, hover = room photo (`displayImages`). Big photos use `quality={90}`; set `sizes` to the real rendered width.
+- Product images: main = close view, hover = room photo (`displayImages`). Set `sizes` to the real rendered width. After an upload of new photos run `npm run images:light` (see `docs/claude/ui-patterns.md`, Images).
 
 ## Key Rules
 

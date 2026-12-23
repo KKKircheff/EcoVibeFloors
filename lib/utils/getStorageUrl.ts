@@ -1,4 +1,5 @@
 import { FIREBASE_STORAGE_BUCKET } from '@/lib/firebase';
+import { lightCopyUrl } from '@/lib/images/lightCopies';
 import { toStorageCollection } from '@/lib/utils/storageCollection';
 
 /**
@@ -47,9 +48,8 @@ export function getStorageUrl(
 
 /**
  * Link previews (Facebook, Viber, WhatsApp) and Google read og:image as-is. Storage originals can be 2 MB,
- * so send them through the Next.js optimizer at 1200 px (the usual preview size) instead.
+ * so send the ready 1200 px copy (the usual preview size) instead.
  */
 export function shareImageUrl(storageUrl: string): string {
-    const base = process.env.NEXT_PUBLIC_BASE_URL || 'https://ecovibefloors.com';
-    return `${base}/_next/image?url=${encodeURIComponent(storageUrl)}&w=1200&q=80`;
+    return lightCopyUrl(storageUrl, 1200);
 }

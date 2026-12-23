@@ -9,6 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "analyze": "ANALYZE=true npm run build",
+    "images:light": "npx tsx scripts/images/make-light-copies.ts",
+    "images:light:dry": "npx tsx scripts/images/make-light-copies.ts --dry-run",
     "seed": "npx tsx utils/seed-firestore.ts",
     "seed:dry": "npx tsx utils/seed-firestore.ts --dry-run",
     "chat:embed": "npx tsx utils/embedding-scripts/embed-knowledge.ts",

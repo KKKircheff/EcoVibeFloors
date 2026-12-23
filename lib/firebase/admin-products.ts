@@ -38,8 +38,32 @@ function isPublic(data: FirebaseFirestore.DocumentData): boolean {
     return isPublicStatus(data.metadata?.status, process.env);
 }
 
+async function readAllProducts(): Promise<Product[]> {
+    const snap = await adminDb.collection(COLLECTION).get();
+    return snap.docs
+        .filter((d) => isPublic(d.data()))
+        .map((d) => ({ ...serialize(d.data()), slug: d.id })) as Product[];
+}
+
+/**
+ * `next build` renders 1200+ pages, and most of them need the whole product list. Without sharing, one build costs
+ * more than half a million Firestore reads (free: 50,000 a day). So each build worker reads the list once and keeps it.
+ * Only during the build: a running server must see fresh data after an admin save (revalidatePath).
+ */
+const isBuild = process.env.NEXT_PHASE === 'phase-production-build';
+let buildProducts: Promise<Product[]> | null = null;
+
+function readBuildProducts(): Promise<Product[]> {
+    buildProducts ??= readAllProducts().catch((error) => {
+        buildProducts = null; // Next.js retries a failed page; the retry must read again.
+        throw error;
+    });
+    return buildProducts;
+}
+
 /** Fetch a single product by its slug (direct document ID lookup). */
 export async function getProductBySlug(slug: string): Promise<Product | null> {
+    if (isBuild) return (await readBuildProducts()).find((p) => p.slug === slug) ?? null;
     const snap = await adminDb.collection(COLLECTION).doc(slug).get();
     if (!snap.exists || !isPublic(snap.data()!)) return null;
     return { ...serialize(snap.data()!), slug: snap.id } as Product;
@@ -52,10 +76,8 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
 // React `cache` dedupes within one render, so sections that each need products
 // (counts, card images, sitemap) share a single Firestore read.
 export const getAllProducts = cache(async (): Promise<Product[]> => {
-    const snap = await adminDb.collection(COLLECTION).get();
-    return snap.docs
-        .filter((d) => isPublic(d.data()))
-        .map((d) => ({ ...serialize(d.data()), slug: d.id })) as Product[];
+    // A copy of the list, so a page that sorts it cannot change the order for the next page.
+    return isBuild ? [...(await readBuildProducts())] : readAllProducts();
 });
 
 /**
@@ -71,6 +93,10 @@ export async function getProductsByCollectionAndPattern(
     // /parquet also reads the old 'oak' docs (DIG) until they are moved. DIG first, as the page showed them before.
     const sources: readonly string[] =
         collection === 'parquet' ? PARQUET_SOURCE_COLLECTIONS : [collection];
+    if (isBuild) {
+        const all = await readBuildProducts();
+        return sources.flatMap((s) => all.filter((p) => p.collection === s && p.pattern === pattern));
+    }
     const results: Product[] = [];
     for (const source of sources) {
         const snap = await adminDb

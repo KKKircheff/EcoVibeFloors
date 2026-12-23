@@ -68,5 +68,7 @@ Reuse these before you design anything new. A new visual pattern or a new look n
 ## Images
 - **Layer picture:** the last gallery image of Ter Hürne floors (`lib/products/layerImage.ts` picks it). Files in
   `public/images/ter-hurne/layers/` are built by `node utils/layer-images/make-layer-images.cjs`; run it after a change of the layer names.
-- Main = close view, hover = room photo (`displayImages`). Big photos `quality={90}`; `sizes` = real rendered width.
+- Main = close view, hover = room photo (`displayImages`). `sizes` = real rendered width.
+- **Product photo sizes:** `next/image` picks a ready copy from Storage: 640, 1200 or the original (`lib/images/imageLoader.ts`).
+  `quality` has no effect. New photos need `npm run images:light`.
 - Ter Hürne photos only next to Ter Hürne products (partner agreement). DIG pages use DIG/own photos.

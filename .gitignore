@@ -52,6 +52,7 @@ next-env.d.ts
 # scripts (development only - Firebase upload utilities)
 /scripts/*
 !/scripts/ter-hurne/
+!/scripts/images/
 
 /tmp/
 

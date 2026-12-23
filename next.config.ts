@@ -10,17 +10,12 @@ const withBundleAnalyzer = bundleAnalyzer({
 const nextConfig: NextConfig = {
     allowedDevOrigins: ['127.0.0.1'],
     images: {
-        remotePatterns: [
-            {
-                protocol: 'https',
-                hostname: 'firebasestorage.googleapis.com',
-                pathname: '/v0/b/*/o/**',
-            },
-        ],
-        // 80 for cards (many small images, speed); 90 for the big product photo and zoom, where wood grain matters.
-        qualities: [80, 90],
-        // WebP only: AVIF smooths wood grain and fabric detail (founder compare, 2026-12-21).
-        formats: ['image/webp'],
+        // Light copies are ready in Storage (npm run images:light), so no server resizes photos at runtime.
+        loader: 'custom',
+        loaderFile: './lib/images/imageLoader.ts',
+        // 640 and 1200 = the light copies (LIGHT_WIDTHS), 2400 = the original.
+        deviceSizes: [640, 1200, 2400],
+        imageSizes: [],
     },
     modularizeImports: {
         '@mui/icons-material': {
