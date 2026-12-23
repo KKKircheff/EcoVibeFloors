@@ -253,25 +253,16 @@ export function FilterableProductGrid({ category, items, showPriceUnit }: Filter
                         {t('title')}
                     </Typography>
                     {panel}
-                    {/* Stays visible: the filter list is longer than the phone screen. */}
-                    <Stack
-                        direction="row"
-                        spacing={1}
-                        justifyContent="space-between"
-                        py={2}
-                        bgcolor="background.paper"
-                        sx={{ position: 'sticky', bottom: 0, zIndex: 1 }}
-                    >
-                        {activeCount > 0 ? (
-                            <Button variant="text" onClick={() => applySelection({})}>
-                                {t('clear')}
-                            </Button>
-                        ) : (
-                            <span />
-                        )}
-                        <PrimaryActionButton onClick={() => setDrawerOpen(false)}>
+                    {/* Stays visible: the filter list is longer than the phone screen. One button per row, so BG labels fit on one line. */}
+                    <Stack spacing={1} py={2} bgcolor="background.paper" sx={{ position: 'sticky', bottom: 0, zIndex: 1 }}>
+                        <PrimaryActionButton fullWidth onClick={() => setDrawerOpen(false)}>
                             {t('showResults', { count: filtered.length })}
                         </PrimaryActionButton>
+                        {activeCount > 0 && (
+                            <Button variant="text" fullWidth onClick={() => applySelection({})}>
+                                {t('clear')}
+                            </Button>
+                        )}
                     </Stack>
                 </Stack>
             </Drawer>
