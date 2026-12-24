@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
         // 640 and 1200 = the light copies (LIGHT_WIDTHS), 2400 = the original.
         deviceSizes: [640, 1200, 2400],
         imageSizes: [],
+        qualities: [75, 90],
     },
     modularizeImports: {
         '@mui/icons-material': {

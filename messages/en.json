@@ -2746,7 +2746,6 @@
     },
     "structures": {
       "section": {
-        "eyebrow": "TECHNICAL DETAILS",
         "title": "How the floor is built",
         "intro": "Each Ter Hürne range uses a distinct multilayer build. Here you can see layer by layer what sits beneath the surface and what it does in your home."
       },
@@ -2789,7 +2788,8 @@
             "PEFC and FSC (by model)",
             "Not for bathrooms or wet rooms"
           ],
-          "note": "Suitable for hot-water and electric underfloor heating (electric needs gentle warm-up and temperature control). Cooling systems require automatic dew-point control."
+          "note": "Suitable for hot-water and electric underfloor heating (electric needs gentle warm-up and temperature control). Cooling systems require automatic dew-point control.",
+          "short": "Parquet"
         },
         "hywood": {
           "name": "Hywood (hybrid wood)",
@@ -2844,7 +2844,8 @@
             "Underfloor heating (water and electric)",
             "VOC A+ and Blue Angel DE-UZ 176"
           ],
-          "note": "Electric surface heating requires gentle warm-up and automatic dew-point control. Heating systems with reverse-cycle cooling also require automatic dew-point regulation."
+          "note": "Electric surface heating requires gentle warm-up and automatic dew-point control. Heating systems with reverse-cycle cooling also require automatic dew-point regulation.",
+          "short": "Hywood"
         },
         "durecoSilent": {
           "name": "Dureco Silent (7 mm)",
@@ -2884,7 +2885,8 @@
             "30-year manufacturer warranty (home)",
             "VOC A+, PEFC and Blue Angel DE-UZ 176"
           ],
-          "note": "Suitable for hot-water and electric underfloor heating up to 27 °C; cooling systems require automatic dew-point control. Excluded from showers, saunas and rooms with floor drains."
+          "note": "Suitable for hot-water and electric underfloor heating up to 27 °C; cooling systems require automatic dew-point control. Excluded from showers, saunas and rooms with floor drains.",
+          "short": "Dureco Silent"
         },
         "durecoStrong": {
           "name": "Dureco Strong (12 mm)",
@@ -2924,7 +2926,8 @@
             "30-year manufacturer warranty (home)",
             "VOC A+, PEFC and Blue Angel DE-UZ 176"
           ],
-          "note": "Floating installation requires an underlay rated at least CS 150 kPa / CC 20 kPa. Underfloor heating up to 27 °C; cooling requires dew-point control. Excluded from showers and floor drains."
+          "note": "Floating installation requires an underlay rated at least CS 150 kPa / CC 20 kPa. Underfloor heating up to 27 °C; cooling requires dew-point control. Excluded from showers and floor drains.",
+          "short": "Dureco Strong"
         },
         "soyaPro": {
           "name": "Sōya Pro (2.5 mm)",
@@ -2959,7 +2962,8 @@
             "20-year manufacturer warranty (home)",
             "VOC A+ · phthalate-free · R10"
           ],
-          "note": "Underfloor heating up to 27 °C (hot water and controlled electric; cooling requires dew-point control). Excluded from showers, saunas and rooms with floor drains."
+          "note": "Underfloor heating up to 27 °C (hot water and controlled electric; cooling requires dew-point control). Excluded from showers, saunas and rooms with floor drains.",
+          "short": "Sōya Pro"
         },
         "soyaComfort": {
           "name": "Sōya Comfort SEAL (9.1 mm)",
@@ -3004,7 +3008,8 @@
             "Built-in cork: 20 dB reduction",
             "VOC A+ and PEFC · 20-yr warranty (home)"
           ],
-          "note": "Standing water must be wiped within 24 hours. Underfloor heating up to 27 °C; electric and cooling systems require appropriate control units."
+          "note": "Standing water must be wiped within 24 hours. Underfloor heating up to 27 °C; electric and cooling systems require appropriate control units.",
+          "short": "Sōya Comfort"
         },
         "soyaPerform": {
           "name": "Sōya Perform (6 mm)",
@@ -3054,7 +3059,8 @@
             "Built-in cork: 18 dB reduction",
             "VOC A+ · 20-yr warranty (home)"
           ],
-          "note": "Underfloor heating up to 27 °C; cooling systems require dew-point control. Excluded from showers, saunas and rooms with floor drains."
+          "note": "Underfloor heating up to 27 °C; cooling systems require dew-point control. Excluded from showers, saunas and rooms with floor drains.",
+          "short": "Sōya Perform"
         },
         "soyaSolid": {
           "name": "Sōya Solid (6 mm)",
@@ -3094,7 +3100,8 @@
             "Built-in IXPE: 15 dB reduction",
             "VOC A+ · 20-yr warranty (home)"
           ],
-          "note": "Underfloor heating up to 27 °C; cooling systems require dew-point control. Excluded from showers, saunas and rooms with floor drains."
+          "note": "Underfloor heating up to 27 °C; cooling systems require dew-point control. Excluded from showers, saunas and rooms with floor drains.",
+          "short": "Sōya Solid"
         }
       },
       "tabsLabel": "Floor ranges",
@@ -3103,7 +3110,9 @@
         "exceptEstateNoblesse": "except Estate & Noblesse collections",
         "onlyEstate": "Estate collection only",
         "onlyPlanks": "planks and extra-wide planks only"
-      }
+      },
+      "glanceTitle": "At a glance",
+      "marksTitle": "Certificates and marks"
     },
     "logos": {
       "emission-a-plus": "VOC A+ (French indoor air emissions label)",
@@ -3133,32 +3142,6 @@
       "hywood-badge-olio-protec": "Nature Protec OLIO",
       "hywood-badge-wood-powder": "Wood Powder",
       "hywood-badge-aqua-seal": "Aqua Seal"
-    },
-    "pictograms": {
-      "warranty-30-years-domestic": "30-year warranty, home use",
-      "warranty-20-years-domestic": "20-year warranty, home use",
-      "warranty-lifetime-domestic": "Lifetime warranty, home use",
-      "click-it-easy": "CLICKitEASY joint",
-      "click-it-easy-pro": "CLICKitEASY Pro joint",
-      "click-it-easy-hb": "CLICKitEASY HB joint for herringbone",
-      "lock-it-easy": "LOCKitEASY joint",
-      "tongue-and-groove-herringbone": "Tongue and groove for herringbone",
-      "underfloor-heating": "Suitable for underfloor heating",
-      "swell-protected": "Swell protected",
-      "robust": "Robust",
-      "water-resistant-48h": "Water resistant for 48 hours",
-      "smart-connect-pro-aqua": "SmartConnect Pro Aqua joint",
-      "usage-class-23": "Usage class 23",
-      "usage-class-32": "Usage class 32",
-      "usage-class-33": "Usage class 33",
-      "usage-class-34": "Usage class 34",
-      "usage-class-42": "Usage class 42",
-      "anti-static": "Anti-static",
-      "glue-down-optional": "Gluing is optional",
-      "glue-down": "Glue-down fitting",
-      "suitable-for-bathrooms": "Suitable for bathrooms",
-      "anti-slip-r10": "Anti-slip R10",
-      "quiet": "Quiet underfoot"
     }
   }
 }

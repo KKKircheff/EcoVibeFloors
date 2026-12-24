@@ -19,7 +19,7 @@ export async function CertLogoWall({ ids }: CertLogoWallProps) {
             flexWrap="wrap"
             alignItems="center"
             justifyContent={{ xs: 'center', md: 'space-between' }}
-            columnGap={{ xs: 4, md: 3 }}
+            columnGap={{ xs: 2, md: 3 }}
             rowGap={{ xs: 3, md: 4 }}
             sx={{ bgcolor: 'common.white', px: { xs: 3, md: 6 }, py: { xs: 3, md: 4 } }}
         >
@@ -41,7 +41,7 @@ export async function CertLogoWall({ ids }: CertLogoWallProps) {
                             '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main' },
                         }}
                     >
-                        <LogoImage src={logo} alt={t(`certificatesPage.logos.${logoKey}`)} height={72} />
+                        <LogoImage src={logo} alt={t(`certificatesPage.logos.${logoKey}`)} height={72} balanced />
                     </Box>
                 );
             })}

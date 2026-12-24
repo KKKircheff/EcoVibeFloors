@@ -36,7 +36,7 @@ Reuse these before you design anything new. A new visual pattern or a new look n
 - **Icon feature cards:** `components/organisms/cards/FeatureIconCard.tsx` in a 3-per-row grid (Hywood features).
 - **Phone slider:** `components/atoms/layout/PhoneSlider.tsx` — swipe row below `md`, plain grid from `md`. One card = full row width,
   snaps in the centre (`scroll-snap-stop: always`), so first, middle and last card all stop centred. The cards stay server HTML.
-  One item = no slider, no bar. Used for: category info icon features, certificates block on product pages, and on `/certificates` the layer points,
+  One item = no slider, no bar. Used for: category info icon features, certificates block on product pages, and on `/certificates` the
   technology intro cards and group cards. **Not** for type cards, home icon cards, product lists, home group blocks, FAQ.
   `#anchor` links scroll the slider sideways by themselves.
 - **Scroll bar:** `components/atoms/layout/ScrollBarRow.tsx` (client) — a scrolling row with our own bar under it: grey track, `primary.main` thumb, 8 px line in a 24 px touch area
@@ -55,6 +55,7 @@ Reuse these before you design anything new. A new visual pattern or a new look n
 - Info chips under the name: `ProductInfoRow variant="chips"` (same look as the DIG finish chip).
 - Certificates & technologies block: `components/organisms/certificates/CertificatesBlock.tsx`.
 - **Variant buttons** ("also available as"): `ProductVariantPicker` → `VariantGroup` → `VariantButton` (square, `primary.main` outline, current one filled, real links). One title and one row, nothing else.
+  Tab mode (`tab` on an option, `role="tablist"`, `layout="choice"`): same look, switches panels on the page (`/certificates` floor choice).
   Rules in `lib/products/variantOptions.ts`: LVT/SPC = other series in the same shape (install · mm); other categories = size or part. Never use plain link lists for variants.
 
 ## Articles
@@ -62,7 +63,7 @@ Reuse these before you design anything new. A new visual pattern or a new look n
   `components/layout/ArticleSidebarLayout`, `components/molecules/toc/TocCard` / `TocChipRow` (blog only).
 
 ## Certificates page (`/certificates`)
-- Band page, not an article. Only real Ter Hürne media (logos, layer renders, pictograms, chapter photos in
+- Band page, not an article. Only real Ter Hürne media (logos, layer renders, chapter photos in
   `public/images/ter-hurne/`; the file map is `components/organisms/certificates/thMedia.ts`). No generated illustrations.
 - Split hero (text + photo, two jump buttons), then a calm white **logo wall** of the 5 certificates (`CertLogoWall.section.tsx`,
   each logo jumps to its card; `space-between` on desktop, centred wrap on phone). Groups: photo beside stacked cards. Paragraphs use `leadSx` (max 960 px).
@@ -73,8 +74,9 @@ Reuse these before you design anything new. A new visual pattern or a new look n
 - **Cards and images use 0 radius** (`borderRadius.no`), also hero/group photos and renders. Part and group headings have no lead paragraph.
 - Link colours: "Official site" in normal text colour; internal links ("Find it at" categories) in primary.
 - "How the floor is built": `FloorStructures.section.tsx`. All 8 product lines render on the server; `StructureTabs.tsx` (the only
-  client part) only shows one. Pictograms and logos per line: `structureMedia.ts`.
-- Logo or pictogram at a fixed height: atom `components/atoms/media/LogoImage.tsx`.
+  client part) only shows one. Choice = `VariantGroup` in tab mode (all names visible). Order: render with number points + plain `ol`
+  of all layers (no slider), "At a glance" bullets (`properties`), even logo grid, note. Points and logos per line: `structureMedia.ts`.
+- Logo: atom `components/atoms/media/LogoImage.tsx`, fixed height. Logos of mixed shapes in one grid or row: `balanced` (equal area, so wide logos do not look bigger).
 
 ## Images
 - **Layer picture:** the last gallery image of Ter Hürne floors (`lib/products/layerImage.ts` picks it). Files in

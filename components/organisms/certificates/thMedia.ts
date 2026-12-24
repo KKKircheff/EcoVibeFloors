@@ -38,32 +38,7 @@ import renderSoyaPerform from '../../../public/images/ter-hurne/renders/soya-per
 import renderSoyaSolid from '../../../public/images/ter-hurne/renders/soya-solid.png';
 import renderAvataraPerform from '../../../public/images/ter-hurne/renders/avatara-perform.png';
 
-import warranty30 from '../../../public/images/ter-hurne/pictograms/warranty-30-years-domestic.png';
-import warranty20 from '../../../public/images/ter-hurne/pictograms/warranty-20-years-domestic.png';
-import warrantyLifetime from '../../../public/images/ter-hurne/pictograms/warranty-lifetime-domestic.png';
-import clickItEasy from '../../../public/images/ter-hurne/pictograms/click-it-easy.png';
-import clickItEasyPro from '../../../public/images/ter-hurne/pictograms/click-it-easy-pro.png';
-import clickItEasyHb from '../../../public/images/ter-hurne/pictograms/click-it-easy-hb.png';
-import lockItEasy from '../../../public/images/ter-hurne/pictograms/lock-it-easy.png';
-import herringbone from '../../../public/images/ter-hurne/pictograms/tongue-and-groove-herringbone.png';
-import underfloorHeating from '../../../public/images/ter-hurne/pictograms/underfloor-heating.png';
-import swellProtected from '../../../public/images/ter-hurne/pictograms/swell-protected.png';
-import robust from '../../../public/images/ter-hurne/pictograms/robust.png';
-import waterResistant48h from '../../../public/images/ter-hurne/pictograms/water-resistant-48h.png';
-import smartConnect from '../../../public/images/ter-hurne/pictograms/smart-connect-pro-aqua.png';
-import usage23 from '../../../public/images/ter-hurne/pictograms/usage-class-23.png';
-import usage32 from '../../../public/images/ter-hurne/pictograms/usage-class-32.png';
-import usage33 from '../../../public/images/ter-hurne/pictograms/usage-class-33.png';
-import usage34 from '../../../public/images/ter-hurne/pictograms/usage-class-34.png';
-import usage42 from '../../../public/images/ter-hurne/pictograms/usage-class-42.png';
-import antiStatic from '../../../public/images/ter-hurne/pictograms/anti-static.png';
-import glueDownOptional from '../../../public/images/ter-hurne/pictograms/glue-down-optional.png';
-import glueDown from '../../../public/images/ter-hurne/pictograms/glue-down.png';
-import suitableForBathrooms from '../../../public/images/ter-hurne/pictograms/suitable-for-bathrooms.png';
-import antiSlipR10 from '../../../public/images/ter-hurne/pictograms/anti-slip-r10.png';
-import quiet from '../../../public/images/ter-hurne/pictograms/quiet.png';
-
-/** Keys are the file names; the same key is the alt-text key in messages (`certificatesPage.logos.*`, `.pictograms.*`). */
+/** Keys are the file names; the same key is the alt-text key in messages (`certificatesPage.logos.*`). */
 export const logoFiles = {
     'emission-a-plus': emissionAPlus,
     pefc,
@@ -105,31 +80,3 @@ export const renderFiles = {
     soyaSolid: renderSoyaSolid,
     avataraPerform: renderAvataraPerform,
 } as const satisfies Record<string, StaticImageData>;
-
-export const pictogramFiles = {
-    'warranty-30-years-domestic': warranty30,
-    'warranty-20-years-domestic': warranty20,
-    'warranty-lifetime-domestic': warrantyLifetime,
-    'click-it-easy': clickItEasy,
-    'click-it-easy-pro': clickItEasyPro,
-    'click-it-easy-hb': clickItEasyHb,
-    'lock-it-easy': lockItEasy,
-    'tongue-and-groove-herringbone': herringbone,
-    'underfloor-heating': underfloorHeating,
-    'swell-protected': swellProtected,
-    robust,
-    'water-resistant-48h': waterResistant48h,
-    'smart-connect-pro-aqua': smartConnect,
-    'usage-class-23': usage23,
-    'usage-class-32': usage32,
-    'usage-class-33': usage33,
-    'usage-class-34': usage34,
-    'usage-class-42': usage42,
-    'anti-static': antiStatic,
-    'glue-down-optional': glueDownOptional,
-    'glue-down': glueDown,
-    'suitable-for-bathrooms': suitableForBathrooms,
-    'anti-slip-r10': antiSlipR10,
-    quiet,
-} as const satisfies Record<string, StaticImageData>;
-export type PictogramKey = keyof typeof pictogramFiles;

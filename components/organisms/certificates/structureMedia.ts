@@ -1,4 +1,4 @@
-import type { LogoKey, PictogramKey, renderFiles } from '@/components/organisms/certificates/thMedia';
+import type { LogoKey, renderFiles } from '@/components/organisms/certificates/thMedia';
 
 export type StructureKey =
     | 'parquet'
@@ -12,10 +12,23 @@ export type StructureKey =
 
 export type CaptionKey = 'coreSmoked' | 'exceptEstateNoblesse' | 'onlyEstate' | 'onlyPlanks';
 
+/** Circle center in % of the render; `n` matches the layer number in the messages. */
+export interface LayerPoint {
+    n: string;
+    left: number;
+    top: number;
+}
+
+// The founder checked the positions on a 640 px wide sheet; the sheet height differs a little per render.
+function points(sheetHeight: number, ...list: [string, number, number][]): LayerPoint[] {
+    return list.map(([n, x, y]) => ({ n, left: (x / 640) * 100, top: (y / sheetHeight) * 100 }));
+}
+
 export interface StructureLine {
     key: StructureKey;
     render: keyof typeof renderFiles;
-    pictograms: PictogramKey[];
+    /** Where each layer number sits on the render. */
+    points: LayerPoint[];
     /** `caption` is printed under the logo only where the Ter Hürne price list prints it for that line. */
     logos: { file: LogoKey; caption?: CaptionKey }[];
 }
@@ -40,14 +53,13 @@ const durecoLogos: StructureLine['logos'] = [
     { file: 'carb2' },
     { file: 'made-in-germany' },
 ];
-const soyaTail: PictogramKey[] = ['suitable-for-bathrooms', 'quiet', 'warranty-20-years-domestic', 'underfloor-heating'];
 
-/** Order = order in the messages (`certificatesPage.structures.lines`). Pictograms and logos follow the Ter Hürne price list. */
+/** Order = order in the messages (`certificatesPage.structures.lines`). Logos follow the Ter Hürne price list. */
 export const STRUCTURE_LINES: StructureLine[] = [
     {
         key: 'parquet',
         render: 'parquet',
-        pictograms: ['warranty-30-years-domestic', 'click-it-easy', 'tongue-and-groove-herringbone', 'underfloor-heating'],
+        points: points(480, ['1a', 150, 60], ['1b', 330, 60], ['2', 170, 185], ['3', 210, 270], ['4', 220, 385]),
         logos: [
             { file: 'blue-angel-uz176', caption: 'coreSmoked' },
             { file: 'eco-institut-parquet', caption: 'coreSmoked' },
@@ -62,7 +74,7 @@ export const STRUCTURE_LINES: StructureLine[] = [
     {
         key: 'hywood',
         render: 'hywood',
-        pictograms: ['warranty-lifetime-domestic', 'click-it-easy-pro', 'click-it-easy-hb', 'swell-protected', 'robust', 'underfloor-heating'],
+        points: points(478, ['1a', 150, 60], ['1b', 330, 60], ['2', 170, 178], ['3', 330, 234], ['4', 220, 272], ['5', 88, 279], ['6', 160, 327], ['7', 200, 388]),
         logos: [
             { file: 'emission-a-plus' },
             { file: 'blue-angel-uz176' },
@@ -76,25 +88,25 @@ export const STRUCTURE_LINES: StructureLine[] = [
     {
         key: 'durecoSilent',
         render: 'durecoSilent',
-        pictograms: ['water-resistant-48h', 'smart-connect-pro-aqua', 'usage-class-23', 'usage-class-32', 'warranty-30-years-domestic', 'underfloor-heating'],
+        points: points(478, ['1', 240, 85], ['2', 180, 185], ['3', 230, 258], ['4', 82, 272], ['5', 220, 365]),
         logos: durecoLogos,
     },
     {
         key: 'durecoStrong',
         render: 'durecoStrong',
-        pictograms: ['water-resistant-48h', 'usage-class-23', 'usage-class-33', 'anti-static', 'glue-down-optional', 'warranty-30-years-domestic', 'underfloor-heating'],
+        points: points(478, ['1', 240, 85], ['2', 180, 185], ['3', 230, 258], ['4', 82, 275], ['5', 220, 375]),
         logos: durecoLogos,
     },
     {
         key: 'soyaPro',
         render: 'soyaPro',
-        pictograms: ['glue-down', 'usage-class-23', 'usage-class-33', 'usage-class-42', 'anti-slip-r10', ...soyaTail],
+        points: points(478, ['1', 180, 50], ['2', 270, 125], ['3', 190, 185], ['4', 200, 260]),
         logos: soyaLogos,
     },
     {
         key: 'soyaComfort',
         render: 'soyaComfort',
-        pictograms: ['click-it-easy', 'usage-class-23', 'usage-class-33', ...soyaTail],
+        points: points(478, ['1', 180, 50], ['2', 270, 125], ['3', 190, 180], ['4', 340, 240], ['5', 200, 285], ['6', 200, 385]),
         logos: [
             { file: 'emission-a-plus' },
             { file: 'pefc' },
@@ -106,13 +118,13 @@ export const STRUCTURE_LINES: StructureLine[] = [
     {
         key: 'soyaPerform',
         render: 'soyaPerform',
-        pictograms: ['lock-it-easy', 'usage-class-23', 'usage-class-34', ...soyaTail],
+        points: points(478, ['1', 180, 50], ['2', 270, 125], ['3', 190, 180], ['4', 340, 243], ['5', 190, 283], ['6', 235, 345], ['7', 190, 400]),
         logos: soyaLogos,
     },
     {
         key: 'soyaSolid',
         render: 'soyaSolid',
-        pictograms: ['lock-it-easy', 'usage-class-23', 'usage-class-34', ...soyaTail],
+        points: points(478, ['1', 180, 50], ['2', 270, 125], ['3', 190, 180], ['4', 210, 270], ['5', 220, 380]),
         logos: soyaLogos,
     },
 ];
