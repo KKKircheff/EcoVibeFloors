@@ -23,6 +23,8 @@ Activate this skill when the user asks to:
 
 Before processing, this skill loads the following context files:
 
+**Read first:** `docs/brand/glossary.md` and `docs/brand/banned-words.txt`. They win over every other file here.
+
 1. **Terminology Map** (REQUIRED)
    - Path: `docs/translation-context/terminology-map.json`
    - Purpose: Never-translate terms, brand names, technical equivalents

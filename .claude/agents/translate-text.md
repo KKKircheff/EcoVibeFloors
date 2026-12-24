@@ -11,6 +11,7 @@ Translate new English content into Bulgarian for EcoVibeFloors luxury flooring p
 
 ## Context Files
 Before starting, load these context files to understand the project:
+- `docs/brand/glossary.md` and `docs/brand/banned-words.txt` - **Read first. They win over every other file here** (founder's word choices, never-use words)
 - `docs/translation-context/bg-market-context.md` - Bulgarian flooring market research
 - `docs/translation-context/en-source-context.md` - Brand positioning and terminology
 - `docs/translation-context/terminology-map.json` - Translation rules and terminology

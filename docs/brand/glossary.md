@@ -53,6 +53,9 @@ click (also "клик система"), UV, HDF, SPC, LVT, FSC, AC5, V-кана�
 | larch (wood type in a decor name, e.g. "Larch Bornholm") | do not write **"лиственица"** in texts (correct botanical word, but buyers do not know it). Keep the product name; describe the look by colour and grain, e.g. "светъл дървесен декор с жива, изразена шарка" (founder, 2026-12-20). |
 | impact sound / footstep sound (DE "Trittschall") | **"шум от стъпки"**; "impact sound insulation" → **"изолация срещу шума от стъпки"**. Never "ударен шум/звук", "ударна шумоизолация" or "шумоизолация при удар": a heel is not a hit, and buyers do not use the building term. Do not use "контакт" (it also means an electrical socket) (founder, 2026-12-20). |
 | bevel, micro bevel                  | фаска, микрофаска                                               |
+| texture / surface feel | **повърхност, релеф, структура, шарка** (what fits). **Never "фактура"**: for Bulgarian buyers it means only an invoice (founder, 2026-12-24). |
+| factory surface codes (e.g. "miniperl") | do not write the code. Say what the customer sees or feels, e.g. "фин релеф" (2026-12-24). |
+| decor (the printed look) | **декор** = only the look (colour, pattern). The decor has no layers, thickness, class or cork: those belong to **подът / настилката** (2026-12-24). |
 | colour treatment                    | цветова обработка                                               |
 | grade: even / balanced / expressive | равномерен / балансиран / изразителен клас (визуален клас)      |
 | rustic / select                     | рустик / селект                                                 |
@@ -103,3 +106,26 @@ Use words in this order:
    trade word literally. Example: not "лиственица" → "светъл дървесен декор с жива, изразена шарка".
 
 Rare tree and material names count as rare words (e.g. лиственица). Product names (e.g. "Larch Bornholm") are never translated and stay as they are.
+
+## Mistakes we found in our own product texts (check every new text, 2026-12-24)
+
+Found in a full check of 553 products. The founder is reviewing the list in `docs/text-review/`; the founder's edits win over this table.
+
+| Do not write | Write | Why |
+|---|---|---|
+| разфасовка | опаковка / пакет | "разфасовка" is for food and medicine |
+| 1 единица, 1 артикул | 1 брой | shop language |
+| износване AC5 | износоустойчивост AC5 | "износване" means that it wears out |
+| годен за мокри помещения | подходящ за мокри помещения | |
+| работи с / става за подово отопление | подходящ за подово отопление | a floor does not "work" |
+| покрива клас 23/33, издържа на клас 23/33 | подът е с клас 23/33 | a floor has a class |
+| устойчива на мокри помещения и плъзгане | подходяща за мокри помещения, с клас на противоплъзгане R10 | |
+| профил 2,5 мм | дебелина 2,5 мм | "профил" is a metal strip |
+| стои спокойно, стои тихо | изглежда спокойно, тиха е под краката | literal translation |
+| носи сертификат, досие, маркировка | има сертификат | office language |
+| жилищна гаранция | гаранция при домашна употреба | |
+| средно твърдо четкан, динамичен клас | средно силно четкан, изразителен клас | literal translation |
+
+- Every sentence needs a subject and a verb. No bare lists such as "С R10, FloorScore, VOC A+ и EPD.".
+- In a list, every item must fit the first word. Wrong: "подходяща за влажни помещения, подово отопление и клас R10".
+- Name the right wood: a text about ash (ясен) or walnut (орех) never says "дъб" about itself.
