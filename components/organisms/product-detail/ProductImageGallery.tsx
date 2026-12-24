@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { Stack, Box, Skeleton } from '@mui/material';
+import { ScrollBarRow } from '@/components/atoms/layout/ScrollBarRow';
 import ImageModal from '@/components/products/image-modal/ImageModal.component';
 
 interface ProductImageGalleryProps {
@@ -95,26 +96,9 @@ export default function ProductImageGallery({ images: photos, productName, layer
                 </Box>
 
                 {/* Thumbnail Images */}
-                <Stack
-                    direction="row"
-                    spacing={1.5}
-                    sx={{
-                        overflowX: 'auto',
-                        overflowY: 'visible',
-                        pb: 1,
-                        pt: 0.5,
-                        '&::-webkit-scrollbar': {
-                            height: 8,
-                        },
-                        '&::-webkit-scrollbar-track': {
-                            backgroundColor: 'grey.200',
-                            borderRadius: 1,
-                        },
-                        '&::-webkit-scrollbar-thumb': {
-                            backgroundColor: 'primary.main',
-                            borderRadius: 1,
-                        },
-                    }}
+                <ScrollBarRow
+                    ariaLabel={productName}
+                    rowSx={{ display: 'flex', gap: 1.5, pt: 0.5, pb: 0.5 }}
                 >
                     {images.map((image, index) => (
                         <Box
@@ -171,7 +155,7 @@ export default function ProductImageGallery({ images: photos, productName, layer
                             />
                         </Box>
                     ))}
-                </Stack>
+                </ScrollBarRow>
             </Stack>
 
             {/* Image Modal */}

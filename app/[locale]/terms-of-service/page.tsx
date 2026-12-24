@@ -79,7 +79,7 @@ export default async function TermsOfServicePage({ params }: TermsOfServicePageP
                         variant="h1"
                         component="h1"
                         sx={{
-                            fontSize: { xs: '2rem', md: '3rem' },
+                            fontSize: { xs: '1.75rem', md: '3rem' },
                             fontWeight: 600,
                             color: 'primary.main',
                             mb: 2,

@@ -11,7 +11,8 @@ const Quote = ({ quote, size = 'full', ...otherProps }: Props) => {
         <Typography
             variant='h2'
             textAlign={size === 'full' ? 'left' : 'right'}
-            width={size === 'full' ? '100%' : size === 'half' ? '50%' : '66.6%'}
+            // Narrow widths cut long words on phones, so below md every quote is full width (still right-aligned).
+            width={{ xs: '100%', md: size === 'full' ? '100%' : size === 'half' ? '50%' : '66.6%' }}
             fontWeight={400}
             {...otherProps}
             sx={{

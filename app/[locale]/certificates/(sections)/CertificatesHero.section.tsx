@@ -32,7 +32,7 @@ export async function CertificatesHero({ certCount, techCount }: CertificatesHer
                         component="h1"
                         fontWeight={600}
                         color="info.main"
-                        sx={{ fontSize: { xs: '2.6rem', md: '3.4rem' }, pb: 2 }}
+                        sx={{ fontSize: { xs: '2rem', md: '3.4rem' }, pb: 2 }}
                     >
                         {t('certificatesPage.hero.title')}
                     </Typography>

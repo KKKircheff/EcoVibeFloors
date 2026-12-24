@@ -38,6 +38,8 @@ export function FloatingChatButton() {
                         bottom: 24,
                         right: 24,
                         zIndex: 1000,
+                        width: { xs: 48, md: 56 },
+                        height: { xs: 48, md: 56 },
                     }}
                 >
                     <ChatIcon />

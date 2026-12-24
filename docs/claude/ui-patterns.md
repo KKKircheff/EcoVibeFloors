@@ -34,10 +34,15 @@ Reuse these before you design anything new. A new visual pattern or a new look n
   No filled icons (no `GoShieldCheck`, `SlLayers`). Icons come from `categoryIcon()` / `certificateIcon()`. Proof sheet:
   `npx tsx tmp/scripts/icon-contact-sheet.tsx` → `tmp/design/icons/contact-sheet.html`.
 - **Icon feature cards:** `components/organisms/cards/FeatureIconCard.tsx` in a 3-per-row grid (Hywood features).
-- **Phone slider:** `components/atoms/layout/PhoneSlider.tsx` — CSS-only swipe row below `md` (next card shows ~15%), plain grid from `md`.
-  One item = no slider. Used for: category info icon features, certificates block on product pages, and on `/certificates` the layer points,
+- **Phone slider:** `components/atoms/layout/PhoneSlider.tsx` — swipe row below `md`, plain grid from `md`. One card = full row width,
+  snaps in the centre (`scroll-snap-stop: always`), so first, middle and last card all stop centred. The cards stay server HTML.
+  One item = no slider, no bar. Used for: category info icon features, certificates block on product pages, and on `/certificates` the layer points,
   technology intro cards and group cards. **Not** for type cards, home icon cards, product lists, home group blocks, FAQ.
   `#anchor` links scroll the slider sideways by themselves.
+- **Scroll bar:** `components/atoms/layout/ScrollBarRow.tsx` (client) — a scrolling row with our own bar under it: grey track, `primary.main` thumb, 8 px line in a 24 px touch area
+  (tap the track or drag the thumb; vertical swipes still scroll the page). Needed because iOS Safari shows no native bar. The native bar is hidden, the bar is `aria-hidden`,
+  the row takes focus (`tabIndex 0`, arrow keys). Hidden but space kept when nothing overflows (no layout jump). Used by `PhoneSlider` (phone only),
+  `ProductImageGallery` thumbnails (also desktop, when they overflow) and `TreatmentSwatchGallery` (phone only). Never style `::-webkit-scrollbar` for a new row: use this part.
 - **Specs table:** `components/organisms/product-sections/ProductSpecs.tsx` (hides `N/A` rows). Supplier English values are translated at display time with
   `localizeSpecValue` (`lib/products/specValueText.ts`, keys `products.specValues.text.*`); Firestore is never changed.
 - **Text sections:** `BlogTitle` + `BlogContent` atoms (Hywood Sustainability, Oak sections).

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useRouter } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { OakTreatment } from '@/types/treatments';
+import { ScrollBarRow } from '@/components/atoms/layout/ScrollBarRow';
 
 export interface TreatmentSwatchGalleryProps {
     treatments: OakTreatment[];
@@ -32,8 +33,11 @@ export function TreatmentSwatchGallery({ treatments, availableSlugs }: Treatment
     return (
         <Stack spacing={0}>
             {/* Swatches container */}
-            <Box
-                sx={{
+            <ScrollBarRow
+                ariaLabel={t('availableTreatments')}
+                // Own bar on phones only: iOS shows no native bar. Desktop wraps, so nothing scrolls.
+                barDisplay={{ xs: 'block', md: 'none' }}
+                rowSx={{
                     display: 'flex',
                     gap: 2,
                     // Desktop: wrap to multiple rows
@@ -41,20 +45,8 @@ export function TreatmentSwatchGallery({ treatments, availableSlugs }: Treatment
                     // Mobile: horizontal scroll
                     overflowX: { xs: 'auto', md: 'visible' },
                     overflowY: 'visible',
-                    pb: { xs: 1, md: 2 },
+                    pb: { xs: 0.5, md: 2 },
                     pt: 0.5,
-                    // Scrollbar styling (mobile only)
-                    '&::-webkit-scrollbar': {
-                        height: 8,
-                    },
-                    '&::-webkit-scrollbar-track': {
-                        backgroundColor: 'grey.200',
-                        borderRadius: 1,
-                    },
-                    '&::-webkit-scrollbar-thumb': {
-                        backgroundColor: 'primary.main',
-                        borderRadius: 1,
-                    },
                 }}
             >
                 {filteredTreatments.map((treatment) => {
@@ -118,7 +110,7 @@ export function TreatmentSwatchGallery({ treatments, availableSlugs }: Treatment
                         </Tooltip>
                     );
                 })}
-            </Box>
+            </ScrollBarRow>
 
             {/* View all treatments link */}
             <Box textAlign="center">
