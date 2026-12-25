@@ -2,7 +2,7 @@
 
 398 sentences on 245 products. They were not in the first two lists, but they have the same old words
 ("декор", "противоплъзгане", "трафик", "тиха стъпка" and so on). I used only the wording you approved.
-**Not on the website yet.** To correct one, change the text after `New:`.
+Approved and written to the database on 2026-12-25.
 Also 66 times: "Floorscore" → "FloorScore" (only the capital letter, not listed).
 
 Old: За да видите как черният метал стои до вашия декор, мобилният ни шоурум идва при вас в София.  

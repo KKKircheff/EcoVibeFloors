@@ -1,6 +1,6 @@
 # 1. Bulgarian product texts: the important ones
 
-Checked: all 553 products (descriptions and bullet points), 24.12.2026. Nothing on the website has changed yet.
+Checked: all 553 products (descriptions and bullet points), 24.12.2026. Approved and written to the database on 2026-12-25.
 
 **How to edit**
 - Change only the text after `New:`. Keep the `###` line and the `Old:` line.
