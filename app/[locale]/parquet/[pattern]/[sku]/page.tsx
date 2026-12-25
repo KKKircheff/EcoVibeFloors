@@ -12,8 +12,6 @@ import ProductActions from '@/components/organisms/product-detail/ProductActions
 import { ProductSpecs, SpecCategory } from '@/components/organisms/product-sections/ProductSpecs';
 import { OakDualPrice } from '@/components/molecules/price/OakDualPrice';
 import { ProductJsonLd } from '@/components/atoms/seo/ProductJsonLd';
-import OriginBadge from '@/components/atoms/badges/OriginBadge';
-import { resolveOrigin } from '@/lib/products/origin';
 import { isParquetPattern, isParquetSource } from '@/lib/products/catalogue';
 import { localizeSpecValue } from '@/lib/products/specValueText';
 import { CatalogueProductDetail } from '@/components/organisms/product-detail/CatalogueProductDetail';
@@ -305,7 +303,6 @@ export default async function OakProductPage({ params }: ProductPageProps) {
                         <Stack spacing={3}>
                             {/* Title and Price Row */}
                             <Stack spacing={2}>
-                                <OriginBadge origin={resolveOrigin(product)} />
                                 <Stack
                                     direction={{ xs: 'column', sm: 'row' }}
                                     spacing={{ xs: 1, sm: 2 }}

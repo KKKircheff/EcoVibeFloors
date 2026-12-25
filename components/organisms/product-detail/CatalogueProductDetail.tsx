@@ -10,10 +10,8 @@ import ProductActions from '@/components/organisms/product-detail/ProductActions
 import { ProductSpecs } from '@/components/organisms/product-sections/ProductSpecs';
 import { AuthenticatedPrice } from '@/components/molecules/price/AuthenticatedPrice';
 import { ProductJsonLd } from '@/components/atoms/seo/ProductJsonLd';
-import OriginBadge from '@/components/atoms/badges/OriginBadge';
 import ProductVariantPicker from '@/components/organisms/product-detail/ProductVariantPicker';
 import { layerImagePath } from '@/lib/products/layerImage';
-import { resolveOrigin } from '@/lib/products/origin';
 import { nameWithVariant } from '@/lib/products/displayName';
 import { describeInfoPart, productInfoRow } from '@/lib/products/filters';
 import { ProductInfoRow } from '@/components/atoms/typography/ProductInfoRow';
@@ -125,7 +123,6 @@ export async function CatalogueProductDetail({
                     <Grid size={{ xs: 12, md: 6 }}>
                         <Stack spacing={3}>
                             <Stack spacing={2}>
-                                <OriginBadge origin={resolveOrigin(product)} />
                                 <Stack
                                     direction={{ xs: 'column', sm: 'row' }}
                                     spacing={{ xs: 1, sm: 2 }}

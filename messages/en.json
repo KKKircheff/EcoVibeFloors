@@ -576,8 +576,8 @@
     "residential": "residential",
     "commercial": "commercial",
     "originBadge": {
-      "de": "German quality",
-      "nl": "Dutch quality"
+      "de": "Made in Germany",
+      "nl": "Made in the Netherlands"
     },
     "variants": {
       "title": "This design is also available as:",
