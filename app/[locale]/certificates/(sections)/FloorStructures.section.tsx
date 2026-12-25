@@ -172,21 +172,14 @@ export async function FloorStructures({ bg }: { bg: 'white' | 'grey' }) {
                             alignItems: 'start',
                         }}
                     >
-                        {line.logos.map(({ file, caption }) => (
-                            <Stack key={file} component="li" spacing={0.75} alignItems="center">
-                                <Stack height={LOGO_AREA_HEIGHT} width="100%" alignItems="center" justifyContent="center">
-                                    <LogoImage
-                                        src={logoFiles[file]}
-                                        alt={t(`certificatesPage.logos.${file}`)}
-                                        height={LOGO_AREA_HEIGHT}
-                                        balanced
-                                    />
-                                </Stack>
-                                {caption && (
-                                    <Typography variant="caption" color="text.secondary" textAlign="center" sx={{ lineHeight: 1.3 }}>
-                                        {t(`${NS}.captions.${caption}`)}
-                                    </Typography>
-                                )}
+                        {line.logos.map((file) => (
+                            <Stack key={file} component="li" height={LOGO_AREA_HEIGHT} alignItems="center" justifyContent="center">
+                                <LogoImage
+                                    src={logoFiles[file]}
+                                    alt={t(`certificatesPage.logos.${file}`)}
+                                    height={LOGO_AREA_HEIGHT}
+                                    balanced
+                                />
                             </Stack>
                         ))}
                     </Box>

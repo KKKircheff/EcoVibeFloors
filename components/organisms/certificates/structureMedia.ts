@@ -10,8 +10,6 @@ export type StructureKey =
     | 'soyaPerform'
     | 'soyaSolid';
 
-export type CaptionKey = 'coreSmoked' | 'exceptEstateNoblesse' | 'onlyEstate' | 'onlyPlanks';
-
 /** Circle center in % of the render; `n` matches the layer number in the messages. */
 export interface LayerPoint {
     n: string;
@@ -29,29 +27,29 @@ export interface StructureLine {
     render: keyof typeof renderFiles;
     /** Where each layer number sits on the render. */
     points: LayerPoint[];
-    /** `caption` is printed under the logo only where the Ter Hürne price list prints it for that line. */
-    logos: { file: LogoKey; caption?: CaptionKey }[];
+    /** Shown without the limits per model (e.g. FSC: Estate only): every product page lists its own certificates. */
+    logos: LogoKey[];
 }
 
 const soyaLogos: StructureLine['logos'] = [
-    { file: 'emission-a-plus' },
-    { file: 'greenguard-gold' },
-    { file: 'hpd' },
-    { file: 'indoor-air-comfort-gold' },
-    { file: 'phthalate-free-soya' },
-    { file: 'scs-verified-epd' },
-    { file: 'scs-verified-hpd' },
-    { file: 'ul-certified-epd' },
+    'emission-a-plus',
+    'greenguard-gold',
+    'hpd',
+    'indoor-air-comfort-gold',
+    'phthalate-free-soya',
+    'scs-verified-epd',
+    'scs-verified-hpd',
+    'ul-certified-epd',
 ];
 const durecoLogos: StructureLine['logos'] = [
-    { file: 'emission-a-plus' },
-    { file: 'blue-angel-uz176' },
-    { file: 'pefc' },
-    { file: 'eco-institut-dureco-iko' },
-    { file: 'plastic-free-100' },
-    { file: 'water-stop-48h' },
-    { file: 'carb2' },
-    { file: 'made-in-germany' },
+    'emission-a-plus',
+    'blue-angel-uz176',
+    'pefc',
+    'eco-institut-dureco-iko',
+    'plastic-free-100',
+    'water-stop-48h',
+    'carb2',
+    'made-in-germany',
 ];
 
 /** Order = order in the messages (`certificatesPage.structures.lines`). Logos follow the Ter Hürne price list. */
@@ -61,14 +59,14 @@ export const STRUCTURE_LINES: StructureLine[] = [
         render: 'parquet',
         points: points(480, ['1a', 150, 60], ['1b', 330, 60], ['2', 170, 185], ['3', 210, 270], ['4', 220, 385]),
         logos: [
-            { file: 'blue-angel-uz176', caption: 'coreSmoked' },
-            { file: 'eco-institut-parquet', caption: 'coreSmoked' },
-            { file: 'epd-ibu' },
-            { file: 'pefc', caption: 'exceptEstateNoblesse' },
-            { file: 'fsc', caption: 'onlyEstate' },
-            { file: 'real-wood' },
-            { file: 'carb2' },
-            { file: 'made-in-germany' },
+            'blue-angel-uz176',
+            'eco-institut-parquet',
+            'epd-ibu',
+            'pefc',
+            'fsc',
+            'real-wood',
+            'carb2',
+            'made-in-germany',
         ],
     },
     {
@@ -76,13 +74,13 @@ export const STRUCTURE_LINES: StructureLine[] = [
         render: 'hywood',
         points: points(478, ['1a', 150, 60], ['1b', 330, 60], ['2', 170, 178], ['3', 330, 234], ['4', 220, 272], ['5', 88, 279], ['6', 160, 327], ['7', 200, 388]),
         logos: [
-            { file: 'emission-a-plus' },
-            { file: 'blue-angel-uz176' },
-            { file: 'eco-institut-hywood' },
-            { file: 'fsc', caption: 'onlyPlanks' },
-            { file: 'real-wood' },
-            { file: 'carb2' },
-            { file: 'made-in-germany' },
+            'emission-a-plus',
+            'blue-angel-uz176',
+            'eco-institut-hywood',
+            'fsc',
+            'real-wood',
+            'carb2',
+            'made-in-germany',
         ],
     },
     {
@@ -108,11 +106,11 @@ export const STRUCTURE_LINES: StructureLine[] = [
         render: 'soyaComfort',
         points: points(478, ['1', 180, 50], ['2', 270, 125], ['3', 190, 180], ['4', 340, 240], ['5', 200, 285], ['6', 200, 385]),
         logos: [
-            { file: 'emission-a-plus' },
-            { file: 'pefc' },
-            { file: 'ibu-mark' },
-            { file: 'indoor-air-comfort-gold' },
-            { file: 'phthalate-free-soya' },
+            'emission-a-plus',
+            'pefc',
+            'ibu-mark',
+            'indoor-air-comfort-gold',
+            'phthalate-free-soya',
         ],
     },
     {

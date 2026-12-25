@@ -3105,12 +3105,6 @@
         }
       },
       "tabsLabel": "Floor ranges",
-      "captions": {
-        "coreSmoked": "except core-smoked models",
-        "exceptEstateNoblesse": "except Estate & Noblesse collections",
-        "onlyEstate": "Estate collection only",
-        "onlyPlanks": "planks and extra-wide planks only"
-      },
       "glanceTitle": "At a glance",
       "marksTitle": "Certificates and marks"
     },
