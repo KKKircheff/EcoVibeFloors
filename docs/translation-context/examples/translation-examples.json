@@ -54,8 +54,8 @@
           "en": "Usage class: 23/33 - suitable for heavy residential and commercial use",
           "intent": "Explain durability rating with context",
           "literalBg": "Клас на употреба: 23/33 - подходящ за интензивна жилищна и търговска употреба",
-          "naturalBg": "Клас на износване: 23/33 - подходящ за интензивна жилищна и търговска употреба",
-          "why": "'Клас на износване' (wear resistance class) is the standard Bulgarian industry term, not 'клас на употреба'."
+          "naturalBg": "Клас на натоварване: 23/33 - подходящ за интензивна жилищна и търговска употреба",
+          "why": "'Клас на натоварване' (wear resistance class) is the standard Bulgarian industry term, not 'клас на употреба'."
         },
         {
           "en": "Compatible with underfloor heating systems",

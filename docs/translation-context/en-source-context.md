@@ -130,7 +130,7 @@ Hybrid Wood is positioned as the **best of both worlds**:
 |------|-------------------|-------------------|
 | **Engineered wood** | Многослоен/Трислоен паркет | Explain **modern construction** vs solid wood |
 | **Wear layer** | Горен слой | Communicate thickness = **longevity** |
-| **Usage class** | Клас на износване | Industry standard for **durability rating** |
+| **Usage class** | Клас на натоварване | Industry standard for **durability rating** |
 | **Water-resistant** | Водоустойчив | Critical selling point for **practical use** |
 | **Extended warranty** | Удължена гаранция | Build **trust** and **long-term value** |
 
@@ -255,7 +255,7 @@ Translate the **intent** of English SEO, not the literal keywords. Match Bulgari
 - vGroove → V-канал (recognized by professionals)
 - Click system → клик система (standard Bulgarian term)
 - Wear layer → горен слой (commonly understood)
-- Usage class → клас на износване (industry standard)
+- Usage class → клас на натоварване (industry standard)
 
 ---
 

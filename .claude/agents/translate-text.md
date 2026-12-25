@@ -64,7 +64,7 @@ When asked to translate English to Bulgarian:
      * масивен паркет (solid wood)
      * водоустойчив (waterproof)
      * горен слой (wear layer/top layer)
-     * клас на износване (usage class)
+     * клас на натоварване (usage class)
      * подово отопление (underfloor heating)
      * SPC настилка, LVT настилка (vinyl types)
      * HDF структура, UV-лак (technical materials)
@@ -234,12 +234,12 @@ When asked to translate English to Bulgarian:
 "Thickness: 10mm | Wear layer: 3mm | Usage class: 23/33 | Compatible with underfloor heating"
 
 **Bulgarian Translation:**
-"Обща дебелина: 10 мм | Горен слой: 3 мм | Клас на износване: 23/33 | Подходящ за подово отопление"
+"Обща дебелина: 10 мм | Горен слой: 3 мм | Клас на натоварване: 23/33 | Подходящ за подово отопление"
 
 **Reasoning:**
 - "Thickness" → "Обща дебелина" (total thickness) - add "обща" for clarity
 - "Wear layer" → "Горен слой" (top layer) - standard Bulgarian term
-- "Usage class" → "Клас на износване" (wear resistance class) - industry standard
+- "Usage class" → "Клас на натоварване" (wear resistance class) - industry standard
 - "Compatible with" → "Подходящ за" (suitable for) - simpler and more natural
 - Space before units: "10 мм" not "10мм"
 

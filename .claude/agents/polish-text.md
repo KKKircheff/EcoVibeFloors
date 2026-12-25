@@ -58,7 +58,7 @@ When asked to polish Bulgarian text:
      * масивен паркет (solid wood)
      * водоустойчив (waterproof)
      * горен слой (wear layer/top layer)
-     * клас на износване (usage class)
+     * клас на натоварване (usage class)
      * подово отопление (underfloor heating)
      * SPC настилка, LVT настилка (vinyl types)
      * HDF структура, UV-лак (technical materials)

@@ -160,7 +160,7 @@ Use established Bulgarian equivalents:
 | solid wood | масивен паркет | Well-established term |
 | waterproof | водоустойчив | General use |
 | wear layer | горен слой | More natural than "слой на износване" |
-| usage class | клас на износване | Industry standard |
+| usage class | клас на натоварване | Industry standard |
 | underfloor heating | подово отопление | Critical Bulgarian feature |
 | warranty | гаранция | Always include years |
 

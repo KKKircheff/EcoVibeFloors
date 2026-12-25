@@ -79,7 +79,7 @@
         },
         "wear layer": {
             "bg": "горен слой",
-            "alternatives": ["работен слой"],
+            "alternatives": ["износоустойчив слой", "защитен слой"],
             "usage": "technical specification",
             "note": "Thickness of top layer affects durability"
         },
@@ -89,8 +89,8 @@
             "note": "Same as wear layer in context"
         },
         "usage class": {
-            "bg": "клас на износване",
-            "alternatives": ["клас на натоварване"],
+            "bg": "клас на натоварване",
+            "alternatives": [],
             "usage": "durability rating (23, 31, 33, etc.)",
             "note": "Industry standard classification"
         },

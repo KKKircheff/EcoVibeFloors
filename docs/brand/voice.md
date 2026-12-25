@@ -62,14 +62,15 @@ This, not that: "Ter Hürne, Германия: click система CLICKitEASY"
 
 | Avoid | Why | Say instead |
 |---|---|---|
-| "луксозен", "премиум" without a detail | empty | the detail: "широки 270 мм дъски", "брашована повърхност" |
+| "луксозен", "премиум" without a detail | empty | the detail: "широки 270 мм дъски", "четкана повърхност" |
 | "високо качество" | vague | what makes it good: "горен слой 3,5 мм, 2-3 шлайфания" |
 | "революционен", "уникален", "най-добрият", "перфектен", "мечтан под" | hype, the site overuses it | what it does for the reader |
 | "100% водоустойчив" for Hywood | not supported | "водоустойчив (24 ч)", planks only |
 | "дърво + винил", "хибрид от винил" for Hywood | wrong | "истински дъб върху водоустойчива HDF основа от дървесина" |
 | "право редене" | sounds unnatural | "права дъска", "класически дъски" |
-| "парче", "парчета" (for a floor plank or element; also "размер на парчето") | does not fit wooden floor elements in Bulgarian | "ламели" (main word); "дъсчици" (short herringbone pieces); "паркетни елементи" (specs, tables) |
-| "плочки" (for wooden floor elements; real tiles are still "плочки") | sounds like tiles | "ламели" (main word); "дъсчици" (short herringbone pieces); "паркетни елементи" (specs, tables) |
+| "парче", "парчета" (for a floor plank or element; also "размер на парчето") | does not fit wooden floor elements in Bulgarian | "ламели" (main word); "паркетни елементи" (specs, tables) |
+| "плочки" (for wooden floor elements; real tiles are "плочки"; the tile floor at home is "гранитогрес") | sounds like tiles | "ламели" (main word); "паркетни елементи" (specs, tables) |
+| "декор", "фактура", "трафик", "тиха стъпка" | factory or translated words | see "Approved phrases" in `glossary.md`: шарка, релеф, интензивна употреба, нисък шум при стъпване |
 | "В тази статия...", "Ще разгледаме...", "Добър въпрос..." | slow start | start with the answer or the hook |
 | "Купете сега!", "Побързайте!", "Оферта само днес" | discount retail | soft CTA (see the channel skills) |
 | English words mid-sentence ("plank", "greige", "Japandi") | breaks the register | Bulgarian word, or explain once |
@@ -77,6 +78,7 @@ This, not that: "Ter Hürne, Германия: click система CLICKitEASY"
 | many "!" | cheap feel | at most one per text |
 
 ## 5. Sample texts
+Approved Bulgarian product sentences, before and after: `approved-examples.md`.
 Real texts live in the `examples/` folder of the channel skills (`facebook-post`, `instagram-post`). Blog examples are in
 `kit/examples/blog/`. Copy the feel, not the words.
 

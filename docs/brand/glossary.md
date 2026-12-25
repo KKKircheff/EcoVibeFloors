@@ -3,6 +3,9 @@
 > Sources: workfolder `tools/domain/flooring-terminology-bg-en.md`, `strategy/brand-voice.md` §5.3; website
 > `docs/translation-context/terminology-map.json`, `messages/bg.json`; product data. Date: 2026-11-13.
 > Rule: one term per text. Explain abbreviations on first use.
+> Updated 2026-12-25: the founder read and approved the Bulgarian product texts. Rows marked "founder" are decisions, not
+> suggestions. Real approved sentences: `approved-examples.md`. Words that must never appear: `banned-words.txt`.
+> This file is made for the website **and** the marketing studio (blog, social posts, ads, replies).
 
 ## Names never translated (exact spelling)
 
@@ -43,7 +46,10 @@ click (also "клик система"), UV, HDF, SPC, LVT, FSC, AC5, V-кана�
 
 | English                             | Bulgarian                                                       |
 | ----------------------------------- | --------------------------------------------------------------- |
-| top layer / wear layer              | горен слой (от естествен дъб)                                   |
+| top layer (real wood)               | горен слой (от естествен дъб)                                   |
+| wear layer (LVT, SPC: clear 0,55 mm) | **износоустойчив слой** or **защитен слой** 0,55 мм. Not "износващ слой", "слой на износване" |
+| anti-slip R9 / R10 | **противоплъзгащ клас R10**. Not "противоплъзгане R10", "R10 против хлъзгане" (founder, 2026-12-24) |
+| low emissions (VOC A+, FloorScore) | "Ниските емисии са потвърдени с VOC A+ и FloorScore." EPD and HPD are **декларации**, not certificates (founder, 2026-12-25) |
 | HDF core                            | HDF основа / ядро: "плоча от дървесни влакна с висока плътност" |
 | oak / walnut / ash                  | дъб / орех / ясен                                               |
 | lacquer, UV lacquer                 | лак, UV лак (лакирана повърхност)                               |
@@ -89,7 +95,7 @@ click (also "клик система"), UV, HDF, SPC, LVT, FSC, AC5, V-кана�
 | expansion gap                | дилатационна фуга                       |
 | acclimatisation              | аклиматизация                           |
 | wet room                     | мокро помещение                         |
-| usage class                  | клас на натоварване (клас на износване) |
+| usage class                  | **клас на натоварване** (23/33). Not "клас на износване". For AC5 / AC6 write **износоустойчивост AC5** |
 | skirting                     | перваз                                  |
 
 
@@ -108,31 +114,38 @@ Use words in this order:
 
 Rare tree and material names count as rare words (e.g. лиственица). Product names (e.g. "Larch Bornholm") are never translated and stay as they are.
 
-## Mistakes we found in our own product texts (check every new text, 2026-12-24)
+## Approved phrases (founder, 2026-12-25): use these as they are
 
-Found in a full check of 553 products. The founder is reviewing the list in `docs/text-review/`; the founder's edits win over this table.
-
-| Do not write | Write | Why |
+| Topic | Write | Do not write |
 |---|---|---|
-| разфасовка | опаковка / пакет | "разфасовка" is for food and medicine |
-| 1 единица, 1 артикул | 1 брой | shop language |
-| износване AC5 | износоустойчивост AC5 | "износване" means that it wears out |
-| годен за мокри помещения | подходящ за мокри помещения | |
-| работи с / става за подово отопление | подходящ за подово отопление | a floor does not "work" |
-| покрива клас 23/33, издържа на клас 23/33 | подът е с клас 23/33 | a floor has a class |
-| устойчива на мокри помещения и плъзгане | подходяща за мокри помещения, с противоплъзгащ клас R10 | |
-| противоплъзгане R10 | противоплъзгащ клас R10 | founder, 2026-12-24 |
-| EPD сертификат, покрива нормите на EPD | продуктова декларация EPD | EPD is a document, not a certificate |
-| издържа на силен трафик, на много ходене | издържа на интензивна употреба | founder, 2026-12-25 |
-| повърхността остава спокойна на светлина | без ярки отражения (и при силна дневна светлина) | founder, 2026-12-25 |
-| тиха стъпка, тих ход | нисък шум при стъпване | founder, 2026-12-25 |
-| шоурумът показва декора | мобилният ни шоурум дава възможност да видите цветовия нюанс и да усетите текстурата на светлината във вашия дом или офис | founder, 2026-12-25 |
-| профил 2,5 мм | дебелина 2,5 мм | "профил" is a metal strip |
-| стои спокойно, стои тихо | изглежда спокойно, тиха е под краката | literal translation |
-| носи сертификат, досие, маркировка | има сертификат | office language |
-| жилищна гаранция | гаранция при домашна употреба | |
-| средно твърдо четкан, динамичен клас | средно силно четкан, изразителен клас | literal translation |
+| Strength | издържа на интензивна употреба | издържа на трафик, на движение, на много ходене |
+| Class | подът е с клас на натоварване 23/33 (за дом и търговски зони) | покрива клас, издържа на клас, клас на износване |
+| Wear | износоустойчивост AC5 | износване AC5 |
+| Slip | с противоплъзгащ клас R10 | противоплъзгане R10, R10 против хлъзгане |
+| Sound | нисък шум при стъпване; изолация срещу шума от стъпки | тиха стъпка, тих ход, ударен шум |
+| Light | без ярки отражения (и при силна дневна светлина) | остава спокойна на светлина |
+| Look, wood | дъбова шарка, шарка на бряст, визия на естествен орех | дъбов декор, декор орех |
+| Look, stone | визия на естествен камък, каменен мотив, рисунък | каменен декор |
+| Look, plain | матово черно покритие, равномерен бял цвят | черен декор |
+| Surface | фин релеф, четкана повърхност, естествена и приятна визия | фактура, miniperl, спокоен вид (as filler) |
+| Our floor or a tile floor | по-лек от гранитогреса; с настилката се работи много по-лесно, отколкото с гранитогрес | по-лек от традиционния камък |
+| Heating | подходящ за подово отопление; може да се полага върху подово отопление | работи с / става за подово отопление |
+| Wet rooms | подходящ за мокри помещения | годен за, устойчив на мокри помещения |
+| Air | ниските емисии, важни за въздуха у дома, са потвърдени с VOC A+ и FloorScore | гарантират чист въздух, досие, маркировка |
+| Papers | продуктова декларация EPD, декларация за състава HPD | EPD сертификат, покрива нормите на EPD |
+| Warranty | 20 години гаранция при домашна и 10 години при търговска употреба (only if the product file says so) | жилищна гаранция |
+| Pack | опаковка, пакет; 1 брой | разфасовка; единица, артикул |
+| Showroom | мобилният ни шоурум дава възможност да видите цветовия нюанс и да усетите текстурата на светлината във вашия дом или офис | шоурумът показва декора |
+| Thickness | с дебелина само 2,5 мм | профил 2,5 мм |
+
+## Sentence rules (check every new text)
 
 - Every sentence needs a subject and a verb. No bare lists such as "С R10, FloorScore, VOC A+ и EPD.".
 - In a list, every item must fit the first word. Wrong: "подходяща за влажни помещения, подово отопление и клас R10".
+  Right: "подходяща за влажни помещения и подово отопление, с противоплъзгащ клас R10".
+- Check the gender: подът е подходящ, настилката е подходяща, покритието е подходящо, ламелите са подходящи.
+- "По-лесно, **отколкото с** ..." when you compare two actions; "по-лек **от** ..." when you compare two things.
 - Name the right wood: a text about ash (ясен) or walnut (орех) never says "дъб" about itself.
+- A floor does not "stand", "carry" or "work": write изглежда, има, подходящ е. Not стои, носи, работи.
+- Say what the customer gets, not the factory code.
+- Cyrillic words use Cyrillic letters only: a Latin "a" inside "орехова" looks right, but search does not find it.
