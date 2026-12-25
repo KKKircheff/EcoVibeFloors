@@ -50,12 +50,13 @@ click (also "клик система"), UV, HDF, SPC, LVT, FSC, AC5, V-кана�
 | oil finish                          | маслено покритие (омаслена повърхност)                          |
 | unfinished                          | необработен (без финиш)                                         |
 | brushed                             | четкана повърхност                                  |
-| larch (wood type in a decor name, e.g. "Larch Bornholm") | do not write **"лиственица"** in texts (correct botanical word, but buyers do not know it). Keep the product name; describe the look by colour and grain, e.g. "светъл дървесен декор с жива, изразена шарка" (founder, 2026-12-20). |
+| larch (wood type in a decor name, e.g. "Larch Bornholm") | do not write **"лиственица"** in texts (correct botanical word, but buyers do not know it). Keep the product name; describe the look by colour and grain, e.g. "светъл под с жива, изразена дървесна шарка" (founder, 2026-12-20). |
 | impact sound / footstep sound (DE "Trittschall") | **"шум от стъпки"**; "impact sound insulation" → **"изолация срещу шума от стъпки"**. Never "ударен шум/звук", "ударна шумоизолация" or "шумоизолация при удар": a heel is not a hit, and buyers do not use the building term. Do not use "контакт" (it also means an electrical socket) (founder, 2026-12-20). |
 | bevel, micro bevel                  | фаска, микрофаска                                               |
 | texture / surface feel | **повърхност, релеф, структура, шарка** (what fits). **Never "фактура"**: for Bulgarian buyers it means only an invoice (founder, 2026-12-24). |
 | factory surface codes (e.g. "miniperl") | do not write the code. Say what the customer sees or feels, e.g. "фин релеф" (2026-12-24). |
-| decor (the printed look) | **декор** = only the look (colour, pattern). The decor has no layers, thickness, class or cork: those belong to **подът / настилката** (2026-12-24). |
+| decor (the printed look) | Do not write **"декор"** in product texts (founder, 2026-12-25). Wood look: **шарка** ("дъбова шарка"). Stone look: **мотив** or **рисунък**. Plain colour: **цвят** or **покритие**. "Визия на естествен орех" is also good. "Декоративен слой" (the top layer) is OK. The pattern has no layers, thickness, class or cork: those belong to **подът / настилката**. |
+| tile floor (what people have in corridors, bathrooms, kitchens) | **гранитогрес**. Use it when we compare our floor with a usual hard floor ("по-лек от гранитогреса"). **Never** call our own SPC/LVT/Dureco floor гранитогрес. For the look keep "визия на естествен камък" (founder, 2026-12-25). |
 | colour treatment                    | цветова обработка                                               |
 | grade: even / balanced / expressive | равномерен / балансиран / изразителен клас (визуален клас)      |
 | rustic / select                     | рустик / селект                                                 |
@@ -103,7 +104,7 @@ Use words in this order:
    V-фуга, клик система, клас на натоварване, подово отопление). These are the words a Bulgarian flooring expert uses. Explain once if needed.
 2. **Otherwise an everyday word** a typical Sofia homeowner (30–55) knows without a dictionary (дъб, ясен, бук, орех, бор, камък, плочка).
 3. **Otherwise describe it** in plain words. Never use rare, bookish, regional or Russian-sounding words, and never translate a foreign
-   trade word literally. Example: not "лиственица" → "светъл дървесен декор с жива, изразена шарка".
+   trade word literally. Example: not "лиственица" → "светъл под с жива, изразена дървесна шарка".
 
 Rare tree and material names count as rare words (e.g. лиственица). Product names (e.g. "Larch Bornholm") are never translated and stay as they are.
 
