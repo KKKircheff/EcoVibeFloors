@@ -1,11 +1,11 @@
 'use client';
 
-import { ListItem, Typography, Collapse, List } from '@mui/material';
+import { ListItem, Typography, Collapse, List, Box, ButtonBase } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import { Messages } from '@/global';
-import { NavRoute } from '@/i18n/routing';
-import React, { useState } from 'react';
+import { NavRoute, isNavRouteActive } from '@/i18n/routing';
+import React, { useId, useState } from 'react';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 
@@ -14,106 +14,111 @@ type ItemProps = {
     setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>,
 }
 
+// The outline is drawn inside the row, so the scrolling list does not cut it.
+const rowSx = {
+    display: 'flex',
+    width: '100%',
+    minHeight: 44,
+    alignItems: 'center',
+    textDecoration: 'none',
+    textAlign: 'left',
+    '&:hover .nav-row-name': { color: 'primary.700' },
+    '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 },
+};
+
+const nameSx = { fontWeight: 400, transition: 'color 0.3s ease-in-out' };
+
 const MobileListMenuItem = ({ route, setIsDrawerOpen }: ItemProps) => {
 
     const t = useTranslations("navigation");
-    const [expanded, setExpanded] = useState(false);
+    const pathname = usePathname();
+    const listId = useId();
+    const isActive = isNavRouteActive(route, pathname);
+    // The drawer mounts its rows at each opening, so the start value follows the current page.
+    const [expanded, setExpanded] = useState(isActive);
 
     const handleClick = () => {
         setIsDrawerOpen(false);
     }
 
-    const handleExpandClick = () => {
-        setExpanded(!expanded);
-    };
+    const label = (name: string) => t(`${name.replace(/\s/g, '_')}` as keyof Messages['navigation']);
 
-    const hasSubmenu = route.submenu && route.submenu.length > 0;
-
-    if (hasSubmenu) {
+    if (route.submenu?.length) {
         return (
-            <>
-                <ListItem
-                    onClick={handleExpandClick}
-                    sx={{
-                        px: 0,
-                        py: .5,
-                        cursor: 'pointer',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center'
-                    }}
+            <ListItem disablePadding sx={{ display: 'block' }}>
+                <ButtonBase
+                    component="button"
+                    onClick={() => setExpanded(!expanded)}
+                    aria-expanded={expanded}
+                    aria-current={isActive ? 'page' : undefined}
+                    aria-controls={listId}
+                    sx={{ ...rowSx, justifyContent: 'space-between' }}
                 >
                     <Typography
+                        className="nav-row-name"
                         variant='subtitle2'
-                        color='text.primary'
-                        sx={{
-                            fontWeight: 400,
-                            '&:hover': {
-                                color: 'primary.700'
-                            },
-                            transition: 'color 0.3s ease-in-out'
-                        }}
+                        color={isActive ? 'primary.600' : 'text.primary'}
+                        sx={nameSx}
                     >
-                        {t(`${route.name.replace(' ', '_')}` as keyof Messages['navigation'])}
+                        {label(route.name)}
                     </Typography>
                     {expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-                </ListItem>
-                <Collapse in={expanded} timeout="auto" unmountOnExit>
-                    <List component="div" disablePadding sx={{ pl: 2 }}>
-                        {route?.submenu?.map((submenuItem) => (
-                            <ListItem
-                                key={submenuItem.path}
-                                onClick={handleClick}
-                                sx={{
-                                    paddingX: 0,
-                                    py: .5
-                                }}
-                            >
-                                <Link
-                                    href={submenuItem.path}
-                                    style={{ textDecoration: 'none', width: '100%' }}
-                                    aria-label={t(`${submenuItem.name.replace(/\s/g, '_')}` as keyof Messages['navigation'])}
-                                >
-                                    <Typography
-                                        variant='subtitle2'
-                                        color='info.600'
-                                        sx={{
-                                            fontWeight: 400,
-                                            '&:hover': {
-                                                color: 'primary.700'
-                                            },
-                                            transition: 'color 0.3s ease-in-out'
-                                        }}
+                </ButtonBase>
+                <Collapse id={listId} in={expanded} timeout="auto">
+                    <List disablePadding sx={{ pl: 2 }}>
+                        {route.submenu.map((submenuItem) => {
+                            const isCurrent = isNavRouteActive(submenuItem, pathname);
+                            return (
+                                <ListItem key={submenuItem.path} disablePadding>
+                                    <Box
+                                        component={Link}
+                                        href={submenuItem.path}
+                                        onClick={handleClick}
+                                        aria-current={isCurrent ? 'page' : undefined}
+                                        sx={{ ...rowSx, flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', py: 0.5 }}
                                     >
-                                        {t(`${submenuItem.name.replace(/\s/g, '_')}` as keyof Messages['navigation'])}
-                                    </Typography>
-                                </Link>
-                            </ListItem>
-                        ))}
+                                        <Typography
+                                            className="nav-row-name"
+                                            variant='subtitle2'
+                                            color={isCurrent ? 'primary.600' : 'info.600'}
+                                            sx={{ ...nameSx, lineHeight: 1.35 }}
+                                        >
+                                            {label(submenuItem.name)}
+                                        </Typography>
+                                        {submenuItem.descriptionKey && (
+                                            <Typography variant='body2' color='info.400' sx={{ lineHeight: 1.35 }}>
+                                                {t(submenuItem.descriptionKey)}
+                                            </Typography>
+                                        )}
+                                    </Box>
+                                </ListItem>
+                            );
+                        })}
                     </List>
                 </Collapse>
-            </>
+            </ListItem>
         );
     }
 
     return (
-        <ListItem onClick={handleClick} sx={{ px: 0, py: .5 }} >
-            <Link href={route.path} key={route.path} style={{ textDecoration: 'none' }} aria-label={t(`${route.name.replace(' ', '_')}` as keyof Messages['navigation'])}>
+        <ListItem disablePadding>
+            <Box
+                component={Link}
+                href={route.path}
+                onClick={handleClick}
+                aria-current={isActive ? 'page' : undefined}
+                sx={rowSx}
+            >
                 <Typography
+                    className="nav-row-name"
                     variant='subtitle2'
-                    color='text.primary'
-                    sx={{
-                        fontWeight: 400,
-                        '&:hover': {
-                            color: 'primary.700'
-                        },
-                        transition: 'color 0.3s ease-in-out'
-                    }}
+                    color={isActive ? 'primary.600' : 'text.primary'}
+                    sx={nameSx}
                 >
-                    {t(`${route.name.replace(' ', '_')}` as keyof Messages['navigation'])}
+                    {label(route.name)}
                 </Typography>
-            </Link>
-        </ListItem >
+            </Box>
+        </ListItem>
     )
 }
 

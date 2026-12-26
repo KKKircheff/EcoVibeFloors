@@ -1,5 +1,5 @@
 'use client'
-import { Drawer, List, Stack, Typography, IconButton, Badge } from '@mui/material';
+import { Box, Drawer, List, Stack, Typography, IconButton, Badge } from '@mui/material';
 import MobileListMenuItem from '@/components/molecules/nav/MobileNavItem';
 import { NavRoute, Locale } from '@/i18n/routing';
 import { borderRadius } from '@/lib/styles/borderRadius';
@@ -101,7 +101,9 @@ const SideDrawer = ({
                 direction="column"
                 overflow="hidden"
                 boxSizing="border-box"
-                height={`${viewportHeight}px`}
+                // Fills the paper minus the margins, so the sheet never passes the screen bottom.
+                flex={1}
+                minHeight={0}
                 m={2}
                 px={3}
                 pr={1.5}
@@ -113,7 +115,7 @@ const SideDrawer = ({
                     transition: 'all .3s ease-in-out',
                 }}
             >
-                <Stack direction="row" justifyContent="space-between" alignItems="center" pb={3}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" pb={3} flexShrink={0}>
                     <Typography
                         component="label"
                         htmlFor="close-icon"
@@ -129,7 +131,7 @@ const SideDrawer = ({
                         setIsDrawerOpen={setIsDrawerOpen}
                     />
                 </Stack>
-                <Stack direction="row" alignItems="center" justifyContent='space-between' spacing={1} pr={0.5}>
+                <Stack direction="row" alignItems="center" justifyContent='space-between' spacing={1} pr={0.5} flexShrink={0}>
                     <LanguageSelector locale={locale} />
                     <AuthMenu isScrolled={true} onNavigate={handleDrawerClose} />
                     <Stack direction="row" alignItems="center" spacing={1}>
@@ -149,31 +151,26 @@ const SideDrawer = ({
                     </Stack>
                 </Stack>
 
-                <List
-                    component="nav"
-                    sx={{
-                        flex: 'none',
-                        overflowY: 'auto',
-                        height: '350px',
-                    }}
-                >
-                    {routes
-                        .filter(route => route.visible)
-                        .map((route, _index) => (
+                <Box component="nav" sx={{ flex: 1, minHeight: 0, overflowY: 'auto', pt: 1 }}>
+                    <List disablePadding>
+                        {routes
+                            .filter(route => route.visible)
+                            .map((route) => (
+                                <MobileListMenuItem
+                                    key={route.path}
+                                    route={route}
+                                    setIsDrawerOpen={setIsDrawerOpen}
+                                />
+                            ))
+                        }
+                        {showAdminLink && (
                             <MobileListMenuItem
-                                key={route.path}
-                                route={route}
+                                route={{ name: 'admin', path: '/admin', icon: '', visible: true }}
                                 setIsDrawerOpen={setIsDrawerOpen}
                             />
-                        ))
-                    }
-                    {showAdminLink && (
-                        <MobileListMenuItem
-                            route={{ name: 'admin', path: '/admin', icon: '', visible: true }}
-                            setIsDrawerOpen={setIsDrawerOpen}
-                        />
-                    )}
-                </List>
+                        )}
+                    </List>
+                </Box>
 
             </Stack>
         </Drawer>

@@ -147,7 +147,15 @@
     "Wall_Panels": "Wall panels",
     "Divisio": "Divisio",
     "Parquet": "Parquet",
-    "requestList": "Request list"
+    "requestList": "Request list",
+    "Parquet_info": "Natural wood from Germany and the Netherlands",
+    "Hybrid_Wood_info": "Real wood on an HDF core",
+    "SPC_info": "Rigid and waterproof, with a click system",
+    "LVT_info": "Thin designer floors",
+    "Dureco_info": "Moisture-resistant design floor",
+    "Wall_Panels_info": "Decorative and acoustic panels",
+    "Divisio_info": "Slat room dividers",
+    "collectionsList": "List of collections"
   },
   "breadcrumb": {
     "home": "Home",

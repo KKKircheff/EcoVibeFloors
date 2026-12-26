@@ -1,12 +1,14 @@
 
 'use client';
 
-import { ListItem, Typography, Stack, Box } from '@mui/material';
+import { ListItem, Typography, Stack, Box, IconButton, ClickAwayListener } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import { Messages } from '@/global';
-import { NavRoute } from '@/i18n/routing';
-import React, { useState, useRef } from 'react';
+import { NavRoute, isNavRouteActive } from '@/i18n/routing';
+import { navbarHeight } from '@/lib/styles/navbarHeight';
+import { priceCardShadow } from '@/lib/styles/shadows';
+import React, { useRef, useEffect, useId } from 'react';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
 type ItemProps = {
@@ -17,168 +19,209 @@ type ItemProps = {
     setOpenSubmenu: React.Dispatch<React.SetStateAction<string | null>>
 }
 
+// A mouse user who aims for the arrow opens the list by hover first; the click right after must not close it.
+const HOVER_CLICK_GRACE_MS = 300;
+
+const focusStyle = (outlineOffset: number) => ({
+    '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset },
+});
+
 const ListMenuItem = ({ route, setIsDrawerOpen, isScrolled = true, openSubmenu, setOpenSubmenu }: ItemProps) => {
 
     const t = useTranslations("navigation");
-    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+    const pathname = usePathname();
+    const listId = useId();
     const open = openSubmenu === route.path;
-    const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+    const itemRef = useRef<HTMLLIElement>(null);
+    const buttonRef = useRef<HTMLButtonElement>(null);
+    const hoverOpenedAt = useRef(0);
+    const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    const handleClick = () => {
-        setIsDrawerOpen(false);
-    }
+    const hasSubmenu = Boolean(route.submenu?.length);
+    const isActive = isNavRouteActive(route, pathname);
+    const label = (name: string) => t(`${name.replace(/\s/g, '_')}` as keyof Messages['navigation']);
 
-    const handleMouseEnter = (event: React.MouseEvent<HTMLElement>) => {
-        // Clear any existing close timeout
+    const cancelClose = () => {
         if (closeTimeoutRef.current) {
             clearTimeout(closeTimeoutRef.current);
             closeTimeoutRef.current = null;
         }
+    };
 
-        if (route.submenu && route.submenu.length > 0) {
-            // Open this submenu and close any other open submenu
-            setAnchorEl(event.currentTarget);
-            setOpenSubmenu(route.path);
-        } else {
-            // Close any open submenu when hovering non-submenu items
+    const closeList = () => {
+        cancelClose();
+        setOpenSubmenu((current) => (current === route.path ? null : current));
+    };
+
+    useEffect(() => cancelClose, []);
+
+    useEffect(() => {
+        if (!open) return;
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key !== 'Escape') return;
+            // Focus would be lost with the hidden rows, so it goes back to the button that opens them.
+            if (itemRef.current?.contains(document.activeElement)) buttonRef.current?.focus();
             setOpenSubmenu(null);
+        };
+        document.addEventListener('keydown', handleKeyDown);
+        return () => document.removeEventListener('keydown', handleKeyDown);
+    }, [open, setOpenSubmenu]);
+
+    // Hover is for the mouse only: a touch tap also fires pointer enter/leave and would fight with the click.
+    const handlePointerEnter = (event: React.PointerEvent) => {
+        if (event.pointerType !== 'mouse') return;
+        cancelClose();
+        if (!hasSubmenu) {
+            setOpenSubmenu(null);
+        } else if (!open) {
+            hoverOpenedAt.current = performance.now();
+            setOpenSubmenu(route.path);
         }
     };
 
-    const handleMouseLeave = () => {
-        if (route.submenu && route.submenu.length > 0) {
-            if (closeTimeoutRef.current) {
-                clearTimeout(closeTimeoutRef.current);
-            }
-            closeTimeoutRef.current = setTimeout(() => {
-                setOpenSubmenu(null);
-                setAnchorEl(null);
-            }, 100);
-        }
+    const handlePointerLeave = (event: React.PointerEvent) => {
+        if (event.pointerType !== 'mouse') return;
+        cancelClose();
+        closeTimeoutRef.current = setTimeout(closeList, 100);
     };
 
+    const handleToggle = (event: React.MouseEvent) => {
+        cancelClose();
+        // detail is 0 for Enter and Space.
+        const justOpenedByHover = event.detail !== 0 && performance.now() - hoverOpenedAt.current < HOVER_CLICK_GRACE_MS;
+        if (open && justOpenedByHover) return;
+        setOpenSubmenu(open ? null : route.path);
+    };
 
-    const hasSubmenu = route.submenu && route.submenu.length > 0;
+    const handleBlur = (event: React.FocusEvent) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeList();
+    };
 
-    if (hasSubmenu) {
-        return (
-            <ListItem
+    const topLink = (
+        <Box
+            component={Link}
+            href={route.path}
+            aria-current={isActive ? 'page' : undefined}
+            sx={{ display: 'block', textDecoration: 'none', ...focusStyle(2) }}
+        >
+            <Typography
+                variant='subtitle2'
+                color={isActive ? 'primary.600' : isScrolled ? 'text.primary' : 'white'}
                 sx={{
-                    paddingX: 0,
-                    position: 'relative'
+                    '&:hover': {
+                        color: isScrolled ? 'primary.700' : 'rgba(255, 255, 255, 0.8)'
+                    },
+                    transition: 'color 0.1s ease-in-out'
                 }}
-                onMouseEnter={handleMouseEnter}
-                onMouseLeave={handleMouseLeave}
             >
-                <Stack
-                    direction={'row'}
-                    alignItems='center'
-                    sx={{
-                        cursor: 'pointer',
-                    }}
-                >
-                    <Link href={route.path} key={route.path} style={{ textDecoration: 'none' }} aria-label={t(`${route.name.replace(' ', '_')}` as keyof Messages['navigation'])}>
-                        <Typography
-                            variant='subtitle2'
-                            color={isScrolled ? 'text.primary' : 'white'}
-                            sx={{
-                                '&:hover': {
-                                    color: isScrolled ? 'primary.700' : 'rgba(255, 255, 255, 0.8)'
-                                },
-                                transition: 'color 0.1s ease-in-out'
-                            }}
-                        >
-                            {t(`${route.name.replace(' ', '_')}` as keyof Messages['navigation'])}
-                        </Typography>
-                    </Link>
-                    <ExpandMoreIcon
-                        className="expand-icon"
-                        sx={{
-                            ml: 0.5,
-                            mt: 0.5,
-                            fontSize: 16,
-                            color: isScrolled ? 'text.primary' : 'white',
-                            transition: 'transform 0.1s ease-in-out'
-                        }}
-                    />
-                </Stack>
-                {open && (
-                    <Box
-                        sx={{
-                            position: 'absolute',
-                            top: '100%',
-                            left: 0,
-                            backgroundColor: '#FFF',
-                            minWidth: 300,
-                            // boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
-                            zIndex: 1000,
-                            py: 2
-                        }}
-                    >
-                        {route?.submenu?.map((submenuItem) => (
-                            <Box
-                                key={submenuItem.path}
-                                onClick={handleClick}
-                                sx={{
-                                    py: 1.5,
-                                    px: 3,
-                                    cursor: 'pointer',
-                                    '&:hover': {
-                                        backgroundColor: 'primary.100',
-                                    }
-                                }}
-                            >
-                                <Link
-                                    href={submenuItem.path}
-                                    style={{ textDecoration: 'none', width: '100%' }}
-                                    aria-label={t(`${submenuItem.name.replace(/\s/g, '_')}` as keyof Messages['navigation'])}
-                                >
-                                    <Typography
-                                        variant='body1'
-                                        color='text.primary'
-                                        sx={{
-                                            '&:hover': {
-                                                color: 'primary.700'
-                                            }
-                                        }}
-                                    >
-                                        {t(`${submenuItem.name.replace(/\s/g, '_')}` as keyof Messages['navigation'])}
-                                    </Typography>
-                                </Link>
-                            </Box>
-                        ))}
-                    </Box>
-                )}
+                {label(route.name)}
+            </Typography>
+        </Box>
+    );
+
+    // The item is as high as the bar, so the list starts at the bar's edge with no gap for the mouse.
+    const itemSx = { px: 0, pt: 0.3, pb: 0, height: navbarHeight, boxSizing: 'border-box' };
+
+    if (!hasSubmenu) {
+        return (
+            <ListItem onClick={() => setIsDrawerOpen(false)} onPointerEnter={handlePointerEnter} sx={itemSx}>
+                {topLink}
             </ListItem>
         );
     }
 
     return (
-        <ListItem
-            onClick={handleClick}
-            onMouseEnter={handleMouseEnter}
-            sx={{
-                paddingX: 0,
-                cursor: 'pointer'
-            }}
-        >
-            <Link href={route.path} key={route.path} style={{ textDecoration: 'none' }} aria-label={t(`${route.name.replace(' ', '_')}` as keyof Messages['navigation'])}>
-                <Typography
-                    variant='subtitle2'
-                    color={isScrolled ? 'text.primary' : 'white'}
+        <ClickAwayListener onClickAway={() => { if (open) closeList(); }}>
+            <ListItem
+                ref={itemRef}
+                sx={{ ...itemSx, position: 'relative' }}
+                onPointerEnter={handlePointerEnter}
+                onPointerLeave={handlePointerLeave}
+                onBlur={handleBlur}
+            >
+                <Stack direction={'row'} alignItems='center'>
+                    {topLink}
+                    <IconButton
+                        ref={buttonRef}
+                        onClick={handleToggle}
+                        disableRipple
+                        aria-expanded={open}
+                        aria-controls={listId}
+                        aria-label={t('collectionsList')}
+                        // Big touch target; the negative margins keep the icon where it was.
+                        sx={{ width: 34, height: 44, p: 0, ml: '-5px', mr: '-9px', my: -1, borderRadius: 0, ...focusStyle(-2) }}
+                    >
+                        <ExpandMoreIcon
+                            sx={{
+                                mt: 0.5,
+                                fontSize: 16,
+                                color: isActive ? 'primary.600' : isScrolled ? 'text.primary' : 'white',
+                                transform: open ? 'rotate(180deg)' : 'none',
+                                transition: 'transform 0.1s ease-in-out'
+                            }}
+                        />
+                    </IconButton>
+                </Stack>
+                <Box
+                    component="ul"
+                    id={listId}
                     sx={{
-                        '&:hover': {
-                            color: isScrolled ? 'primary.700' : 'rgba(255, 255, 255, 0.8)'
-                        },
-                        transition: 'color 0.3s ease-in-out'
+                        display: open ? 'block' : 'none',
+                        position: 'absolute',
+                        top: '100%',
+                        left: 0,
+                        m: 0,
+                        px: 0,
+                        py: 1,
+                        listStyle: 'none',
+                        backgroundColor: '#FFF',
+                        minWidth: 300,
+                        width: 'max-content',
+                        border: '1px solid',
+                        borderColor: 'divider',
+                        boxShadow: priceCardShadow,
+                        zIndex: 1000,
                     }}
                 >
-                    {t(`${route.name.replace(' ', '_')}` as keyof Messages['navigation'])}
-                </Typography>
-            </Link>
-        </ListItem >
-    )
+                    {route.submenu?.map((submenuItem) => {
+                        const isCurrent = isNavRouteActive(submenuItem, pathname);
+                        return (
+                            <li key={submenuItem.path}>
+                                <Box
+                                    component={Link}
+                                    href={submenuItem.path}
+                                    onClick={() => { closeList(); setIsDrawerOpen(false); }}
+                                    aria-current={isCurrent ? 'page' : undefined}
+                                    sx={{
+                                        display: 'block',
+                                        px: 3,
+                                        py: 1,
+                                        textDecoration: 'none',
+                                        '&:hover': { backgroundColor: 'primary.100' },
+                                        '&:hover .nav-row-name': { color: 'primary.700' },
+                                        ...focusStyle(-2),
+                                    }}
+                                >
+                                    <Typography
+                                        className="nav-row-name"
+                                        variant='body1'
+                                        color={isCurrent ? 'primary.600' : 'text.primary'}
+                                    >
+                                        {label(submenuItem.name)}
+                                    </Typography>
+                                    {submenuItem.descriptionKey && (
+                                        <Typography variant='body2' color='info.400'>
+                                            {t(submenuItem.descriptionKey)}
+                                        </Typography>
+                                    )}
+                                </Box>
+                            </li>
+                        );
+                    })}
+                </Box>
+            </ListItem>
+        </ClickAwayListener>
+    );
 }
 
 export default ListMenuItem
-

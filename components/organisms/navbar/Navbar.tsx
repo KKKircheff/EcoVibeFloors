@@ -122,7 +122,7 @@ export default function Navbar({ locale }: Props) {
                         alignItems: 'center',
                         paddingX: 0,
                         paddingY: 0,
-                        paddingTop: 0.3,
+                        paddingTop: 0,
                     }}
                 >
                     {navRoutes
@@ -148,7 +148,7 @@ export default function Navbar({ locale }: Props) {
                         />
                     )}
 
-                    <Stack display={{ xs: 'none', lg: 'flex' }} direction="row" alignItems="flex-start" spacing={2} pt={.5}>
+                    <Stack display={{ xs: 'none', lg: 'flex' }} direction="row" alignItems="flex-start" spacing={2} pt={.8}>
                         <AuthMenu isScrolled={isScrolled} />
                         <IconButton
                             onClick={navigateToBasket}

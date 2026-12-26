@@ -70,7 +70,7 @@ export async function CertificateItemCard({ id, namespace, band, usage, media }:
                 </Box>
             )}
 
-            <Stack alignItems="center" textAlign="center" sx={{ px: { xs: 3.5, md: 4 }, py: { xs: 3, md: 4 }, flexGrow: 1 }}>
+            <Stack alignItems="center" textAlign="center" sx={{ px: { xs: 1.75, sm: 3.5, md: 4 }, py: { xs: 3, md: 4 }, flexGrow: 1 }}>
                 {media?.logo ? (
                     <LogoImage src={media.logo} alt={logoAlt} height={80} />
                 ) : (

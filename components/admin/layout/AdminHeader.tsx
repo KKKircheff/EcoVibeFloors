@@ -46,8 +46,8 @@ export function AdminHeader({ title }: AdminHeaderProps) {
                 bgcolor: palette.primary[500],
                 borderBottom: 'none',
                 color: 'white',
-                // Stay below the main navbar's dropdown menus (zIndex.modal = 1300)
-                zIndex: (theme) => theme.zIndex.appBar - 1,
+                // Below the site navbar (zIndex 1000), so its open menus cover this bar.
+                zIndex: 990,
             }}
         >
             <Toolbar>
