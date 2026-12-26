@@ -1,6 +1,6 @@
 import 'server-only';
 import { notFound } from 'next/navigation';
-import { pickShowcaseProduct, showcaseImageNames, showcaseRank } from '@/lib/products/showcase';
+import { pickShowcaseProduct, showcaseImageNames } from '@/lib/products/showcase';
 import { Stack, Typography } from '@mui/material';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
@@ -14,6 +14,7 @@ import { CategoryProducts } from '@/components/organisms/filters/CategoryProduct
 import { CategoryInfoSections } from '@/components/organisms/category-info/CategoryInfoSections';
 import { routing } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo';
+import { sortForList } from '@/lib/products/listOrder';
 import { getProductsByCollection } from '@/lib/firebase/admin-products';
 import { getStorageUrl } from '@/lib/utils/getStorageUrl';
 import {
@@ -61,11 +62,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     const tNames = await getTranslations('collections.names');
 
     const products = await getProductsByCollection(collection);
-    const sortedProducts = [...products].sort(
-        (a, b) =>
-            showcaseRank(a) - showcaseRank(b) ||
-            a.i18n[locale as 'bg' | 'en'].name.localeCompare(b.i18n[locale as 'bg' | 'en'].name)
-    );
+    const sortedProducts = sortForList(products, locale);
 
     // One card per pattern that really has public products. Drafts are filtered out upstream.
     const cards = CATALOGUE_PATTERNS[collection].flatMap((pattern) => {

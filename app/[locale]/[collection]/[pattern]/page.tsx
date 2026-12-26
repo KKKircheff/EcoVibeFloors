@@ -1,6 +1,5 @@
 import 'server-only';
 import { notFound } from 'next/navigation';
-import { showcaseRank } from '@/lib/products/showcase';
 import { Stack, Typography } from '@mui/material';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
@@ -13,6 +12,7 @@ import { CategoryProducts } from '@/components/organisms/filters/CategoryProduct
 import { ProductGrid } from '@/components/organisms/grids/ProductGrid';
 import { routing } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo';
+import { sortForList } from '@/lib/products/listOrder';
 import { getProductsByCollectionAndPattern } from '@/lib/firebase/admin-products';
 import {
     CATALOGUE_PATTERNS,
@@ -63,11 +63,7 @@ export default async function CataloguePatternPage({ params }: PatternPageProps)
     const tNames = await getTranslations('collections.names');
 
     const found = await getProductsByCollectionAndPattern(collection, pattern);
-    const products = [...found].sort(
-        (a, b) =>
-            showcaseRank(a) - showcaseRank(b) ||
-            a.i18n[locale as 'bg' | 'en'].name.localeCompare(b.i18n[locale as 'bg' | 'en'].name)
-    );
+    const products = sortForList(found, locale);
 
     const patternName = tPatterns(pattern as 'plank');
     const breadcrumbItems = [

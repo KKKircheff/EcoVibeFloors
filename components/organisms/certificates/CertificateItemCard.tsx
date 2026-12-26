@@ -24,6 +24,9 @@ interface CertificateItemCardProps {
     media?: CertificateMedia;
 }
 
+// Phones: the card is narrow, so its text is a bit smaller than the page intro. A plain media query leaves sm and up as they are.
+const phoneTextSx = { '@media (max-width:599.95px)': { fontSize: '0.85rem', lineHeight: 1.6 } } as const;
+
 // Copy is written by hand: a wrong shape renders nothing, not a crash.
 function asStrings(value: unknown): string[] {
     return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [];
@@ -67,7 +70,7 @@ export async function CertificateItemCard({ id, namespace, band, usage, media }:
                 </Box>
             )}
 
-            <Stack alignItems="center" textAlign="center" sx={{ p: { xs: 3, md: 4 }, flexGrow: 1 }}>
+            <Stack alignItems="center" textAlign="center" sx={{ px: { xs: 3.5, md: 4 }, py: { xs: 3, md: 4 }, flexGrow: 1 }}>
                 {media?.logo ? (
                     <LogoImage src={media.logo} alt={logoAlt} height={80} />
                 ) : (
@@ -88,7 +91,7 @@ export async function CertificateItemCard({ id, namespace, band, usage, media }:
                 )}
 
                 {t.has(`${key}.short`) && (
-                    <Typography variant="subtitle1" color="text.primary" sx={{ mt: 2, maxWidth: '56ch' }}>
+                    <Typography variant="subtitle1" color="text.primary" sx={{ mt: 2, maxWidth: '56ch', ...phoneTextSx }}>
                         {t(`${key}.short`)}
                     </Typography>
                 )}
@@ -101,7 +104,7 @@ export async function CertificateItemCard({ id, namespace, band, usage, media }:
                     >
                         <Stack spacing={2} alignItems="stretch" sx={{ width: '100%', textAlign: 'left', mt: 3 }}>
                             {paragraphs.map((text, i) => (
-                                <BlogContent key={i}>{text}</BlogContent>
+                                <BlogContent key={i} sx={phoneTextSx}>{text}</BlogContent>
                             ))}
                         </Stack>
                     </PhoneReadMore>

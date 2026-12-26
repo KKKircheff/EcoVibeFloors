@@ -14,6 +14,7 @@ import { CategoryProducts } from '@/components/organisms/filters/CategoryProduct
 import { ProductGrid } from '@/components/organisms/grids/ProductGrid';
 import { getProductsByCollectionAndPattern } from '@/lib/firebase/admin-products';
 import { buildAlternates } from '@/lib/seo';
+import { sortForList } from '@/lib/products/listOrder';
 
 export const dynamicParams = true;
 
@@ -87,7 +88,8 @@ export default async function HybridWoodPatternPage({ params }: PatternPageProps
     const tBreadcrumb = await getTranslations('breadcrumb');
     const tNavigation = await getTranslations('navigation');
 
-    const products = await getProductsByCollectionAndPattern('hybrid-wood', pattern);
+    const found = await getProductsByCollectionAndPattern('hybrid-wood', pattern);
+    const products = sortForList(found, locale);
 
     const patternKey = pattern as keyof Messages['patterns'];
     const patternDescKey = `${pattern}Description` as keyof Messages['patterns'];

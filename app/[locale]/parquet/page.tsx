@@ -4,6 +4,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 
 import { buildAlternates } from '@/lib/seo';
+import { sortForList } from '@/lib/products/listOrder';
 import PageLayoutContainer from '@/components/layout/PageLayoutContainer';
 import Breadcrumb from '@/components/molecules/breadcrumb/Breadcrumb';
 import { OakHero } from './OakHero.section';
@@ -44,14 +45,8 @@ export default async function OakPage({ params }: OakPageProps) {
     const t = await getTranslations({ locale, namespace: 'breadcrumb' });
     const tNames = await getTranslations({ locale, namespace: 'collections.names' });
 
-    // DIG first (as every parquet list shows them), then Ter Hürne by name.
     const found = await getProductsByCollection('parquet');
-    const byName = (a: (typeof found)[number], b: (typeof found)[number]) =>
-        a.i18n[locale as 'bg' | 'en'].name.localeCompare(b.i18n[locale as 'bg' | 'en'].name);
-    const products = [
-        ...found.filter((p) => p.brand !== 'ter-hurne'),
-        ...found.filter((p) => p.brand === 'ter-hurne').sort(byName),
-    ];
+    const products = sortForList(found, locale);
 
     const breadcrumbItems = [
         { label: t('home'), href: '/' },

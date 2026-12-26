@@ -6,8 +6,8 @@ export function roomImageIndex(p: Pick<Product, 'images'>): number {
 }
 
 /**
- * Lower rank = shown first. Acoustic wall panels lead the wall-panel pages (founder 2026-12-21):
- * they are the product people come for; decor panels and accessories follow.
+ * Lower rank = picked first for mood pictures. Acoustic wall panels lead them (founder 2026-12-21):
+ * they are the product people come for. Product lists have their own order (listOrder.ts).
  */
 export function showcaseRank(p: Pick<Product, 'collection' | 'productLine'>): number {
     if (p.collection !== 'wall-panels') return 0;

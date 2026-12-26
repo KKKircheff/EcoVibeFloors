@@ -22,6 +22,8 @@ export function MobileShowroomCta({ compact = false }: MobileShowroomCtaProps) {
             spacing={compact ? 1.5 : 3}
             alignItems={compact ? 'flex-start' : 'center'}
             textAlign={compact ? 'left' : 'center'}
+            // Full width on phones also inside parents that center their children.
+            sx={{ width: { xs: '100%', sm: 'auto' } }}
         >
             <Typography variant={compact ? 'h6' : 'h4'} component="h2" fontWeight={600}>
                 {t('title')}
@@ -29,7 +31,7 @@ export function MobileShowroomCta({ compact = false }: MobileShowroomCtaProps) {
             <Typography variant="body1" maxWidth="640px">
                 {t('text')}
             </Typography>
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ width: { xs: '100%', sm: 'auto' } }}>
                 <PrimaryActionButton href={`tel:${SHOWROOM_PHONE}`}>
                     {t('call')}
                 </PrimaryActionButton>

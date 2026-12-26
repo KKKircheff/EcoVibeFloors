@@ -21,7 +21,7 @@ export async function HybridWoodCTA() {
                 <BlogContent color="primary.contrastText" fontWeight={500}>
                     {t('cta')}
                 </BlogContent>
-                <HeroButton actionType='navigate' target='/contact' buttonVariant='outlined'>
+                <HeroButton actionType='navigate' target='/contact' buttonVariant='outlined' sx={{ width: { xs: '100%', sm: 'auto' } }}>
                     {tButtons('contactUs')}
                 </HeroButton>
             </Stack>

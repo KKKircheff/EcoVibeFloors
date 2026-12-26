@@ -13,6 +13,7 @@ import { Messages } from '@/global';
 import { CategoryProducts } from '@/components/organisms/filters/CategoryProducts';
 import { ProductGrid } from '@/components/organisms/grids/ProductGrid';
 import { buildAlternates } from '@/lib/seo';
+import { sortForList } from '@/lib/products/listOrder';
 import { getProductsByCollectionAndPattern } from '@/lib/firebase/admin-products';
 
 export const dynamicParams = false;
@@ -80,14 +81,8 @@ export default async function OakPatternPage({ params }: PatternPageProps) {
     const tBreadcrumb = await getTranslations('breadcrumb');
     const tNames = await getTranslations('collections.names');
 
-    // DIG first in the order the page always had, then Ter Hürne sorted by name.
     const found = await getProductsByCollectionAndPattern('parquet', pattern);
-    const products = [
-        ...found.filter((p) => p.brand !== 'ter-hurne'),
-        ...found
-            .filter((p) => p.brand === 'ter-hurne')
-            .sort((a, b) => a.i18n[locale as 'bg' | 'en'].name.localeCompare(b.i18n[locale as 'bg' | 'en'].name)),
-    ];
+    const products = sortForList(found, locale);
 
     const patternKey = pattern as keyof Messages['patterns'];
     const patternDescKey = `${pattern}Description` as keyof Messages['patterns'];

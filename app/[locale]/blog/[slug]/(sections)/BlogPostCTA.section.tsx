@@ -22,6 +22,7 @@ export async function BlogPostCTA() {
                     actionType="navigate"
                     target="/collections"
                     buttonVariant="outlined"
+                    sx={{ width: { xs: '100%', sm: 'auto' } }}
                 >
                     {tButtons('viewCollections')}
                 </HeroButton>

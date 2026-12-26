@@ -4,6 +4,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 
 import { buildAlternates } from '@/lib/seo';
+import { sortForList } from '@/lib/products/listOrder';
 import PageLayoutContainer from '@/components/layout/PageLayoutContainer';
 import Breadcrumb from '@/components/molecules/breadcrumb/Breadcrumb';
 import { HybridWoodHero } from './(sections)/HybridWoodHero.section';
@@ -40,9 +41,7 @@ export default async function HybridWoodPage({ params }: HybridWoodPageProps) {
     const tCollections = await getTranslations({ locale, namespace: 'collections.names' });
 
     const found = await getProductsByCollection('hybrid-wood');
-    const products = [...found].sort((a, b) =>
-        a.i18n[locale as 'bg' | 'en'].name.localeCompare(b.i18n[locale as 'bg' | 'en'].name)
-    );
+    const products = sortForList(found, locale);
 
     const breadcrumbItems = [
         { label: t('home'), href: '/' },
